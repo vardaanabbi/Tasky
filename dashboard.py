@@ -1,7 +1,10 @@
 import streamlit as st
 import time
-from database import database_connection
+from database import database_connection, sql
 from datetime import datetime,date
+from Email_reminder import check_and_send_emails
+
+# check_and_send_emails()
 
 def dashboard(user):
     # DATABASE 
@@ -23,7 +26,8 @@ def dashboard(user):
         deadline TEXT,
         priority INTEGER,
         task_status INTEGER DEFAULT 0,
-        reminder TEXT DEFAULT False
+        reminder TEXT DEFAULT False,
+        reminded INTEGER DEFAULT 0
     )
     """)
     conn.commit()
@@ -257,6 +261,7 @@ def dashboard(user):
                             )
                         except:
                             pass
+
                     conn.commit()
 
                     st.session_state.submitted = True
@@ -332,10 +337,11 @@ def dashboard(user):
                                     WHERE id=?
                                 """, (new_task, str(new_deadline), new_priority, "ON" if new_reminder==True else "OFF", tid))
                                 conn.commit()
-                                st.success("✅ Task updated!")
-                                st.rerun()
-                            except:
-                                pass
+
+                                st.info("✅ Task updated!")
+                            
+                            except sql.IntegrityError as e:
+                                st.error("❌ Duplicate task not allowed")
 
                     with col2:
                         if st.button("🗑️ Delete Task", key=f"del_tid{tid}"):
