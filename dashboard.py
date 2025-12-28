@@ -29,7 +29,6 @@ def dashboard(user):
     conn.commit()
     
     #SESSION STATE 
-
     defaults = {
         "animated": False,
         "page": "Home",
@@ -39,22 +38,22 @@ def dashboard(user):
         "submitted": False  
     }
 
-    # if "animated" not in st.session_state:
-    #         st.session_state.animated = False
-    # if "page" not in st.session_state:
-    #         st.session_state.page = "Home"
-    # if "current_task" not in st.session_state:
-    #         st.session_state.current_task = 1
-    # if "tasks_data" not in st.session_state:
-    #         st.session_state.tasks_data = {}
-    # if "error" not in st.session_state:
-    #         st.session_state.error = ""
-    # if "submitted" not in st.session_state:
-    #         st.session_state.submitted = False
+    if "animated" not in st.session_state:
+            st.session_state.animated = False
+    if "page" not in st.session_state:
+            st.session_state.page = "Home"
+    if "current_task" not in st.session_state:
+            st.session_state.current_task = 1
+    if "tasks_data" not in st.session_state:
+            st.session_state.tasks_data = {}
+    if "error" not in st.session_state:
+            st.session_state.error = ""
+    if "submitted" not in st.session_state:
+            st.session_state.submitted = False
 
-    for k, v in defaults.items():
-        if k not in st.session_state:
-            st.session_state[k] = v
+    # for k, v in defaults.items():
+    #     if k not in st.session_state:
+    #         st.session_state[k] = v
 
     #LAYOUT
     st.markdown("""
@@ -88,19 +87,17 @@ def dashboard(user):
 
     # SIDEBAR 
     st.sidebar.markdown("## 📊 Dashboard")
-    with st.sidebar:
-        pages = ["Home", "Add Task", "My Tasks", "Edit Task"]
+    pages = ["Home", "Add Task", "My Tasks", "Edit Task"]
 
-        if "page" not in st.session_state:
-            st.session_state.page = "Home"
+    # if "page" not in st.session_state:
+    #     st.session_state.page = "Home"
 
-        menu = st.sidebar.radio(
-            "",
-            pages,
-            key="menu"
-        )
+    menu = st.sidebar.radio(
+        "",
+        pages,
+        key="menu"
+    )
 
-    st.session_state.page = menu
 
     #Wish
     hour = datetime.now().hour
@@ -113,7 +110,7 @@ def dashboard(user):
 
 
     # HOME 
-    if st.session_state.page == "Home":
+    if menu == "Home":
         st.markdown("<div style='text-align:center'>", unsafe_allow_html=True)
 
         if not st.session_state.animated:
@@ -147,7 +144,7 @@ def dashboard(user):
         st.markdown("</div>", unsafe_allow_html=True)
 
     # ADD TASK
-    if st.session_state.page == "Add Task":
+    if menu == "Add Task":
         i = st.session_state.current_task
         st.markdown(f"## ➕ Add Task {i}")
 
@@ -281,7 +278,7 @@ def dashboard(user):
             st.rerun()
 
     # MY TASKS
-    if st.session_state.page == "My Tasks":
+    if menu == "My Tasks":
         st.markdown("## 📋 My Tasks")
 
         cursor.execute(f"SELECT id, task, deadline, priority, task_status, reminder FROM {user_table}")
@@ -308,7 +305,7 @@ def dashboard(user):
                 st.divider()
 
     # EDIT TASK
-    if st.session_state.page == "Edit Task":
+    if menu == "Edit Task":
         st.markdown("## ✏️ Edit Tasks")
 
         cursor.execute(f"SELECT id, task, deadline, priority, reminder FROM {user_table} WHERE task_status=0")
