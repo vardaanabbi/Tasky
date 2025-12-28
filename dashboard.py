@@ -177,7 +177,7 @@ def dashboard(user):
         )
 
         reminder=st.checkbox(
-            "⏰Remind me!",
+            "⏰Email Reminder",
             value=existing.get("reminder", False),
             key=f"remind_{i}"
         )
