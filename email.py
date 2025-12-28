@@ -4,7 +4,10 @@ from email.message import EmailMessage
 from datetime import datetime,timedelta
 
 user=("Utkarsh","utkarshiitb62@gmail.com","1234")
-reminder=st.checkbox("Remind me!")
+
+if "reminder" not in st.session_state:
+    st.session_state.reminder=True:
+reminder=st.checkbox("Remind me!",key="reminder")
 if reminder:
     def email(user):
         email_address=user[1]
