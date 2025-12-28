@@ -287,7 +287,7 @@ def dashboard(user):
         if not rows:
             st.info("No tasks yet.")
         else:
-            for tid, task, deadline, priority, reminder,task_status in rows:
+            for tid, task, deadline, priority,task_status,reminder in rows:
                 status = "✅ Done" if task_status else "⏳ Pending"
                 st.markdown(f"""
                 ### 📝 {task}
