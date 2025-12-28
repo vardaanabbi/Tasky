@@ -100,7 +100,7 @@ def dashboard(user):
             key="menu"
         )
 
-    st.session_state.page = "Add Task"
+    st.session_state.page = menu
 
     #Wish
     hour = datetime.now().hour
