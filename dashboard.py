@@ -1,304 +1,338 @@
 import streamlit as st
 import time
-import sqlite3
-from datetime import date
+from database import database_connection
+from datetime import datetime,date
 
-# DATABASE 
-conn = sqlite3.connect("database.db", check_same_thread=False)
-cursor = conn.cursor()
+def dashboard(user):
+    # DATABASE 
+    conn = database_connection()
+    cursor = conn.cursor()
 
-# FETCH USER EMAIL (STRING)
-cursor.execute("SELECT email FROM Tasky_Users LIMIT 1")
-row = cursor.fetchone()
+    user_name = user[1]
+    user_mail = user[2]
+    
 
-cursor.execute("SELECT email, name FROM Tasky_Users LIMIT 1")
-row = cursor.fetchone()
+    # CONVERT MAIL TO VALID TABLE NAME--------
+    user_table = user_mail.replace("@", "_").replace(".", "_")
 
-if not row:
-    st.error("No user found in Tasky_Users table")
-    st.stop()
-
-user_mail = row[0]
-user_name = row[1]
-
-# CONVERT MAIL TO VALID TABLE NAME--------
-user_table = user_mail.replace("@", "_").replace(".", "_")
-
-#CREATE USER-SPECIFIC TASK TABLE 
-cursor.execute(f"""
-CREATE TABLE IF NOT EXISTS {user_table} (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    task TEXT UNIQUE,
-    deadline TEXT,
-    priority INTEGER,
-    task_status INTEGER DEFAULT 0
-)
-""")
-conn.commit()
- 
-#SESSION STATE 
-
-defaults = {
-    "animated": False,
-    "page": "Home",
-    "current_task": 1,
-    "tasks_data": {},
-    "error": "",
-    "submitted": False  
-}
-
-
-for k, v in defaults.items():
-    if k not in st.session_state:
-        st.session_state[k] = v
-
-#LAYOUT
-st.markdown("""
-<style>
-.stApp { background: #ffffff; font-family: 'Inter', sans-serif; }
-
-h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
-h2 { font-size: 32px; font-weight: 800; }
-h3 { font-size: 26px; font-weight: 700; }
-label { font-size: 22px; font-weight: 700; }
-
-div.stButton > button {
-    background-color: #2563eb;
-    color: white;
-    font-weight: 700;
-    font-size: 18px;
-    border-radius: 12px;
-    padding: 12px 30px;
-    transition: all 0.25s ease-in-out;
-}
-
-div.stButton > button:hover {
-    background-color: #1e40af !important; /* dark blue */
-    color: white !important;
-    transform: translateY(-2px);
-}
-
-</style>
-""", unsafe_allow_html=True)
-
-
-# SIDEBAR 
-st.sidebar.markdown("## 📊 Dashboard")
-pages = ["Home", "Add Task", "My Tasks", "Edit Task"]
-
-if "page" not in st.session_state:
-    st.session_state.page = "Home"
-
-menu = st.sidebar.radio(
-    "",
-    pages,
-    index=pages.index(st.session_state.page)
-)
-
-st.session_state.page = menu
-
-
-#Wish
-
-
-
-hour = date.now().hour
-
-if hour < 12:
-    greeting = "Good Morning"
-elif hour < 17:
-    greeting = "Good Afternoon"
-else:
-    greeting = "Good Evening"
-
-
-
-
-# HOME 
-if st.session_state.page == "Home":
-    st.markdown("<div style='text-align:center'>", unsafe_allow_html=True)
-
-    if not st.session_state.animated:
-        placeholder = st.empty()
-        text = f" {greeting}, {user_name} "
-
-        typed = ""
-        for ch in text:
-            typed += ch
-            placeholder.markdown(f"# {typed}")
-            time.sleep(0.05)
-        st.session_state.animated = True
-    else:
-        st.title(f"{greeting}, {user_name} ")
-
-
-    st.markdown("""
-    ### 🚀 Plan • Organize • Achieve
-    ✔ Add tasks  
-    ✔ Track deadlines  
-    ✔ Edit easily  
-    ✔ Mark tasks as done  
+    #CREATE USER-SPECIFIC TASK TABLE 
+    cursor.execute(f"""
+    CREATE TABLE IF NOT EXISTS {user_table} (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        task TEXT UNIQUE,
+        deadline TEXT,
+        priority INTEGER,
+        task_status INTEGER DEFAULT 0,
+        reminder TEXT DEFAULT False
+    )
     """)
-    # ⬇️ ADD TASK BUTTON AT BOTTOM OF HOME PAGE
-    st.markdown("<br><br>", unsafe_allow_html=True)
-    if st.button("➕ Add Task"):
-       st.session_state.page = "Add Task"
-       st.rerun()
+    conn.commit()
+    
+    #SESSION STATE 
 
-    st.markdown("</div>", unsafe_allow_html=True)
+    defaults = {
+        "animated": False,
+        "page": "Home",
+        "current_task": 1,
+        "tasks_data": {},
+        "error": "",
+        "submitted": False  
+    }
 
-# ADD TASK
-elif st.session_state.page == "Add Task":
-    i = st.session_state.current_task
-    st.markdown(f"## ➕ Add Task {i}")
+    # if "animated" not in st.session_state:
+    #         st.session_state.animated = False
+    # if "page" not in st.session_state:
+    #         st.session_state.page = "Home"
+    # if "current_task" not in st.session_state:
+    #         st.session_state.current_task = 1
+    # if "tasks_data" not in st.session_state:
+    #         st.session_state.tasks_data = {}
+    # if "error" not in st.session_state:
+    #         st.session_state.error = ""
+    # if "submitted" not in st.session_state:
+    #         st.session_state.submitted = False
 
-    # INPUTS FIRST (TOP)
-    existing = st.session_state.tasks_data.get(i, {})
+    for k, v in defaults.items():
+        if k not in st.session_state:
+            st.session_state[k] = v
 
-    task = st.text_input(
-        "📝 Task Description",
-        value=existing.get("task", ""),
-        key=f"task_{i}"
-    )
+    #LAYOUT
+    st.markdown("""
+    <style>
+    .stApp { background: #000000; font-family: 'Inter', sans-serif; }
 
-    deadline = st.date_input(
-        "📅 Deadline",
-        value=existing.get("deadline", date.today()),
-        min_value=date.today(),
-        key=f"date_{i}"
-    )
+    h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
+    h2 { font-size: 32px; font-weight: 800; }
+    h3 { font-size: 26px; font-weight: 700; }
+    label { font-size: 22px; font-weight: 700; }
+                
+    div.stButton > button {
+        background-color: #2563eb;
+        color: white;
+        font-weight: 700;
+        font-size: 18px;
+        border-radius: 12px;
+        padding: 12px 30px;
+        transition: all 0.25s ease-in-out;
+    }
 
-    priority = st.slider(
-        "🔥 Priority",
-        1, 5,
-        value=existing.get("priority", 1),
-        key=f"diff_{i}"
-    )
+    div.stButton > button:hover {
+        background-color: #1e40af !important; /* dark blue */
+        color: white !important;
+        transform: translateY(-2px);
+    }
 
-    if st.session_state.error:
-        st.error(st.session_state.error)
+    </style>
+    """, unsafe_allow_html=True)
 
-    # ✅ BUTTONS LAST (BOTTOM)
-    col1, col2, col3 = st.columns(3)
 
-    with col1:
-        if i > 1 and st.button("⬅ Previous"):
-            st.session_state.current_task -= 1
-            st.session_state.error = ""
+    # SIDEBAR 
+    st.sidebar.markdown("## 📊 Dashboard")
+    with st.sidebar:
+        pages = ["Home", "Add Task", "My Tasks", "Edit Task"]
+
+        if "page" not in st.session_state:
+            st.session_state.page = "Home"
+
+        menu = st.sidebar.radio(
+            "",
+            pages,
+            key="menu"
+        )
+
+    st.session_state.page = "Add Task"
+
+    #Wish
+    hour = datetime.now().hour
+    if hour < 12:
+        greeting = "Good Morning"
+    elif hour < 17:
+        greeting = "Good Afternoon"
+    else:
+        greeting = "Good Evening"
+
+
+    # HOME 
+    if st.session_state.page == "Home":
+        st.markdown("<div style='text-align:center'>", unsafe_allow_html=True)
+
+        if not st.session_state.animated:
+            placeholder = st.empty()
+            text = f" {greeting}, {user_name} "
+
+            typed = ""
+            for ch in text:
+                typed += ch
+                placeholder.markdown(f"# {typed} ")
+                time.sleep(0.05)
+            st.session_state.animated = True
+        else:
+            st.title(f"{greeting}, {user_name}")
+
+
+        st.markdown("""
+        ### 🚀 Plan • Organize • Achieve
+        ✔ Add tasks  
+        ✔ Track deadlines  
+        ✔ Edit easily  
+        ✔ Mark tasks as done  
+        """)
+        st.markdown("<br><br>", unsafe_allow_html=True)
+
+        # ⬇️ ADD TASK BUTTON AT BOTTOM OF HOME PAGE
+        if st.button("➕ Add Task"):
+            st.session_state.page = "Add Task"
             st.rerun()
 
-    with col2:
-        if st.button("➕ Add"):
-            if task.strip() == "":
-                st.session_state.error = "❌ Task cannot be empty"
-            elif task in [
-                t["task"] for idx, t in st.session_state.tasks_data.items()
-                if idx != i
-            ]:
-                st.session_state.error = "❌ Duplicate task not allowed"
-            else:
+        st.markdown("</div>", unsafe_allow_html=True)
+
+    # ADD TASK
+    if st.session_state.page == "Add Task":
+        i = st.session_state.current_task
+        st.markdown(f"## ➕ Add Task {i}")
+
+        # INPUTS FIRST (TOP)
+        existing = st.session_state.tasks_data.get(i, {})
+
+        if len(list(st.session_state.tasks_data.keys()))>0:
+            j=list(st.session_state.tasks_data.keys())[-1]
+        else:
+            j=0
+
+        task = st.text_input(
+            "📝 Task Description",
+            value=existing.get("task", ""),
+            key=f"task_{i}"
+        )
+
+        deadline = st.date_input(
+            "📅 Deadline",
+            value=existing.get("deadline", date.today()),
+            min_value=date.today(),
+            key=f"date_{i}"
+        )
+
+        priority = st.slider(
+            "🔥 Priority",
+            1, 5,
+            value=existing.get("priority", 1),
+            key=f"diff_{i}"
+        )
+
+        reminder=st.checkbox(
+            "⏰Remind me!",
+            value=existing.get("reminder", False),
+            key=f"remind_{i}"
+        )
+
+        if st.session_state.error:
+            st.error(st.session_state.error)
+
+        # ✅ BUTTONS LAST (BOTTOM)
+        col1, col2, col3, col4 = st.columns(4)
+
+        with col1:
+            if i > 1 and st.button("⬅ Previous"):
                 st.session_state.tasks_data[i] = {
                     "task": task,
                     "deadline": deadline,
-                    "priority": priority
+                    "priority": priority,
+                    "reminder": reminder
+                }
+                st.session_state.current_task -= 1
+                st.session_state.error = ""
+                st.rerun()
+        
+        with col2:
+            if i < j and j>1 and st.button("➡️ Next"):
+                st.session_state.tasks_data[i] = {
+                    "task": task,
+                    "deadline": deadline,
+                    "priority": priority,
+                    "reminder": reminder
                 }
                 st.session_state.current_task += 1
                 st.session_state.error = ""
                 st.rerun()
 
-    with col3:
-        if st.button("✅ Submit"):
-            if task.strip() == "":
-                st.session_state.error = "❌ Task cannot be empty"
-            elif task in [
-                t["task"] for idx, t in st.session_state.tasks_data.items()
-                if idx != i
-            ]:
-                st.session_state.error = "❌ Duplicate task not allowed"
-            else:
-                st.session_state.tasks_data[i] = {
-                    "task": task,
-                    "deadline": deadline,
-                    "priority": priority
-                }
+        with col3:
+            if st.button("➕ Add"):
+                if task.strip() == "":
+                    st.session_state.error = "❌ Task cannot be empty"
+                elif task in [
+                    t["task"] for idx, t in st.session_state.tasks_data.items()
+                    if idx != i
+                ]:
+                    st.session_state.error = "❌ Duplicate task not allowed"
+                else:
+                    st.session_state.tasks_data[i] = {
+                        "task": task,
+                        "deadline": deadline,
+                        "priority": priority,
+                        "reminder": reminder
+                    }
+                    st.session_state.current_task =j+1
+                    st.session_state.error = ""
+                    st.rerun()
 
-                for t in st.session_state.tasks_data.values():
-                    try:
-                        cursor.execute(
-                            f"INSERT INTO {user_table} (task, deadline, priority) VALUES (?, ?, ?)",
-                            (t["task"], str(t["deadline"]), t["priority"])
-                        )
-                    except:
-                        pass
+        with col4:
+            if st.button("✅ Submit"):
+                if task.strip() == "":
+                    st.session_state.error = "❌ Task cannot be empty"
+                elif task in [
+                    t["task"] for idx, t in st.session_state.tasks_data.items()
+                    if idx != i
+                    ]:
+                    st.session_state.error = "❌ Duplicate task not allowed"
+                else:
+                    st.session_state.tasks_data[i] = {
+                        "task": task,
+                        "deadline": deadline,
+                        "priority": priority,
+                        "reminder": reminder
+                    }
+
+                    for t in st.session_state.tasks_data.values():
+                        try:
+                            cursor.execute(
+                                f"INSERT INTO {user_table} (task, deadline, priority, reminder) VALUES (?, ?, ?,?)",
+                                (t["task"], str(t["deadline"]), t["priority"],str(t["reminder"]))
+                            )
+                        except:
+                            pass
+                    conn.commit()
+
+                    st.session_state.submitted = True
+                    st.session_state.tasks_data = {}
+                    st.session_state.current_task = 1
+                    st.session_state.error = ""
+                    st.rerun()
 
                 conn.commit()
-                st.session_state.submitted = True
-                st.session_state.tasks_data = {}
-                st.session_state.current_task = 1
-                st.session_state.error = ""
-                st.rerun()
 
-            conn.commit()
-           # 🎉 SHOW SUCCESS MESSAGE & REDIRECT BUTTON
-    if st.session_state.submitted:
-       st.success("Task added successfully 👍")
+        # SHOW SUCCESS MESSAGE
+        if st.session_state.submitted:
+            st.success("Task added successfully 👍")
+            st.session_state.submitted=False
 
-       if st.button("📋 My Tasks"):
-        st.session_state.submitted = False
-        st.session_state.page = "My Tasks"
-        st.rerun()
+        # ADD TASK BUTTON AT BOTTOM OF HOME PAGE
+        if st.button("📋 My Tasks"):
+            st.session_state.page = "My Tasks"
+            st.rerun()
 
-# MY TASKS
-elif st.session_state.page == "My Tasks":
-    st.markdown("## 📋 My Tasks")
+    # MY TASKS
+    if st.session_state.page == "My Tasks":
+        st.markdown("## 📋 My Tasks")
 
-    cursor.execute(f"SELECT id, task, deadline, priority task_status FROM {user_table}")
-    rows = cursor.fetchall()
+        cursor.execute(f"SELECT id, task, deadline, priority, task_status, reminder FROM {user_table}")
+        rows = cursor.fetchall()
 
-    if not rows:
-        st.info("No tasks yet.")
-    else:
-        for tid, task, deadline, priority, task_status in rows:
-            status = "✅ Done" if task_status else "⏳ Pending"
-            st.markdown(f"""
-            ### 📝 {task}
-            **📅 Deadline:** {deadline}  
-            **🔥 Priority:** {priority}  
-            **📌 Status:** {status}
-            """)
+        if not rows:
+            st.info("No tasks yet.")
+        else:
+            for tid, task, deadline, priority, reminder,task_status in rows:
+                status = "✅ Done" if task_status else "⏳ Pending"
+                st.markdown(f"""
+                ### 📝 {task}
+                **📅 Deadline:** {deadline}  
+                **🔥 Priority:** {priority} 
+                **⏰ Reminder:** {reminder}
+                **📌 Status:** {status}
+                """)
 
-            if not task_status :
-                if st.button("✔ Mark as Done", key=f"done_{tid}"):
-                    cursor.execute(f"UPDATE {user_table} SET task_status=1 WHERE id=?", (tid,))
-                    conn.commit()
-                    st.rerun()
-            st.divider()
-
-# EDIT TASK
-elif st.session_state.page == "Edit Task":
-    st.markdown("## ✏️ Edit Tasks")
-
-    cursor.execute(f"SELECT id, task, deadline, priority FROM {user_table} WHERE task_status=0")
-    rows = cursor.fetchall()
-
-    if not rows:
-        st.info("No Task to edit .")
-    else:
-        for tid, task, deadline, priority in rows:
-            with st.expander(f"✏️ Edit: {task}"):
-                new_task = st.text_input("Task", task, key=f"et_{tid}")
-                new_deadline = st.date_input("Deadline", date.fromisoformat(deadline), key=f"ed_{tid}")
-                new_priority = st.slider("Priority", 1, 5, priority , key=f"ef_{tid}")
-
-                if st.button("💾 Update Task", key=f"up_{tid}"):
-                    try:
-                        cursor.execute(f"""
-                            UPDATE {user_table}
-                            SET task=?, deadline=?, priority=?
-                            WHERE id=?
-                        """, (new_task, str(new_deadline), new_priority, tid))
+                if not task_status :
+                    if st.button("✔ Mark as Done", key=f"done_{tid}"):
+                        cursor.execute(f"UPDATE {user_table} SET task_status=1 WHERE id=?", (tid,))
                         conn.commit()
-                        st.success("✅ Task updated!")
                         st.rerun()
-                    except:
-                        st.error("❌ Duplicate task not allowed")
+                st.divider()
+
+    # EDIT TASK
+    if st.session_state.page == "Edit Task":
+        st.markdown("## ✏️ Edit Tasks")
+
+        cursor.execute(f"SELECT id, task, deadline, priority, reminder FROM {user_table} WHERE task_status=0")
+        rows = cursor.fetchall()
+
+        if not rows:
+            st.info("No Task to edit.")
+        else:
+            for tid, task, deadline, priority, reminder in rows:
+                with st.expander(f"✏️ Edit: {task}"):
+                    new_task = st.text_input("Task", task, key=f"et_{tid}")
+                    new_deadline = st.date_input("Deadline", date.fromisoformat(deadline), key=f"ed_{tid}")
+                    new_priority = st.slider("Priority", 1, 5, priority , key=f"ef_{tid}")
+                    new_reminder = st.checkbox("Reminder",reminder,key=f"er_{tid}")
+
+                    if st.button("💾 Update Task", key=f"up_{tid}"):
+                        try:
+                            cursor.execute(f"""
+                                UPDATE {user_table}
+                                SET task=?, deadline=?, priority=?, reminder=?
+                                WHERE id=?
+                            """, (new_task, str(new_deadline), new_priority,new_reminder, tid))
+                            conn.commit()
+                            st.success("✅ Task updated!")
+                            st.rerun()
+                        except:
+                            st.error("❌ Duplicate task not allowed")

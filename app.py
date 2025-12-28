@@ -1,7 +1,7 @@
 import streamlit as st 
 from database import Create_Users
 from Login_page import signup , login
-from dashboard import dashboard 
+from dashboard import dashboard
 
 
 st.set_page_config(
@@ -35,7 +35,6 @@ if st.session_state.flash_msg :
     st.session_state.flash_msg = None
 
 if st.session_state.page == "home" :
-
     st.title("✅TASKY")
     st.caption("Plan Smart . Finish Faster")
 
@@ -207,8 +206,8 @@ if st.session_state.show_login and not st.session_state.logged_in :
                     st.rerun()
                 else :
                     st.error("Invalid Email or Password")
-                
+
     login_popup()
 
-if st.session_state.logged_in :
-    dashboard()
+if st.session_state.page == "dashboard" :
+    dashboard(st.session_state.user)
