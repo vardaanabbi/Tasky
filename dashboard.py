@@ -194,7 +194,7 @@ def dashboard(user):
                     "task": task,
                     "deadline": deadline,
                     "priority": priority,
-                    "reminder": reminder
+                    "reminder": "ON" if reminder==True else "OFF"
                 }
                 st.session_state.current_task -= 1
                 st.session_state.error = ""
@@ -206,7 +206,7 @@ def dashboard(user):
                     "task": task,
                     "deadline": deadline,
                     "priority": priority,
-                    "reminder": reminder
+                    "reminder": "ON" if reminder==True else "OFF"
                 }
                 st.session_state.current_task += 1
                 st.session_state.error = ""
@@ -226,7 +226,7 @@ def dashboard(user):
                         "task": task,
                         "deadline": deadline,
                         "priority": priority,
-                        "reminder": reminder
+                        "reminder": "ON" if reminder==True else "OFF"
                     }
                     st.session_state.current_task =j+1
                     st.session_state.error = ""
@@ -246,14 +246,14 @@ def dashboard(user):
                         "task": task,
                         "deadline": deadline,
                         "priority": priority,
-                        "reminder": reminder
+                        "reminder": "ON" if reminder==True else "OFF"
                     }
 
                     for t in st.session_state.tasks_data.values():
                         try:
                             cursor.execute(
                                 f"INSERT INTO {user_table} (task, deadline, priority, reminder) VALUES (?, ?, ?,?)",
-                                (t["task"], str(t["deadline"]), t["priority"],str(t["reminder"]))
+                                (t["task"], str(t["deadline"]), t["priority"],t["reminder"])
                             )
                         except:
                             pass
@@ -293,7 +293,7 @@ def dashboard(user):
                 ### 📝 {task}
                 **📅 Deadline:** {deadline}  
                 **🔥 Priority:** {priority} 
-                **⏰ Reminder:** {reminder}
+                **📧 Email Reminder:** {reminder}
                 **📌 Status:** {status}
                 """)
 
@@ -312,24 +312,50 @@ def dashboard(user):
         rows = cursor.fetchall()
 
         if not rows:
-            st.info("No Task to edit.")
+            st.info("No task to edit.")
         else:
             for tid, task, deadline, priority, reminder in rows:
                 with st.expander(f"✏️ Edit: {task}"):
                     new_task = st.text_input("Task", task, key=f"et_{tid}")
                     new_deadline = st.date_input("Deadline", date.fromisoformat(deadline), key=f"ed_{tid}")
                     new_priority = st.slider("Priority", 1, 5, priority , key=f"ef_{tid}")
-                    new_reminder = st.checkbox("Reminder",reminder,key=f"er_{tid}")
+                    new_reminder = st.checkbox("Email Reminder",value=True if reminder=="ON" else False,key=f"er_{tid}")
 
-                    if st.button("💾 Update Task", key=f"up_{tid}"):
-                        try:
-                            cursor.execute(f"""
-                                UPDATE {user_table}
-                                SET task=?, deadline=?, priority=?, reminder=?
-                                WHERE id=?
-                            """, (new_task, str(new_deadline), new_priority,new_reminder, tid))
-                            conn.commit()
-                            st.success("✅ Task updated!")
-                            st.rerun()
-                        except:
-                            st.error("❌ Duplicate task not allowed")
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        if st.button("💾 Update Task", key=f"up_{tid}"):
+                            try:
+                                cursor.execute(f"""
+                                    UPDATE {user_table}
+                                    SET task=?, deadline=?, priority=?, reminder=?
+                                    WHERE id=?
+                                """, (new_task, str(new_deadline), new_priority, "ON" if new_reminder==True else "OFF", tid))
+                                conn.commit()
+                                st.success("✅ Task updated!")
+                                st.rerun()
+                            except:
+                                pass
+
+                    with col2:
+                        if st.button("🗑️ Delete Task", key=f"del_tid{tid}"):
+                            @st.dialog("Confirm deletion:")
+                            def confirm():
+                                st.info("Are you sure to delete this task?")
+                                st.caption("*This action cannot be undone.")
+
+                                cancel,yes=st.columns(2)
+                                with cancel:
+                                    if st.button("❌Cancel"):
+                                        st.rerun()
+                                
+                                with yes:
+                                    if st.button("🗑️Yes, delete"):
+                                        cursor.execute(f"""
+                                            delete from {user_table}
+                                            WHERE id=?
+                                        """, (tid,))
+                                        conn.commit()
+                                        st.success("✅ Task deleted!")
+                                        st.rerun()
+                            confirm()
