@@ -26,6 +26,8 @@ def check_and_send_emails():
 	target=(date.today()+timedelta(days=2))
 	today=date.today().isoformat()
 
+	print(f"target:{target}, type: {type(target)}, today:{today}, type:{type(today)}")
+
 	cursor.execute(f"SELECT email,task,deadline,priority FROM reminders where reminder='ON' AND task_status=0 AND reminded=0 AND deadline<=? AND deadline>?",(target,today))
 	tasks=cursor.fetchall()
 
@@ -34,13 +36,13 @@ def check_and_send_emails():
 			try:
 				send_email(task,deadline,priority,email)
 
-				cursor.execute(f"UPDATE {user_table} SET reminded=1 WHERE task={task} ")
 				cursor.execute(f"UPDATE reminders SET reminded=1 WHERE email=? AND task=? ", (email,task))
 				conn.commit()
+
+				print(f"Reminder Sent for task:{task}",)
 			except Exception as e:
 				print(f"***************[ERROR] Reminder:{e}**********************",)
-			finally:
-				conn.close()
+	conn.close()
 
 if __name__=="__main__":
 	scheduler=BlockingScheduler()

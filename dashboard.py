@@ -2,7 +2,6 @@ import streamlit as st
 import time
 from database import database_connection, sql
 from datetime import datetime,date
-# from Email_reminder import check_and_send_emails
 
 def dashboard(user):
     # DATABASE 
@@ -24,8 +23,7 @@ def dashboard(user):
         deadline TEXT,
         priority INTEGER,
         task_status INTEGER DEFAULT 0,
-        reminder TEXT DEFAULT False,
-        reminded INTEGER DEFAULT 0
+        reminder TEXT DEFAULT False
     )
     """)
     conn.commit()
