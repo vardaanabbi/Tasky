@@ -4,39 +4,36 @@ A web-based Task Manager application that helps you add, manage, and organize ta
 
 ## Features
 
-    💠Add Tasks: Quickly create tasks with titles, descriptions, priority levels, and deadlines.
-    💠Update & Delete Tasks: Edit task details or remove completed/obsolete tasks.
-    💠Task Sorting: Automatically sorts tasks based on priority and deadlines for better task management.
-    💠Email Reminders: Sends email notifications to remind users about upcoming or overdue tasks.
-    💠Future AI Integration: Work is in progress to integrate AI capabilities to generate roadmaps and intelligent suggestions for completing tasks efficiently.
+    💠Add Tasks             : Quickly create tasks with titles, descriptions, priority levels, and deadlines.
+    💠Update & Delete Tasks : Edit task details or remove completed/obsolete tasks.
+    💠Task Sorting          : Automatically sorts tasks based on priority and deadlines for better task management.
+    💠Email Reminders       : Sends email notifications to remind users about upcoming or overdue tasks.
+    💠Future AI Integration : Work is in progress to integrate AI capabilities to generate roadmaps and intelligent suggestions for completing tasks efficiently.
 
 ## Technology Stack
-    💠 Frontend: Streamlit (Python)
-    💠 Backend: SQLite (for task database)
-    💠 Email Notifications: SMTP
-    💠 Python Packages: pandas, datetime, smtplib, etc.
+    💠 Frontend             : Streamlit (Python)
+    💠 Backend              : SQLite (for task database)
+    💠 Email Notifications  : SMTP
+    💠 Python Packages      : pandas, datetime, smtplib, etc.
 
 ## Installation
 
-###     Clone the repository:
-            git clone <repository_url>
-            cd task-manager
+### Clone the repository:
+    git clone <repository_url>
+    cd task-manager
 
-###     Create and activate a virtual environment:
+### Create and activate a virtual environment:
+    python -m venv venv
+    # Windows
+    venv\Scripts\activate
+    # Linux/Mac
+    source venv/bin/activate
 
-            python -m venv venv
-            # Windows
-            venv\Scripts\activate
-            # Linux/Mac
-            source venv/bin/activate
+### Install dependencies:
+    pip install -r requirements.txt
 
-###     Install dependencies:
-            pip install -r requirements.txt
-
-
-###     Run the application:
-
-            streamlit run app.py
+### Run the application:
+    streamlit run app.py
 
 ## Usage
     Open the app in your browser.
