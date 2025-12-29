@@ -34,6 +34,7 @@ A web-based Task Manager application that helps you add, manage, and organize ta
 
 ### Run the application:
     streamlit run app.py
+    python run Email_reminder.py
 
 ## Usage
     Open the app in your browser.
