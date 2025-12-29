@@ -20,7 +20,7 @@ A web-based Task Manager application that helps you add, manage, and organize ta
 
 ### Clone the repository:
     git clone <repository_url>
-    cd Team-Code-Blooded
+    cd Team-Code-Blooded-
 
 ### Create and activate a virtual environment:
     python -m venv venv     
