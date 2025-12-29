@@ -5,8 +5,8 @@ from datetime import date, timedelta
 from database import database_connection
 from apscheduler.schedulers.blocking import BlockingScheduler
 
-server_email_add="@gmail.com"
-server_email_pass=""
+server_email_add="Tasky3679@gmail.com"
+server_email_pass="bwmpqgumeylwddlh"
 
 def send_email(task,due_date,priority,email_to):
     msg=MIMEMultipart()
