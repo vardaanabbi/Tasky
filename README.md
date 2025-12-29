@@ -1,4 +1,4 @@
-# Task Manager
+# Tasky - Your Task Manager
 
 A web-based Task Manager application that helps you add, manage, and organize tasks efficiently. Designed to improve productivity, it supports task tracking with deadlines, priorities, and automated reminders.
 
