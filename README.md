@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 📝 Tasky – Smart Task Management Web Application
 
 Tasky is a **smart task management web application** built to help users organize, prioritize, and complete their tasks efficiently.  
@@ -102,7 +101,6 @@ Together, we successfully delivered a **real-world problem-solving solution** in
 Looking to achieve more ahead !
 
 ---
-=======
 # Tasky - Your Task Manager
 
 A web-based Task Manager application that helps you add, manage, and organize tasks efficiently. Designed to improve productivity, it supports task tracking with deadlines, priorities, and automated reminders.
@@ -145,4 +143,3 @@ A web-based Task Manager application that helps you add, manage, and organize ta
     Tasks will automatically sort based on priority and deadline.
     Receive email reminders for upcoming tasks.
     Future updates will include AI-generated task roadmaps.
->>>>>>> 3de650d91e79a3a98a9e0a96e47ee5f55c28e3f2
