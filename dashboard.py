@@ -58,6 +58,10 @@ def dashboard(user):
     if "submitted" not in st.session_state:
         st.session_state.submitted = False
 
+    def logout():
+        for key in list(st.session_state.keys()):
+            del st.session_state[key]
+        st.rerun
     # LAYOUT
     st.markdown(
         """
@@ -98,6 +102,12 @@ def dashboard(user):
     pages = ["Home", "Add Tasks", "My Tasks", "Manage Tasks"]
 
     menu = st.sidebar.radio("Choose your action:", pages, key="menu")
+
+    st.sidebar.divider()
+    st.sidebar.button(
+        "🚪Logout",
+        on_click=logout
+    )
 
     # Wish
     hour = datetime.now().hour
