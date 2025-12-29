@@ -62,7 +62,7 @@ def dashboard(user):
     st.markdown(
         """
     <style>
-    .stApp { background: #000000; font-family: 'Inter', sans-serif; }
+    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif; }
 
     h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
     h2 { font-size: 32px; font-weight: 800; }
