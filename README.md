@@ -76,7 +76,7 @@ This project was built collaboratively by a **team of three members**, each cont
 - Implemented **Login / Signup Popup**
 - Built the **Authentication System** using SQLite and session management
 
-### 👤 Aadarsh Balooni
+### 👤 Aadarsh Baloni
 - Developed the **Dashboard**
 - Implemented **Task CRUD operations** (Add, Edit, Update, Delete)
 - Managed **Task Display and Progress Tracking**
