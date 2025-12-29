@@ -20,14 +20,12 @@ A web-based Task Manager application that helps you add, manage, and organize ta
 
 ### Clone the repository:
     git clone <repository_url>
-    cd task-manager
+    cd Team-Code-Blooded
 
 ### Create and activate a virtual environment:
-    python -m venv venv
-    # Windows
-    venv\Scripts\activate
-    # Linux/Mac
-    source venv/bin/activate
+    python -m venv venv     
+    venv\Scripts\activate        # Windows
+    source venv/bin/activate     # Linux/Mac
 
 ### Install dependencies:
     pip install -r requirements.txt
