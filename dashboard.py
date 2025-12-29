@@ -2,9 +2,7 @@ import streamlit as st
 import time
 from database import database_connection, sql
 from datetime import datetime,date
-from Email_reminder import check_and_send_emails
-
-# check_and_send_emails()
+# from Email_reminder import check_and_send_emails
 
 def dashboard(user):
     # DATABASE 
@@ -91,10 +89,7 @@ def dashboard(user):
 
     # SIDEBAR 
     st.sidebar.markdown("## 📊 Dashboard")
-    pages = ["Home", "Add Task", "My Tasks", "Edit Task"]
-
-    # if "page" not in st.session_state:
-    #     st.session_state.page = "Home"
+    pages = ["Home", "Add Tasks", "My Tasks", "Manage Tasks"]
 
     menu = st.sidebar.radio(
         "",
@@ -142,13 +137,13 @@ def dashboard(user):
 
         # ⬇️ ADD TASK BUTTON AT BOTTOM OF HOME PAGE
         if st.button("➕ Add Task"):
-            st.session_state.page = "Add Task"
+            menu = "Add Task"
             st.rerun()
 
         st.markdown("</div>", unsafe_allow_html=True)
 
     # ADD TASK
-    if menu == "Add Task":
+    if menu == "Add Tasks":
         i = st.session_state.current_task
         st.markdown(f"## ➕ Add Task {i}")
 
@@ -259,6 +254,10 @@ def dashboard(user):
                                 f"INSERT INTO {user_table} (task, deadline, priority, reminder) VALUES (?, ?, ?,?)",
                                 (t["task"], str(t["deadline"]), t["priority"],t["reminder"])
                             )
+                            cursor.execute(
+                                f"INSERT INTO reminders (email, task, deadline, priority, reminder) VALUES (?,?,?,?,?)",
+                                (user_mail,t["task"], str(t["deadline"]), t["priority"],t["reminder"])
+                            )
                         except:
                             pass
 
@@ -279,7 +278,7 @@ def dashboard(user):
 
         # ADD TASK BUTTON AT BOTTOM OF HOME PAGE
         if st.button("📋 My Tasks"):
-            st.session_state.page = "My Tasks"
+            menu = "My Tasks"
             st.rerun()
 
     # MY TASKS
@@ -305,12 +304,14 @@ def dashboard(user):
                 if not task_status :
                     if st.button("✔ Mark as Done", key=f"done_{tid}"):
                         cursor.execute(f"UPDATE {user_table} SET task_status=1 WHERE id=?", (tid,))
+
+                        cursor.execute(f"UPDATE reminders SET task_status=1 WHERE email=? AND task=?", (user_mail,task))
                         conn.commit()
                         st.rerun()
                 st.divider()
 
     # EDIT TASK
-    if menu == "Edit Task":
+    if menu == "Manage Tasks":
         st.markdown("## ✏️ Edit Tasks")
 
         cursor.execute(f"SELECT id, task, deadline, priority, reminder FROM {user_table} WHERE task_status=0")
@@ -335,7 +336,16 @@ def dashboard(user):
                                     UPDATE {user_table}
                                     SET task=?, deadline=?, priority=?, reminder=?
                                     WHERE id=?
-                                """, (new_task, str(new_deadline), new_priority, "ON" if new_reminder==True else "OFF", tid))
+                                """, 
+                                (new_task, str(new_deadline), new_priority, "ON" if new_reminder==True else "OFF", tid))
+
+                                cursor.execute(f"""
+                                    UPDATE reminders
+                                    SET task=?, deadline=?, priority=?, reminder=?
+                                    WHERE email=? AND task=?
+                                """, 
+                                (new_task, str(new_deadline), new_priority, "ON" if new_reminder==True else "OFF", user_mail,task))
+
                                 conn.commit()
 
                                 st.info("✅ Task updated!")
@@ -361,6 +371,12 @@ def dashboard(user):
                                             delete from {user_table}
                                             WHERE id=?
                                         """, (tid,))
+
+                                        cursor.execute(f"""
+                                            delete from reminders
+                                            WHERE email=? AND task=?
+                                        """, (user_mail,task))
+
                                         conn.commit()
                                         st.success("✅ Task deleted!")
                                         st.rerun()
