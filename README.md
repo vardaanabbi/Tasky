@@ -31,8 +31,8 @@ A web-based Task Manager application that helps you add, manage, and organize ta
     pip install -r requirements.txt
 
 ### Run the application:
-    streamlit run app.py
-    python run Email_reminder.py
+    streamlit run app.py         #In terminal 1         
+    python run Email_reminder.py #In terminal 2
 
 ## Usage
     Open the app in your browser.
