@@ -179,6 +179,7 @@ if st.session_state.show_login and not st.session_state.logged_in :
 
             if st.button("Sign-Up"):
                 if signup(name , email , password):
+                    print(f"signup:{email.strip()}")
                     st.session_state.flash_msg ="Account Created Successfully ! Please Sign In ."
                     st.session_state.auth_tab = "login"
                     st.session_state.signup_done = True
@@ -198,6 +199,7 @@ if st.session_state.show_login and not st.session_state.logged_in :
                 user = login(email , password)
 
                 if user:
+                    print(f"login:{email.strip()}")
                     st.success("Signed In Successfully 👍")
                     st.session_state.logged_in = True
                     st.session_state.user = user

@@ -5,7 +5,6 @@ def hash_pass(password):
     return hash.sha256(password.encode()).hexdigest()
 
 def signup(name , email , password):
-    print(f"signup: '{email}','{email.strip()}'")
     connection = database_connection()
     cursor = connection.cursor()
     try:
@@ -20,7 +19,6 @@ def signup(name , email , password):
         connection.close()
                        
 def login(email , password):
-    print(f"login: '{email}','{email.strip()}'")
     connection = database_connection()
     cursor = connection.cursor()
     cursor.execute("SELECT * FROM Tasky_Users WHERE email = ? AND password = ?",(email.strip() , hash_pass(password)))                    
