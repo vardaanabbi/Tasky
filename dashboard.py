@@ -12,6 +12,7 @@ def dashboard(user):
 
     user_name = user[1]
     user_mail = user[2]
+    user_pass = user[3]
 
     # CONVERT MAIL TO VALID TABLE NAME--------
     user_table = user_mail.replace("@", "_").replace(".", "_")
@@ -57,57 +58,92 @@ def dashboard(user):
         st.session_state.error = ""
     if "submitted" not in st.session_state:
         st.session_state.submitted = False
+    if "dark_mode" not in st.session_state:
+        st.session_state.dark_mode= False
+
+    # LAYOUT
+    
+    if st.session_state.dark_mode:
+        st.markdown(
+        """
+        <style>
+        .stApp { background-color: black ; font-family: 'Inter', sans-serif; color: white; }
+        .stSidebar {background: grey ;}
+
+        h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
+        h2 { font-size: 32px; font-weight: 800; }
+        h3 { font-size: 26px; font-weight: 700; }
+        label { font-size: 22px; font-weight: 700; color: white;}
+                    
+        div.stButton > button {
+            background-color: #2563eb;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            border-radius: 12px;
+            padding: 12px 30px;
+            transition: all 0.25s ease-in-out;
+        }
+
+        div.stButton > button:hover {
+            background-color: #1e40af !important; /* dark blue */
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        st
+        </style>
+        """,
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+        """
+        <style>
+        .stApp { background: white ; font-family: 'Inter', sans-serif; color: black; }
+        h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
+        h2 { font-size: 32px; font-weight: 800; }
+        h3 { font-size: 26px; font-weight: 700; }
+        label { font-size: 22px; font-weight: 700; }
+                    
+        div.stButton > button {
+            background-color: #2563eb;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            border-radius: 12px;
+            padding: 12px 30px;
+            transition: all 0.25s ease-in-out;
+        }
+
+        div.stButton > button:hover {
+            background-color: #1e40af !important; /* dark blue */
+            color: white !important;
+            transform: translateY(-2px);
+        </style>
+        """,
+            unsafe_allow_html=True,
+        )
+    
 
     def logout():
         for key in list(st.session_state.keys()):
             del st.session_state[key]
         st.rerun
-    # LAYOUT
-    st.markdown(
-        """
-    <style>
-    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif; }
-
-    h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
-    h2 { font-size: 32px; font-weight: 800; }
-    h3 { font-size: 26px; font-weight: 700; }
-    label { font-size: 22px; font-weight: 700; }
-                
-    div.stButton > button {
-        background-color: #2563eb;
-        color: white;
-        font-weight: 700;
-        font-size: 18px;
-        border-radius: 12px;
-        padding: 12px 30px;
-        transition: all 0.25s ease-in-out;
-    }
-
-    div.stButton > button:hover {
-        background-color: #1e40af !important; /* dark blue */
-        color: white !important;
-        transform: translateY(-2px);
-    }
-
-    </style>
-    """,
-        unsafe_allow_html=True,
-    )
 
     def go_to(page):
-        st.session_state.menu=page
+        st.session_state.menu = page
 
+        
     # SIDEBAR
     st.sidebar.markdown("## 📊 Dashboard")
-    pages = ["Home", "Add Tasks", "My Tasks", "Manage Tasks"]
+    pages = ["Home", "Add Tasks", "My Tasks", "Manage Tasks", "Settings"]
 
     menu = st.sidebar.radio("Choose your action:", pages, key="menu")
-
     st.sidebar.divider()
-    st.sidebar.button(
-        "🚪Logout",
-        on_click=logout
-    )
+    st.sidebar.toggle("🌙 Dark mode", key="dark_mode")
+    st.sidebar.divider()
+    st.sidebar.button("🚪Logout", on_click=logout)
 
     # Wish
     hour = datetime.now().hour
@@ -147,7 +183,7 @@ def dashboard(user):
         st.markdown("<br><br>", unsafe_allow_html=True)
 
         # ⬇️ ADD TASK BUTTON AT BOTTOM OF HOME PAGE
-        if st.button("➕ Add Task",on_click=go_to,args=("Add Tasks",)):
+        if st.button("➕ Add Task", on_click=go_to, args=("Add Tasks",)):
             pass
 
         st.markdown("</div>", unsafe_allow_html=True)
@@ -295,7 +331,7 @@ def dashboard(user):
             st.session_state.submitted = False
 
         # ADD TASK BUTTON AT BOTTOM OF HOME PAGE
-        if st.button("📋 My Tasks",on_click=go_to,args=("My Tasks",)):
+        if st.button("📋 My Tasks", on_click=go_to, args=("My Tasks",)):
             pass
 
     # MY TASKS
@@ -448,3 +484,17 @@ def dashboard(user):
                                         st.rerun()
 
                             confirm()
+
+    # Settings
+    if menu == "Settings":
+
+        st.markdown("## ⚙️ Settings")
+
+        with st.expander("📋 User Details:"):
+            new_username = st.text_input("Username:", user_name, key="new_username")
+            new_email    = st.text_input("Email address:", user_mail, key="new_email")
+            new_password = st.text_input("Password:", user_pass, type= "password",key="new_password")
+
+        # with st.expander("📋 Preferences:"):
+        
+
