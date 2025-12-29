@@ -2,11 +2,9 @@ import streamlit as st
 import time
 from database import database_connection, sql
 from datetime import datetime,date
-from Email_reminder import check_and_send_emails
-
-# check_and_send_emails()
 
 def dashboard(user):
+    
     # DATABASE 
     conn = database_connection()
     cursor = conn.cursor()
@@ -26,38 +24,37 @@ def dashboard(user):
         deadline TEXT,
         priority INTEGER,
         task_status INTEGER DEFAULT 0,
-        reminder TEXT DEFAULT False,
-        reminded INTEGER DEFAULT 0
+        reminder TEXT DEFAULT False
     )
     """)
     conn.commit()
-    
-    #SESSION STATE 
-    defaults = {
-        "animated": False,
-        "page": "Home",
-        "current_task": 1,
-        "tasks_data": {},
-        "error": "",
-        "submitted": False  
-    }
 
-    if "animated" not in st.session_state:
-            st.session_state.animated = False
-    if "page" not in st.session_state:
-            st.session_state.page = "Home"
-    if "current_task" not in st.session_state:
-            st.session_state.current_task = 1
-    if "tasks_data" not in st.session_state:
-            st.session_state.tasks_data = {}
-    if "error" not in st.session_state:
-            st.session_state.error = ""
-    if "submitted" not in st.session_state:
-            st.session_state.submitted = False
+    #SESSION STATE 
+    # defaults = {
+    #     "animated": False,
+    #     "page": "Home",
+    #     "current_task": 1,
+    #     "tasks_data": {},
+    #     "error": "",
+    #     "submitted": False  
+    # }
 
     # for k, v in defaults.items():
     #     if k not in st.session_state:
     #         st.session_state[k] = v
+
+    if "animated" not in st.session_state:
+        st.session_state.animated = False
+    if "page" not in st.session_state:
+        st.session_state.page = "Home"
+    if "current_task" not in st.session_state:
+        st.session_state.current_task = 1
+    if "tasks_data" not in st.session_state:
+        st.session_state.tasks_data = {}
+    if "error" not in st.session_state:
+        st.session_state.error = ""
+    if "submitted" not in st.session_state:
+        st.session_state.submitted = False 
 
     #LAYOUT
     st.markdown("""
@@ -91,13 +88,10 @@ def dashboard(user):
 
     # SIDEBAR 
     st.sidebar.markdown("## 📊 Dashboard")
-    pages = ["Home", "Add Task", "My Tasks", "Edit Task"]
-
-    # if "page" not in st.session_state:
-    #     st.session_state.page = "Home"
+    pages = ["Home", "Add Tasks", "My Tasks", "Manage Tasks"]
 
     menu = st.sidebar.radio(
-        "",
+        "Choose your action:",
         pages,
         key="menu"
     )
@@ -111,7 +105,6 @@ def dashboard(user):
         greeting = "Good Afternoon"
     else:
         greeting = "Good Evening"
-
 
     # HOME 
     if menu == "Home":
@@ -142,13 +135,14 @@ def dashboard(user):
 
         # ⬇️ ADD TASK BUTTON AT BOTTOM OF HOME PAGE
         if st.button("➕ Add Task"):
-            st.session_state.page = "Add Task"
+            menu = "Add Task"
             st.rerun()
 
         st.markdown("</div>", unsafe_allow_html=True)
 
     # ADD TASK
-    if menu == "Add Task":
+    if menu == "Add Tasks":
+
         i = st.session_state.current_task
         st.markdown(f"## ➕ Add Task {i}")
 
@@ -259,6 +253,10 @@ def dashboard(user):
                                 f"INSERT INTO {user_table} (task, deadline, priority, reminder) VALUES (?, ?, ?,?)",
                                 (t["task"], str(t["deadline"]), t["priority"],t["reminder"])
                             )
+                            cursor.execute(
+                                f"INSERT INTO reminders (email, task, deadline, priority, reminder) VALUES (?,?,?,?,?)",
+                                (user_mail,t["task"], str(t["deadline"]), t["priority"],t["reminder"])
+                            )
                         except:
                             pass
 
@@ -274,16 +272,19 @@ def dashboard(user):
 
         # SHOW SUCCESS MESSAGE
         if st.session_state.submitted:
+            print("Added New Tasks ➕")
+
             st.success("Task added successfully 👍")
             st.session_state.submitted=False
 
         # ADD TASK BUTTON AT BOTTOM OF HOME PAGE
         if st.button("📋 My Tasks"):
-            st.session_state.page = "My Tasks"
+            menu = "My Tasks"
             st.rerun()
 
     # MY TASKS
     if menu == "My Tasks":
+
         st.markdown("## 📋 My Tasks")
 
         cursor.execute(f"SELECT id, task, deadline, priority, task_status, reminder FROM {user_table}")
@@ -304,13 +305,17 @@ def dashboard(user):
 
                 if not task_status :
                     if st.button("✔ Mark as Done", key=f"done_{tid}"):
+                        print(f"Task:{task} DONE✅")
                         cursor.execute(f"UPDATE {user_table} SET task_status=1 WHERE id=?", (tid,))
+
+                        cursor.execute(f"UPDATE reminders SET task_status=1 WHERE email=? AND task=?", (user_mail,task))
                         conn.commit()
                         st.rerun()
                 st.divider()
 
-    # EDIT TASK
-    if menu == "Edit Task":
+    # MANAGE TASKS
+    if menu == "Manage Tasks":
+
         st.markdown("## ✏️ Edit Tasks")
 
         cursor.execute(f"SELECT id, task, deadline, priority, reminder FROM {user_table} WHERE task_status=0")
@@ -335,10 +340,20 @@ def dashboard(user):
                                     UPDATE {user_table}
                                     SET task=?, deadline=?, priority=?, reminder=?
                                     WHERE id=?
-                                """, (new_task, str(new_deadline), new_priority, "ON" if new_reminder==True else "OFF", tid))
+                                """, 
+                                (new_task, str(new_deadline), new_priority, "ON" if new_reminder==True else "OFF", tid))
+
+                                cursor.execute(f"""
+                                    UPDATE reminders
+                                    SET task=?, deadline=?, priority=?, reminder=?
+                                    WHERE email=? AND task=?
+                                """, 
+                                (new_task, str(new_deadline), new_priority, "ON" if new_reminder==True else "OFF", user_mail,task))
+
                                 conn.commit()
 
                                 st.info("✅ Task updated!")
+                                print(f"Updated Task:{task} ✏️")
                             
                             except sql.IntegrityError as e:
                                 st.error("❌ Duplicate task not allowed")
@@ -357,10 +372,18 @@ def dashboard(user):
                                 
                                 with yes:
                                     if st.button("🗑️Yes, delete"):
+                                        print(f"Deleted Task:{task} 🗑️")
+
                                         cursor.execute(f"""
                                             delete from {user_table}
                                             WHERE id=?
                                         """, (tid,))
+
+                                        cursor.execute(f"""
+                                            delete from reminders
+                                            WHERE email=? AND task=?
+                                        """, (user_mail,task))
+
                                         conn.commit()
                                         st.success("✅ Task deleted!")
                                         st.rerun()
