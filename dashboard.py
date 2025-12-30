@@ -3,7 +3,6 @@ import time
 from database import database_connection, sql
 from datetime import datetime, date
 
-
 def dashboard(user):
 
     # DATABASE
@@ -134,16 +133,17 @@ def dashboard(user):
     def go_to(page):
         st.session_state.menu = page
 
-        
+     
     # SIDEBAR
+
+    st.sidebar.success("Select a page above :")
     st.sidebar.markdown("## 📊 Dashboard")
     pages = ["Home", "Add Tasks", "My Tasks", "Manage Tasks", "Settings"]
-
     menu = st.sidebar.radio("Choose your action:", pages, key="menu")
     st.sidebar.divider()
     st.sidebar.toggle("🌙 Dark mode", key="dark_mode")
     st.sidebar.divider()
-    st.sidebar.button("🚪Logout", on_click=logout)
+    st.sidebar.button("🚪Logout", on_click=logout , key="logout_button")
 
     # Wish
     hour = datetime.now().hour
@@ -497,4 +497,5 @@ def dashboard(user):
 
         # with st.expander("📋 Preferences:"):
         
+
 
