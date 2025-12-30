@@ -175,7 +175,7 @@ if st.session_state.show_login and not st.session_state.logged_in :
         with tab1 :
             name = st.text_input("Name" , key="name" , type="default")
             email = st.text_input("Email" , key= "sign-up_email")
-            password = st.text_input("Password" , type="password" , key="sign-up_pass")
+            password = st.text_input(" Create Password" , type="password" , key="sign-up_pass")
 
             if st.button("Sign-Up"):
                 if signup(name , email , password):
