@@ -17,7 +17,8 @@ if "signup_done" not in st.session_state:
     st.session_state.signup_done = False
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
-
+if "dark" not in st.session_state:
+    st.session_state.dark = False
 
 pages = {
     "": [
@@ -273,7 +274,11 @@ def nav_bar():
     nav.run()
 
     with st.sidebar:
-        st.toggle("Dark Mode",on_change=dark)
+        if st.toggle("Dark Mode"):
+            st.session_state.dark = True
+        else:
+            st.session_state.dark = False
+            
         st.button("Logout", on_click=logout)
 
 
