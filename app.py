@@ -126,7 +126,7 @@ def app():
     )
 
     st.markdown(
-        "<p style = 'text-align: center; font-family: Times New Roman ; font-size: 35px; font-weight: Bold'>Everything you need to Stay Organized</p>",
+        "<p style = 'texalign: center; font-family: Times New Roman ; font-size: 35px; font-weight: Bold'>Everything you need to Stay Organized</p>",
         unsafe_allow_html=True,
     )
     st.markdown(
