@@ -1,4 +1,5 @@
 import sqlite3 as sql 
+import hashlib as hash 
 
 def database_connection():
     return sql.connect("database.db" , check_same_thread=False)
@@ -28,3 +29,29 @@ def Create_Users():
     ''')
     connection.commit()
     connection.close()
+
+
+def hash_pass(password):
+    return hash.sha256(password.encode()).hexdigest()
+
+def signup(name , email , password):
+    connection = database_connection()
+    cursor = connection.cursor()
+    try:
+        cursor.execute('''
+        INSERT INTO Tasky_Users (name , email , password) VALUES (? , ? , ?)''' 
+        , (name , email.strip() , hash_pass(password)) )
+        connection.commit()
+        return True
+    except sql.IntegrityError:
+        return False
+    finally:
+        connection.close()
+                       
+def login(email , password):
+    connection = database_connection()
+    cursor = connection.cursor()
+    cursor.execute("SELECT * FROM Tasky_Users WHERE email = ? AND password = ?",(email.strip() , hash_pass(password)))                    
+    user = cursor.fetchone()
+    connection.close()
+    return user 

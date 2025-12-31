@@ -1,0 +1,175 @@
+import streamlit as st
+from database import database_connection,sql
+from datetime import date
+
+conn=database_connection()
+cursor=conn.cursor()
+
+if "deleted_selected" not in st.session_state:
+    st.session_state.delete_selected=[]
+if "multi_del" not in st.session_state:
+    st.session_state.multi_del=False
+if "flag" not in st.session_state:
+    st.session_state.flag=False
+
+user_mail =st.session_state.user_mail
+user_table = user_mail.replace("@", "_").replace(".", "_")
+
+colx,coly,colz=st.columns([0.6,0.2,0.2])
+with colx:
+    st.markdown("## ✏️ Edit Tasks")
+    
+print(st.session_state.delete_selected)
+with coly:
+    # print(st.session_state.delete_selected)
+    if len(st.session_state.delete_selected)>0:
+        if st.button("Delete"):
+            for tid,task in st.session_state.delete_selected:
+                cursor.execute(
+                    f"""
+                    delete from {user_table}
+                    WHERE id=?
+                """,
+                    (tid,),
+                )
+
+                cursor.execute(
+                    f"""
+                    delete from reminders
+                    WHERE email=? AND task=?
+                """,
+                    (user_mail, task),
+                )
+                conn.commit()
+
+with colz:
+    if st.button("Delete multiple"):
+        if not st.session_state.flag:
+            st.session_state.multi_del=True
+            st.session_state.flag=True
+        else:
+            st.session_state.flag=False
+            st.session_state.multi_del=False
+        st.rerun()
+
+cursor.execute(
+    f"SELECT id, task, deadline, priority, reminder FROM {user_table} WHERE task_status=0"
+)
+rows = cursor.fetchall()
+
+if not rows:
+    st.info("No task to edit.")
+else:
+    for tid, task, deadline, priority, reminder in rows:
+        col1,col2=st.columns([0.01,0.9])
+
+        with col1:
+            if st.session_state.multi_del:
+                if st.checkbox("d",label_visibility="hidden",key=f"{task}"):
+                    st.session_state.delete_selected.append((tid,task))
+                    print(st.session_state.delete_selected)
+        with col2:
+            with st.expander(f"✏️ Edit: {task}"):
+                new_task = st.text_input("Task", task, key=f"et_{tid}")
+                new_deadline = st.date_input(
+                    "Deadline", date.fromisoformat(deadline), key=f"ed_{tid}"
+                )
+                new_priority = st.slider(
+                    "Priority", 1, 5, priority, key=f"ef_{tid}"
+                )
+                new_reminder = st.checkbox(
+                    "Email Reminder",
+                    value=True if reminder == "ON" else False,
+                    key=f"er_{tid}",
+                )
+
+                cola, colb = st.columns(2)
+
+                with cola:
+                    if st.button("💾 Update Task", key=f"up_{tid}"):
+                        try:
+                            cursor.execute(
+                                f"""
+                                UPDATE {user_table}
+                                SET task=?, deadline=?, priority=?, reminder=?
+                                WHERE id=?
+                            """,
+                                (
+                                    new_task,
+                                    str(new_deadline),
+                                    new_priority,
+                                    "ON" if new_reminder == True else "OFF",
+                                    tid,
+                                ),
+                            )
+
+                            cursor.execute(
+                                f"""
+                                UPDATE reminders
+                                SET task=?, deadline=?, priority=?, reminder=?
+                                WHERE email=? AND task=?
+                            """,
+                                (
+                                    new_task,
+                                    str(new_deadline),
+                                    new_priority,
+                                    "ON" if new_reminder == True else "OFF",
+                                    user_mail,
+                                    task,
+                                ),
+                            )
+
+                            conn.commit()
+
+                            st.info("✅ Task updated!")
+                            print(f"Updated Task:{task} ✏️")
+
+                        except sql.IntegrityError as e:
+                            st.error("❌ Duplicate task not allowed")
+
+                with colb:
+                    if st.button("🗑️ Delete Task", key=f"del_tid{task}"):
+                        st.session_state["delete_tid"] = tid
+                        st.session_state["delete_task"] = task
+                        st.session_state["show_confirm"] = True
+
+if st.session_state.get("show_confirm"):
+    @st.dialog("Confirm deletion:")
+    def confirm():
+        tid = st.session_state["delete_tid"]
+        task = st.session_state["delete_task"]
+        st.info("Are you sure to delete this task?")
+        st.caption("*This action cannot be undone.")
+
+        cancel, yes = st.columns(2)
+        with cancel:
+            if st.button("❌Cancel"):
+                st.rerun()
+                st.session_state["show_confirm"] = False
+
+        with yes:
+            if st.button("🗑️Yes, delete"):
+                st.session_state["show_confirm"] = False
+                print(f"Deleted Task:{task} 🗑️")
+
+                cursor.execute(
+                    f"""
+                    delete from {user_table}
+                    WHERE id=?
+                """,
+                    (tid,),
+                )
+
+                cursor.execute(
+                    f"""
+                    delete from reminders
+                    WHERE email=? AND task=?
+                """,
+                    (user_mail, task),
+                )
+
+                conn.commit()
+                st.success("✅ Task deleted!")
+                st.rerun()
+
+    confirm()
