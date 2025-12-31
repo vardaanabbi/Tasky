@@ -7,6 +7,8 @@ cursor=conn.cursor()
 user_mail =st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
 
+st.session_state.tasks_data={}
+
 st.markdown("## 📋 My Tasks")
 
 cursor.execute(

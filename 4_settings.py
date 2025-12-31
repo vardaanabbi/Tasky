@@ -5,10 +5,8 @@ from database import database_connection
 conn=database_connection()
 cursor=conn.cursor()
 
-# user_name = st.session_state.user_name
-user_name="Utkarsh"
+user_name = st.session_state.user_name
 user_mail = st.session_state.user_mail
-# user_mail="uttkarshthakur651@gmail.com"
 
 user_table = user_mail.replace("@", "_").replace(".", "_")
 

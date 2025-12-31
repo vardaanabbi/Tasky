@@ -12,6 +12,8 @@ if "multi_del" not in st.session_state:
 if "flag" not in st.session_state:
     st.session_state.flag=False
 
+st.session_state.tasks_data={}
+
 user_mail =st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
 

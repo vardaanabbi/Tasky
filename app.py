@@ -51,12 +51,10 @@ def login_popup():
         if st.button("Sign-Up"):
             if signup(name, email, password):
                 print(f"signup\t: {name},{email.strip()}")
-                st.session_state.toast(
+                st.toast(
                     "Account Created Successfully ! Please Sign In .", icon="✅"
                 )
                 st.session_state.signup_done = True
-
-                st.rerun()
             else:
                 st.error("User Already Exists")
 
@@ -275,7 +273,7 @@ def nav_bar():
     nav.run()
 
     with st.sidebar:
-        st.divider()
+        st.toggle("Dark Mode",on_change=dark)
         st.button("Logout", on_click=logout)
 
 

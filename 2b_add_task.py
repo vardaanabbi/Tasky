@@ -45,8 +45,8 @@ def no_warning():
         t["task"] for idx, t in st.session_state.tasks_data.items() if idx != i
     ]:
         st.toast("Duplicate task not allowed", icon="❌")
-    elif task in all_tasks[0]:
-        st.toast("Task already exists in My Tasks", icon="❌")
+    elif all_tasks and task in all_tasks[0]:
+            st.toast("Task already exists in My Tasks", icon="❌")
     else:
         return True
     
@@ -82,6 +82,7 @@ with col2:
 with col3:
     if st.button("➕ Add"):
         if no_warning():
+            print(st.session_state.tasks_data)
             st.session_state.tasks_data[i] = {
                 "task": task,
                 "deadline": deadline,
