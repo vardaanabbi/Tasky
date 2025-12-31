@@ -20,22 +20,24 @@ if "logged_in" not in st.session_state:
 
 
 pages = {
-        "": [
-            st.Page("1_home.py", title="Home", icon="🏠"),
-            st.Page("3_roadmap.py", title="Roadmap", icon="📈"),
-            st.Page("4_settings.py", title="Settings", icon="⚙️"),
-            st.Page("5_about_us.py", title="About", icon="ℹ️"),
-        ],
-        "Dashboard":[
-            st.Page("2a_my_task.py", title="My Tasks"),
-            st.Page("2b_add_task.py", title="Add Task"),
-            st.Page("2c_manage_task.py", title="Manage Tasks"),
-        ]
-    }
+    "": [
+        st.Page("1_home.py", title="Home", icon="🏠"),
+        st.Page("3_roadmap.py", title="Roadmap", icon="📈"),
+        st.Page("4_settings.py", title="Settings", icon="⚙️"),
+        st.Page("5_about_us.py", title="About", icon="ℹ️"),
+    ],
+    "Dashboard": [
+        st.Page("2a_my_task.py", title="My Tasks"),
+        st.Page("2b_add_task.py", title="Add Task"),
+        st.Page("2c_manage_task.py", title="Manage Tasks"),
+    ],
+}
+
 
 def logout():
     st.session_state.clear()
-    st.navigation([st.Page("app.py",title="Login")])
+    st.navigation([st.Page("app.py", title="Login")])
+
 
 @st.dialog("Welcome Back")
 def login_popup():
@@ -94,7 +96,8 @@ def login_popup():
                 conn.commit()
                 st.rerun()
             else:
-                st.error("Invalid Email or Password")    
+                st.error("Invalid Email or Password")
+
 
 def app():
     st.title("✅TASKY")
@@ -262,7 +265,7 @@ def app():
     with col6:
         if st.button("### **Start Prioritizing Today**", width=300):
             login_popup()
-    
+
     Create_Users()
 
 

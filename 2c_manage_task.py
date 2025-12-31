@@ -19,7 +19,7 @@ colx,coly,colz=st.columns([0.6,0.2,0.2])
 with colx:
     st.markdown("## ✏️ Edit Tasks")
     
-print(st.session_state.delete_selected)
+# print(st.session_state.delete_selected)
 with coly:
     # print(st.session_state.delete_selected)
     if len(st.session_state.delete_selected)>0:
@@ -67,7 +67,7 @@ else:
             if st.session_state.multi_del:
                 if st.checkbox("d",label_visibility="hidden",key=f"{task}"):
                     st.session_state.delete_selected.append((tid,task))
-                    print(st.session_state.delete_selected)
+                    # print(st.session_state.delete_selected)
         with col2:
             with st.expander(f"✏️ Edit: {task}"):
                 new_task = st.text_input("Task", task, key=f"et_{tid}")
