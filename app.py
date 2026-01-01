@@ -69,6 +69,26 @@ def logout():
     st.session_state.clear()
     st.navigation([st.Page("app.py", title="Login")])
 
+@st.dialog("Reset Password")
+def reset_dialog():
+    reset_email = st.text_input("Enter Registered email :")
+    new_pass = st.text_input("Enter a new Password :" , type="password")
+    confirm_pass = st.text_input("Confirm Password :" , type="password")
+
+    if st.button("Resest Password") :
+        if new_pass != confirm_pass :
+            st.error("Passwords do not match 🙁")
+        else :
+            if reset_pass(reset_email , new_pass):
+                st.toast("Password Reset successfully 😊 , Please Login ")
+                time.sleep(1)
+                st.session_state.reset = False
+                st.session_state.show_login = True
+                st.rerun()
+            else:
+                st.error("Incorrect Email ! Please enter a valid registered Email ")
+
+
 @st.dialog("Welcome Back")
 def login_popup():
     tab1, tab2 = st.tabs(["New User", "Existing User"])
