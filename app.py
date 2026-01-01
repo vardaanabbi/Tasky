@@ -19,6 +19,8 @@ if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 if "dark" not in st.session_state:
     st.session_state.dark = False
+if "flag" not in st.session_state:
+    st.session_state.flag = False
 
 pages = {
     "": [
@@ -34,11 +36,38 @@ pages = {
     ],
 }
 
+if st.session_state.dark:
+    st.markdown(
+        """
+    <style>
+    .stApp { background: black ; font-family: 'Inter', sans-serif; }
+
+    h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
+    h2 { font-size: 32px; font-weight: 800; }
+    h3 { font-size: 26px; font-weight: 700; }
+    label { font-size: 22px; font-weight: 700; }
+    </style>
+    """,
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown(
+        """
+    <style>
+    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif; }
+
+    h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
+    h2 { font-size: 32px; font-weight: 800; }
+    h3 { font-size: 26px; font-weight: 700; }
+    label { font-size: 22px; font-weight: 700; }
+    </style>
+    """,
+        unsafe_allow_html=True,
+    )
 
 def logout():
     st.session_state.clear()
     st.navigation([st.Page("app.py", title="Login")])
-
 
 @st.dialog("Welcome Back")
 def login_popup():
@@ -96,7 +125,6 @@ def login_popup():
                 st.rerun()
             else:
                 st.error("Invalid Email or Password")
-
 
 def app():
     st.title("✅TASKY")
@@ -274,13 +302,20 @@ def nav_bar():
     nav.run()
 
     with st.sidebar:
-        if st.toggle("Dark Mode"):
-            st.session_state.dark = True
+        if not st.session_state.flag:
+            if st.toggle("Dark Mode"):
+                print("dark:on")
+                st.session_state.flag=True
+                st.session_state.dark=True
+                st.rerun()
         else:
-            st.session_state.dark = False
-            
-        st.button("Logout", on_click=logout)
+            if not st.toggle("Dark Mode"):
+                print("dark:off")
+                st.session_state.flag=False
+                st.session_state.dark=False
+                st.rerun()
 
+        st.button("Logout", on_click=logout)
 
 if st.session_state.logged_in:
     nav_bar()
