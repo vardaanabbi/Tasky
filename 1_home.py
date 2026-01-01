@@ -15,6 +15,14 @@ if "submitted" not in st.session_state:
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
 
+
+PAGE_ID = "home"
+if "last_page" not in st.session_state:
+    st.session_state.last_page = None
+if st.session_state.last_page != PAGE_ID:
+    st.session_state.last_page = PAGE_ID
+
+
 user_name=st.session_state.user_name
 
 # Wish

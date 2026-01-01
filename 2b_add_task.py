@@ -5,6 +5,14 @@ from datetime import date
 conn=database_connection()
 cursor=conn.cursor()
 
+PAGE_ID = "add_task"
+
+if "last_page" not in st.session_state:
+    st.session_state.last_page = None
+
+if st.session_state.last_page != PAGE_ID:
+    st.session_state.last_page = PAGE_ID
+
 user_name =st.session_state.user_name
 user_mail =st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
@@ -82,7 +90,6 @@ with col2:
 with col3:
     if st.button("➕ Add"):
         if no_warning():
-            print(st.session_state.tasks_data)
             st.session_state.tasks_data[i] = {
                 "task": task,
                 "deadline": deadline,
@@ -122,7 +129,7 @@ with col4:
                         "ON" if t["reminder"] else "OFF",
                     ),
                 )
-            conn.commit()
+                conn.commit()
 
             print("Added New Tasks➕")
             print(st.session_state.tasks_data)

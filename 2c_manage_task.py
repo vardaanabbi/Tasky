@@ -5,54 +5,46 @@ from datetime import date
 conn=database_connection()
 cursor=conn.cursor()
 
-if "deleted_selected" not in st.session_state:
-    st.session_state.delete_selected=[]
+if "delete_selected" not in st.session_state:
+    st.session_state.delete_selected={}
 if "multi_del" not in st.session_state:
     st.session_state.multi_del=False
-if "flag" not in st.session_state:
-    st.session_state.flag=False
+if "flag0" not in st.session_state:
+    st.session_state.flag0=False
+
+PAGE_ID = "edit_tasks"
+
+if st.session_state.last_page != PAGE_ID:
+    st.session_state.multi_del = False
+    st.session_state.flag0 = False
+    st.session_state.delete_selected.clear()
+
+    for key in list(st.session_state.keys()):
+        if key.isdigit():
+            st.session_state.pop(key)
+
+    st.session_state.last_page = PAGE_ID
 
 st.session_state.tasks_data={}
 
 user_mail =st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
 
+
 colx,coly,colz=st.columns([0.6,0.2,0.2])
 with colx:
     st.markdown("## ✏️ Edit Tasks")
-    
-# print(st.session_state.delete_selected)
-with coly:
-    # print(st.session_state.delete_selected)
-    if len(st.session_state.delete_selected)>0:
-        if st.button("Delete"):
-            for tid,task in st.session_state.delete_selected:
-                cursor.execute(
-                    f"""
-                    delete from {user_table}
-                    WHERE id=?
-                """,
-                    (tid,),
-                )
-
-                cursor.execute(
-                    f"""
-                    delete from reminders
-                    WHERE email=? AND task=?
-                """,
-                    (user_mail, task),
-                )
-                conn.commit()
 
 with colz:
-    if st.button("Delete multiple"):
-        if not st.session_state.flag:
+    if st.button("Select multiple"):
+        if not st.session_state.flag0:
             st.session_state.multi_del=True
-            st.session_state.flag=True
+            st.session_state.flag0=True
         else:
-            st.session_state.flag=False
             st.session_state.multi_del=False
-        st.rerun()
+            st.session_state.flag0=False
+            st.session_state.delete_selected={}
+        st.rerun()     
 
 cursor.execute(
     f"SELECT id, task, deadline, priority, reminder FROM {user_table} WHERE task_status=0"
@@ -67,9 +59,14 @@ else:
 
         with col1:
             if st.session_state.multi_del:
-                if st.checkbox("d",label_visibility="hidden",key=f"{task}"):
-                    st.session_state.delete_selected.append((tid,task))
-                    # print(st.session_state.delete_selected)
+                checked= st.checkbox("d",label_visibility="hidden",key=f"{tid}")
+
+                if checked:
+                    st.session_state.delete_selected[tid]=task
+                else:
+                    st.session_state.delete_selected.pop(tid,None)
+
+
         with col2:
             with st.expander(f"✏️ Edit: {task}"):
                 new_task = st.text_input("Task", task, key=f"et_{tid}")
@@ -131,10 +128,35 @@ else:
 
                 with colb:
                     if st.button("🗑️ Delete Task", key=f"del_tid{task}"):
+                        st.session_state.delete_selected.pop(tid,None)
                         st.session_state["delete_tid"] = tid
                         st.session_state["delete_task"] = task
                         st.session_state["show_confirm"] = True
 
+with coly:
+    if len(st.session_state.delete_selected)>0:
+        if st.button("Delete"):
+            for tid,task in st.session_state.delete_selected.items():
+                cursor.execute(
+                    f"""
+                    delete from {user_table}
+                    WHERE id=?
+                """,
+                    (tid,),
+                )
+
+                cursor.execute(
+                    f"""
+                    delete from reminders
+                    WHERE email=? AND task=?
+                """,
+                    (user_mail, task),
+                )
+            conn.commit()
+            st.session_state.delete_selected.clear()
+            st.session_state.multi_del = False
+            st.session_state.flag0 = False
+                
 if st.session_state.get("show_confirm"):
     @st.dialog("Confirm deletion:")
     def confirm():
