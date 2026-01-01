@@ -1,6 +1,6 @@
 import streamlit as st
 from database import database_connection,sql
-
+from datetime import datetime
 
 PAGE_ID = "my_task"
 if "last_page" not in st.session_state:
@@ -42,8 +42,11 @@ st.markdown("""
 
 def task_category(deadline , task_status):
     if task_status == 1 :
-        return "completed"
-    deadline_date = datetime.strptime(deadline , "%y-%m-%d")
+        return "Completed"
+    if task_status == -1:
+        return "Incompleted"
+    
+    deadline_date = datetime.strptime(deadline , "%Y-%m-%d")
     now = datetime.now()
 
     time_left = deadline_date - now
@@ -53,13 +56,14 @@ def task_category(deadline , task_status):
     
     if time_left.total_seconds() > 86400 :
         return "Upcoming"
-
+    
 user_mail =st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
 
 st.session_state.tasks_data={}
 
 st.markdown("## 📋 My Tasks")
+creteria = st.pills("Task Status" , options=["All","Ongoing" , "Upcoming" , "Completed","Incompleted"] , default= "Ongoing")
 
 cursor.execute(
     f"SELECT id, task, deadline, priority, task_status, reminder FROM {user_table}"
@@ -71,8 +75,13 @@ if not rows:
 else:
     for tid, task, deadline, priority, task_status, reminder in rows:
         category = task_category(deadline , task_status)
-        if category != creteria :
-            continue
+        if creteria=="All":
+            if category != creteria :
+                pass
+        else:
+            if category != creteria :
+                continue
+        
         status = "✅ Done" if task_status else "⏳ Pending"
         st.markdown(
             f"""
