@@ -1,5 +1,6 @@
 import streamlit as st
 from database import database_connection, Create_Users, signup, login, reset_pass
+import time
 
 conn = database_connection()
 cursor = conn.cursor()
@@ -13,12 +14,16 @@ if "user_mail" not in st.session_state:
     st.session_state.user_mail = None
 if "user_pass" not in st.session_state:
     st.session_state.user_pass = None
+if "show_login" not in st.session_state:
+    st.session_state.show_login = False
 if "signup_done" not in st.session_state:
     st.session_state.signup_done = False
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 if "reset" not in st.session_state:
     st.session_state.reset = False
+if "reseted" not in st.session_state:
+    st.session_state.reseted=False
 if "dark" not in st.session_state:
     st.session_state.dark = False
 if "flag" not in st.session_state:
@@ -68,15 +73,18 @@ else:
         unsafe_allow_html=True,
     )
 
-
 def logout():
     st.session_state.clear()
     st.navigation([st.Page("app.py", title="Login")])
 
+if not st.session_state.reseted:
+    st.session_state.reset = False
+
 if st.session_state.reset:
     @st.dialog("Reset Password")
     def reset_dialog():
-        reset_email = st.text_input("Enter Registered email :")
+        st.session_state.reseted=False
+        reset_email = st.text_input("Enter Registered email :").strip()
         new_pass = st.text_input("Enter a new Password :", type="password")
         confirm_pass = st.text_input("Confirm Password :", type="password")
 
@@ -88,70 +96,79 @@ if st.session_state.reset:
                     st.toast("Password Reset successfully 😊 , Please Login ")
                     time.sleep(1)
                     st.session_state.reset = False
+                    st.session_state.reseted = True
                     st.rerun()
                 else:
                     st.error("Incorrect Email ! Please enter a valid registered Email ")
 
     reset_dialog()
 
-@st.dialog("Welcome Back")
-def login_popup():
-    tab1, tab2 = st.tabs(["New User", "Existing User"])
+if st.session_state.show_login:
+    @st.dialog("Welcome Back")
+    def login_popup():
+        tab1, tab2 = st.tabs(["New User", "Existing User"])
 
-    with tab1:
-        name = st.text_input("Name", key="name", type="default")
-        email = st.text_input("Email", key="sign-up_email")
-        password = st.text_input("Password", type="password", key="sign-up_pass")
+        with tab1:
+            name = st.text_input("Name", key="name", type="default")
+            email = st.text_input("Email", key="sign-up_email")
+            password = st.text_input("Password", type="password", key="sign-up_pass")
 
-        if st.button("Sign-Up"):
-            if signup(name, email, password):
-                print(f"signup\t: {name},{email.strip()}")
-                st.toast("Account Created Successfully ! Please Sign In .", icon="✅")
-                st.session_state.signup_done = True
-            else:
-                st.error("User Already Exists")
+            if st.button("Sign-Up"):
+                if signup(name, email, password):
+                    print(f"signup\t: {name},{email.strip()}")
+                    st.toast(
+                        "Account Created Successfully ! Please Sign In .", icon="✅"
+                    )
+                    st.session_state.signup_done = True
+                else:
+                    st.error("User Already Exists")
 
-    with tab2:
-        if st.session_state.signup_done:
-            st.info("Please Login using your new account")
-            st.session_state.signup_done = False
-        email = st.text_input("Email", key="login_email")
-        password = st.text_input("Password", type="password", key="login_pass")
+        with tab2:
+            if st.session_state.signup_done:
+                st.info("Please Login using your new account")
+                st.session_state.signup_done = False
+            email = st.text_input("Email", key="login_email")
+            password = st.text_input("Password", type="password", key="login_pass")
 
-        if st.button("Sign-In"):
-            user = login(email, password)
+            if st.button("Sign-In"):
+                user = login(email, password)
 
-            if user:
-                print(f"login\t: {user[1]},{email.strip()}")
-                st.success("Signed In Successfully 👍")
-                st.session_state.user_name = user[1]
-                st.session_state.user_mail = user[2]
-                st.session_state.user_pass = user[3]
-                st.session_state.logged_in = True
+                if user:
+                    print(f"login\t: {user[1]},{email.strip()}")
+                    st.success("Signed In Successfully 👍")
+                    st.session_state.user_name = user[1]
+                    st.session_state.user_mail = user[2]
+                    st.session_state.user_pass = user[3]
+                    st.session_state.logged_in = True
+                    st.session_state.show_login = False
 
-                user_mail = st.session_state.user_mail
-                user_table = user_mail.replace("@", "_").replace(".", "_")
+                    user_mail = st.session_state.user_mail
+                    user_table = user_mail.replace("@", "_").replace(".", "_")
 
-                cursor.execute(
-                    f"""
-                CREATE TABLE IF NOT EXISTS {user_table} (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    task TEXT UNIQUE,
-                    deadline TEXT,
-                    priority INTEGER,
-                    task_status INTEGER DEFAULT 0,
-                    reminder TEXT DEFAULT False
-                )
-                """
-                )
-                conn.commit()
+                    cursor.execute(
+                        f"""
+                    CREATE TABLE IF NOT EXISTS {user_table} (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        task TEXT UNIQUE,
+                        deadline TEXT,
+                        priority INTEGER,
+                        task_status INTEGER DEFAULT 0,
+                        reminder TEXT DEFAULT False
+                    )
+                    """
+                    )
+                    conn.commit()
+                    st.rerun()
+                else:
+                    st.error("Invalid Email or Password")
+
+            if st.button("Forgot Password ?"):
+                st.session_state.show_login = False
+                st.session_state.reset = True
+                st.session_state.reseted=True
                 st.rerun()
-            else:
-                st.error("Invalid Email or Password")
 
-        if st.button("Forgot Password ?"):
-            st.session_state.reset=True
-            st.rerun()
+    login_popup()
 
 
 def app():
@@ -174,7 +191,7 @@ def app():
     )
 
     if st.button("Sign-Up/Sign-In"):
-        login_popup()
+        st.session_state.show_login = True
 
     st.image(
         "https://imgs.search.brave.com/7tzPh-SwK6fXjCzdSftWXJ0rds7hfcsMLpnkaHLmq68/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9nbG9h/dC5jb20vd3AtY29u/dGVudC91cGxvYWRz/L3NodXR0ZXJzdG9j/a18yNDU1MjM5NTY5/LmpwZw",
