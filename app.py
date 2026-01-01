@@ -1,5 +1,6 @@
 import streamlit as st
-from database import database_connection, Create_Users, signup, login, sql
+from database import database_connection, Create_Users, signup, login, reset_pass, sql
+from datetime import time
 
 conn = database_connection()
 cursor = conn.cursor()
@@ -21,6 +22,7 @@ if "dark" not in st.session_state:
     st.session_state.dark = False
 if "flag" not in st.session_state:
     st.session_state.flag = False
+
 
 pages = {
     "": [
@@ -88,7 +90,6 @@ def reset_dialog():
             else:
                 st.error("Incorrect Email ! Please enter a valid registered Email ")
 
-
 @st.dialog("Welcome Back")
 def login_popup():
     tab1, tab2 = st.tabs(["New User", "Existing User"])
@@ -145,6 +146,9 @@ def login_popup():
                 st.rerun()
             else:
                 st.error("Invalid Email or Password")
+        
+        if st.button("Forgot Password ?") :
+            reset_dialog()
 
 def app():
     st.title("✅TASKY")
