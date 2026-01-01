@@ -154,10 +154,12 @@ with coly:
                     (user_mail, task),
                 )
             conn.commit()
-            st.toast("✅ Selected tasks were deleted succesfully!")
+            st.toast("✅ Selected tasks were deleted successfully")
+            time.sleep(1)
             st.session_state.delete_selected.clear()
             st.session_state.multi_del = False
             st.session_state.flag0 = False
+            st.rerun()
                 
 if st.session_state.get("show_confirm"):
     @st.dialog("Confirm deletion:")

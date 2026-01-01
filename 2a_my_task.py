@@ -3,8 +3,10 @@ from database import database_connection,sql
 from datetime import datetime
 
 PAGE_ID = "my_task"
+
 if "last_page" not in st.session_state:
     st.session_state.last_page = None
+
 if st.session_state.last_page != PAGE_ID:
     st.session_state.last_page = PAGE_ID
 
@@ -70,11 +72,14 @@ cursor.execute(
 )
 rows = cursor.fetchall()
 
+category_count={}
+
 if not rows:
     st.info("No tasks yet.")
 else:
     for tid, task, deadline, priority, task_status, reminder in rows:
         category = task_category(deadline , task_status)
+        category_count[category]=category_count.get(category,0)+1
         if creteria=="All":
             if category != creteria :
                 pass
@@ -86,9 +91,9 @@ else:
         st.markdown(
             f"""
         ### 📝 {task}
-        **📅 Deadline:** {deadline} | 
+        **📅 Deadline:** {deadline} \n
         **🔥 Priority:** {priority} |
-        **📧 Email Reminder:** {reminder} |
+        **📧 Email Reminder:** {reminder}   |
         **📌 Status:** {status}
         """
         )
@@ -107,3 +112,6 @@ else:
                 conn.commit()
                 st.rerun()
         st.divider()
+    
+    if category_count.get(creteria,0)==0 and creteria!="All":
+        st.info(f"No {creteria} tasks.")

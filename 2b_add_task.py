@@ -1,6 +1,7 @@
 import streamlit as st
 from database import database_connection
 from datetime import date
+import time
 
 conn=database_connection()
 cursor=conn.cursor()
@@ -11,6 +12,7 @@ if "last_page" not in st.session_state:
     st.session_state.last_page = None
 
 if st.session_state.last_page != PAGE_ID:
+    st.session_state.current_task=1
     st.session_state.last_page = PAGE_ID
 
 user_name =st.session_state.user_name
@@ -53,7 +55,7 @@ def no_warning():
         t["task"] for idx, t in st.session_state.tasks_data.items() if idx != i
     ]:
         st.toast("Duplicate task not allowed", icon="❌")
-    elif all_tasks and task in all_tasks[0]:
+    elif all_tasks and (task,) in all_tasks:
             st.toast("Task already exists in My Tasks", icon="❌")
     else:
         return True
@@ -133,12 +135,8 @@ with col4:
 
             print("Added New Tasks➕")
             print(st.session_state.tasks_data)
-            st.session_state.submitted = True
+            st.toast("Task added successfully", icon="👍")
+            time.sleep(1)
             st.session_state.tasks_data = {}
             st.session_state.current_task = 1
             st.rerun()
-
-# SHOW SUCCESS MESSAGE
-if st.session_state.submitted:
-    st.toast("Task added successfully", icon="👍")
-    st.session_state.submitted = False

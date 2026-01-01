@@ -10,8 +10,6 @@ if "current_task" not in st.session_state:
     st.session_state.current_task = 1
 if "tasks_data" not in st.session_state:
     st.session_state.tasks_data = {}
-if "submitted" not in st.session_state:
-    st.session_state.submitted = False
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
 
