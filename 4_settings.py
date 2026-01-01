@@ -34,7 +34,7 @@ with col4:
                     st.rerun()
 
             with yes:
-                if st.button("🗑️Yes, delete"):
+                if st.button("🗑️ Delete"):
                     print(f"Deleted Account: {user_name},{user_mail} 🗑️")
 
                     cursor.execute(
@@ -69,8 +69,8 @@ with col4:
 with st.expander("📋 Account Details:"):
     cola, colb = st.columns([0.8, 0.2])
     with cola:
-        st.write("Current name:", user_name)
-        st.write("Current email address:", user_mail)
+        st.write(" Username:", user_name)
+        st.write(" Email Address:", user_mail)
 
     with colb:
         if st.button("Change"):
