@@ -1,6 +1,7 @@
 import streamlit as st
 from database import database_connection,sql
 from datetime import date
+import time
 
 conn=database_connection()
 cursor=conn.cursor()
@@ -153,6 +154,7 @@ with coly:
                     (user_mail, task),
                 )
             conn.commit()
+            st.toast("✅ Selected tasks were deleted succesfully!")
             st.session_state.delete_selected.clear()
             st.session_state.multi_del = False
             st.session_state.flag0 = False
@@ -193,7 +195,8 @@ if st.session_state.get("show_confirm"):
                 )
 
                 conn.commit()
-                st.success("✅ Task deleted!")
+                st.toast("✅ Task deleted!")
+                time.sleep(1)
                 st.rerun()
 
     confirm()

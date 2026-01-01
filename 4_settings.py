@@ -13,11 +13,11 @@ if "change" not in st.session_state:
     st.session_state["change"] = False
 
 if "email_toast" in st.session_state:
-    st.toast(st.session_state["email_toast"],icon="👍")
+    st.toast(st.session_state["email_toast"])
     del st.session_state["email_toast"]
 
 if "name_toast" in st.session_state:
-    st.toast(st.session_state["name_toast"],icon="👍")
+    st.toast(st.session_state["name_toast"])
     del st.session_state["name_toast"]
 
 # Settings
@@ -33,7 +33,7 @@ with col1:
     st.markdown("## ⚙️ Settings")
 
 with col4:
-    if st.button("Delete my account"):
+    if st.button("Delete account"):
 
         @st.dialog("Confirm account deletion:")
         def confirm():
@@ -101,7 +101,7 @@ with st.expander("📋 Account Details:"):
                 if st.button("🗃️Submit"):
                     if st.session_state.new_email != "":
                         print("Updated new email",st.session_state.new_email)
-                        st.session_state["email_toast"] = "New email is updated"
+                        st.session_state["email_toast"] = "Email is changed succesfully 👍"
                         
                         new_user_table = st.session_state.new_email.replace(
                             "@", "_"
@@ -124,7 +124,7 @@ with st.expander("📋 Account Details:"):
 
                     if st.session_state.new_name != "":
                         print("Updated new name",st.session_state.new_name)
-                        st.session_state["name_toast"] = "New name is updated"
+                        st.session_state["name_toast"] = "Name is changed successfully 👍"
 
                         cursor.execute(
                             "UPDATE Tasky_Users SET name=? where email=?",

@@ -44,7 +44,7 @@ def task_category(deadline , task_status):
     if task_status == 1 :
         return "Completed"
     if task_status == -1:
-        return "Incompleted"
+        return "Pending"
     
     deadline_date = datetime.strptime(deadline , "%Y-%m-%d")
     now = datetime.now()
@@ -63,7 +63,7 @@ user_table = user_mail.replace("@", "_").replace(".", "_")
 st.session_state.tasks_data={}
 
 st.markdown("## 📋 My Tasks")
-creteria = st.pills("Task Status" , options=["All","Ongoing" , "Upcoming" , "Completed","Incompleted"] , default= "Ongoing")
+creteria = st.pills("Task Status" , options=["All","Ongoing" , "Upcoming" , "Completed","Pending"] , default= "Ongoing")
 
 cursor.execute(
     f"SELECT id, task, deadline, priority, task_status, reminder FROM {user_table}"
@@ -86,9 +86,9 @@ else:
         st.markdown(
             f"""
         ### 📝 {task}
-        **📅 Deadline:** {deadline}  
-        **🔥 Priority:** {priority} 
-        **📧 Email Reminder:** {reminder}
+        **📅 Deadline:** {deadline} | 
+        **🔥 Priority:** {priority} |
+        **📧 Email Reminder:** {reminder} |
         **📌 Status:** {status}
         """
         )
