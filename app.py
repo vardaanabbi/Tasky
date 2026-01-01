@@ -1,6 +1,5 @@
 import streamlit as st
-from database import database_connection, Create_Users, signup, login, reset_pass, sql
-from datetime import time
+from database import database_connection, Create_Users, signup, login, reset_pass
 
 conn = database_connection()
 cursor = conn.cursor()
@@ -18,6 +17,8 @@ if "signup_done" not in st.session_state:
     st.session_state.signup_done = False
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
+if "reset" not in st.session_state:
+    st.session_state.reset = False
 if "dark" not in st.session_state:
     st.session_state.dark = False
 if "flag" not in st.session_state:
@@ -67,28 +68,31 @@ else:
         unsafe_allow_html=True,
     )
 
+
 def logout():
     st.session_state.clear()
     st.navigation([st.Page("app.py", title="Login")])
 
-@st.dialog("Reset Password")
-def reset_dialog():
-    reset_email = st.text_input("Enter Registered email :")
-    new_pass = st.text_input("Enter a new Password :" , type="password")
-    confirm_pass = st.text_input("Confirm Password :" , type="password")
+if st.session_state.reset:
+    @st.dialog("Reset Password")
+    def reset_dialog():
+        reset_email = st.text_input("Enter Registered email :")
+        new_pass = st.text_input("Enter a new Password :", type="password")
+        confirm_pass = st.text_input("Confirm Password :", type="password")
 
-    if st.button("Resest Password") :
-        if new_pass != confirm_pass :
-            st.error("Passwords do not match 🙁")
-        else :
-            if reset_pass(reset_email , new_pass):
-                st.toast("Password Reset successfully 😊 , Please Login ")
-                time.sleep(1)
-                st.session_state.reset = False
-                st.session_state.show_login = True
-                st.rerun()
+        if st.button("Resest Password"):
+            if new_pass != confirm_pass:
+                st.error("Passwords do not match 🙁")
             else:
-                st.error("Incorrect Email ! Please enter a valid registered Email ")
+                if reset_pass(reset_email, new_pass):
+                    st.toast("Password Reset successfully 😊 , Please Login ")
+                    time.sleep(1)
+                    st.session_state.reset = False
+                    st.rerun()
+                else:
+                    st.error("Incorrect Email ! Please enter a valid registered Email ")
+
+    reset_dialog()
 
 @st.dialog("Welcome Back")
 def login_popup():
@@ -102,9 +106,7 @@ def login_popup():
         if st.button("Sign-Up"):
             if signup(name, email, password):
                 print(f"signup\t: {name},{email.strip()}")
-                st.toast(
-                    "Account Created Successfully ! Please Sign In .", icon="✅"
-                )
+                st.toast("Account Created Successfully ! Please Sign In .", icon="✅")
                 st.session_state.signup_done = True
             else:
                 st.error("User Already Exists")
@@ -146,9 +148,11 @@ def login_popup():
                 st.rerun()
             else:
                 st.error("Invalid Email or Password")
-        
-        if st.button("Forgot Password ?") :
-            reset_dialog()
+
+        if st.button("Forgot Password ?"):
+            st.session_state.reset=True
+            st.rerun()
+
 
 def app():
     st.title("✅TASKY")
@@ -329,17 +333,18 @@ def nav_bar():
         if not st.session_state.flag:
             if st.toggle("Dark Mode"):
                 print("dark:on")
-                st.session_state.flag=True
-                st.session_state.dark=True
+                st.session_state.flag = True
+                st.session_state.dark = True
                 st.rerun()
         else:
             if not st.toggle("Dark Mode"):
                 print("dark:off")
-                st.session_state.flag=False
-                st.session_state.dark=False
+                st.session_state.flag = False
+                st.session_state.dark = False
                 st.rerun()
 
         st.button("Logout", on_click=logout)
+
 
 if st.session_state.logged_in:
     nav_bar()
