@@ -11,6 +11,49 @@ if st.session_state.last_page != PAGE_ID:
 conn=database_connection()
 cursor=conn.cursor()
 
+st.markdown("""
+    <style>
+        /* Pills container */
+        div[data-testid="stPills"] button {
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 6px 14px;
+        }
+
+        /* Ongoing */
+        div[data-testid="stPills"] button:has(span:contains("Ongoing")) {
+            background-color: #FEF3C7 !important;
+            color: #92400E !important;
+        }
+
+        /* Upcoming */
+        div[data-testid="stPills"] button:has(span:contains("Upcoming")) {
+            background-color: #DBEAFE !important;
+            color: #1E40AF !important;
+        }
+
+        /* Completed */
+        div[data-testid="stPills"] button:has(span:contains("Completed")) {
+            background-color: #DCFCE7 !important;
+            color: #166534 !important;
+        }
+    </style>
+""", unsafe_allow_html=True)
+
+def task_category(deadline , task_status):
+    if task_status == 1 :
+        return "completed"
+    deadline_date = datetime.strptime(deadline , "%y-%m-%d")
+    now = datetime.now()
+
+    time_left = deadline_date - now
+
+    if time_left.total_seconds() <= 86400 :
+        return"Ongoing"
+    
+    if time_left.total_seconds() > 86400 :
+        return "Upcoming"
+
 user_mail =st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
 
@@ -27,6 +70,9 @@ if not rows:
     st.info("No tasks yet.")
 else:
     for tid, task, deadline, priority, task_status, reminder in rows:
+        category = task_category(deadline , task_status)
+        if category != creteria :
+            continue
         status = "✅ Done" if task_status else "⏳ Pending"
         st.markdown(
             f"""
