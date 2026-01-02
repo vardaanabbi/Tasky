@@ -1,6 +1,10 @@
 import streamlit as st
-from datetime import datetime, date
+from database import database_connection
+from datetime import datetime
 import time
+
+conn=database_connection()
+cursor=conn.cursor()
 
 if "animated" not in st.session_state:
     st.session_state.animated = False
@@ -12,6 +16,10 @@ if "tasks_data" not in st.session_state:
     st.session_state.tasks_data = {}
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
+if "all_tasks" not in st.session_state:
+    st.session_state.all_tasks = []
+if "generated" not in st.session_state:
+    st.session_state.generated = ("","")
 
 
 PAGE_ID = "home"
@@ -56,3 +64,21 @@ st.markdown(
 ✔ Mark tasks as done  
 """
 )
+
+cursor.execute("SELECT task_status from reminders")
+data=cursor.fetchall()
+
+total=0
+completed=0
+for i in data:
+    total+=1
+    if i[0]==1:
+        completed+=1
+
+progress=1
+
+if total !=0:
+    progress=completed/total
+    st.progress(value=progress,text="Progress till now",width=200)
+if int(progress)==1 :
+    st.info("Woohoo!! You are done with all the tasks 🥳",width=350)

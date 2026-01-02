@@ -1,10 +1,10 @@
 import streamlit as st
 from database import database_connection
-from datetime import date
-import time
+from datetime import date, time, datetime, timedelta
+import time as tx
 
-conn=database_connection()
-cursor=conn.cursor()
+conn = database_connection()
+cursor = conn.cursor()
 
 PAGE_ID = "add_task"
 
@@ -12,22 +12,24 @@ if "last_page" not in st.session_state:
     st.session_state.last_page = None
 
 if st.session_state.last_page != PAGE_ID:
-    st.session_state.current_task=1
+    st.session_state.current_task = 1
     st.session_state.last_page = PAGE_ID
+    existing = {}
+    st.session_state.tasks_data = {}
 
-user_name =st.session_state.user_name
-user_mail =st.session_state.user_mail
+user_name = st.session_state.user_name
+user_mail = st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
 
 cursor.execute(f"SELECT task FROM {user_table}")
-all_tasks = cursor.fetchall()
+st.session_state.all_tasks = cursor.fetchall()
 
 i = st.session_state.current_task
 st.markdown(f"## ➕ Add Task {i}")
 
 existing = st.session_state.tasks_data.get(i, {})
 
-j= len(list(st.session_state.tasks_data.keys()))
+j = len(list(st.session_state.tasks_data.keys()))
 
 task = st.text_input(
     "📝 Task Description", value=existing.get("task", ""), key=f"task_{i}"
@@ -44,34 +46,59 @@ priority = st.slider(
     "🔥 Priority", 1, 5, value=existing.get("priority", 1), key=f"diff_{i}"
 )
 
-reminder = st.checkbox(
-    "📧Email Reminder", value=existing.get("reminder", False), key=f"remind_{i}"
-)
+colm, coln = st.columns([0.2, 0.8])
+with colm:
+    reminder = st.checkbox(
+        "📧Email Reminder", value=existing.get("reminder", False), key=f"remind_{i}"
+    )
+
+if deadline >= date.today() + timedelta(days=2):
+    def_reminder = datetime.combine(deadline - timedelta(days=1), time(9, 0, 0))
+else:
+    def_reminder = datetime.now()
+
+with coln:
+    if reminder:
+        custom_remind =st.datetime_input(
+                label="⏱️Set reminder",
+                value=existing.get("custom_reminder", def_reminder),
+                min_value=date.today(),
+                max_value=datetime.combine(deadline, time(23, 59, 59)),
+                key=f"custom_remind_{i}",
+                width=150,
+            )
+        custom_reminder=custom_remind.strftime("%Y-%m-%d %H:%M:%S"+f".{custom_remind.microsecond}")
+        
+    else:
+        custom_reminder = def_reminder
+
 
 def no_warning():
     if task == "":
-            st.toast("Task cannot be empty",icon="❌")
+        st.toast("Task cannot be empty", icon="❌")
     elif task in [
         t["task"] for idx, t in st.session_state.tasks_data.items() if idx != i
     ]:
         st.toast("Duplicate task not allowed", icon="❌")
-    elif all_tasks and (task,) in all_tasks:
-            st.toast("Task already exists in My Tasks", icon="❌")
+    elif st.session_state.all_tasks and (task,) in st.session_state.all_tasks:
+        st.toast("Task already exists in My Tasks", icon="❌")
     else:
         return True
-    
+
+
 # ✅ BUTTONS
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
     if i > 1:
         if st.button("⬅ Previous"):
-            if task!="":
+            if task != "":
                 st.session_state.tasks_data[i] = {
                     "task": task,
                     "deadline": deadline,
                     "priority": priority,
-                    "reminder": reminder
+                    "reminder": reminder,
+                    "custom_reminder": custom_reminder,
                 }
             st.session_state.current_task -= 1
             st.rerun()
@@ -84,7 +111,8 @@ with col2:
                     "task": task,
                     "deadline": deadline,
                     "priority": priority,
-                    "reminder": reminder
+                    "reminder": reminder,
+                    "custom_reminder": custom_reminder,
                 }
                 st.session_state.current_task += 1
                 st.rerun()
@@ -96,7 +124,8 @@ with col3:
                 "task": task,
                 "deadline": deadline,
                 "priority": priority,
-                "reminder": reminder
+                "reminder": reminder,
+                "custom_reminder": custom_reminder,
             }
             st.session_state.current_task = j + 1
             st.rerun()
@@ -108,27 +137,30 @@ with col4:
                 "task": task,
                 "deadline": deadline,
                 "priority": priority,
-                "reminder": reminder
+                "reminder": reminder,
+                "custom_reminder": custom_reminder,
             }
 
             for t in st.session_state.tasks_data.values():
                 cursor.execute(
-                    f"INSERT INTO {user_table} (task, deadline, priority, reminder) VALUES (?, ?, ?,?)",
+                    f"INSERT INTO {user_table} (task, deadline, priority, reminder,custom_reminder) VALUES (?,?, ?, ?,?)",
                     (
                         t["task"],
                         str(t["deadline"]),
                         t["priority"],
                         "ON" if t["reminder"] else "OFF",
+                        str(t["custom_reminder"]),
                     ),
                 )
                 cursor.execute(
-                    f"INSERT INTO reminders (email, task, deadline, priority, reminder) VALUES (?,?,?,?,?)",
+                    f"INSERT INTO reminders (email, task, deadline, priority, reminder,custom_reminder) VALUES (?,?,?,?,?,?)",
                     (
                         user_mail,
                         t["task"],
                         str(t["deadline"]),
                         t["priority"],
                         "ON" if t["reminder"] else "OFF",
+                        str(t["custom_reminder"]),
                     ),
                 )
                 conn.commit()
@@ -136,7 +168,8 @@ with col4:
             print("Added New Tasks➕")
             print(st.session_state.tasks_data)
             st.toast("Task added successfully", icon="👍")
-            time.sleep(1)
+            tx.sleep(1)
+            st.session_state.last_page = "submitted"
             st.session_state.tasks_data = {}
             st.session_state.current_task = 1
             st.rerun()

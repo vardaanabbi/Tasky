@@ -46,15 +46,24 @@ pages = {
 
 if st.session_state.dark:
     st.markdown(
-        """
+    """
     <style>
-    .stApp { background: black ; font-family: 'Inter', sans-serif; }
+    .stApp { background: black ; font-family: 'Inter', sans-serif; color:white}
+    div.stButton > button {
+        background-color: white;  
+        color: black;                
+        font-size: 16px;
+        font-weight: 600;
+        height : 10px;
+        border-radius: 10px;
+        padding: 10px 24px;
+        border: none;
+    }
 
-    h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
-    h2 { font-size: 32px; font-weight: 800; }
-    h3 { font-size: 26px; font-weight: 700; }
-    label { font-size: 22px; font-weight: 700; }
-    </style>
+    div.stButton > button:hover {
+        background-color: grey;
+        color: white;
+    }
     """,
         unsafe_allow_html=True,
     )
@@ -62,12 +71,12 @@ else:
     st.markdown(
         """
     <style>
-    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif; }
+    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif;}
 
-    h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
-    h2 { font-size: 32px; font-weight: 800; }
-    h3 { font-size: 26px; font-weight: 700; }
-    label { font-size: 22px; font-weight: 700; }
+    div.stButton > button {
+        height : 10px;
+    }
+
     </style>
     """,
         unsafe_allow_html=True,
@@ -153,7 +162,8 @@ if st.session_state.show_login:
                         deadline TEXT,
                         priority INTEGER,
                         task_status INTEGER DEFAULT 0,
-                        reminder TEXT DEFAULT False
+                        reminder TEXT DEFAULT OFF,
+                        custom_reminder TEXT
                     )
                     """
                     )
@@ -170,8 +180,21 @@ if st.session_state.show_login:
 
     login_popup()
 
-
 def app():
+    st.markdown(
+        """
+    <style>
+    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif; }
+
+    h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
+    h2 { font-size: 32px; font-weight: 800; }
+    h3 { font-size: 26px; font-weight: 700; }
+    label { font-size: 22px; font-weight: 700; }
+    </style>
+    """,
+        unsafe_allow_html=True,
+    )
+    
     st.title("✅TASKY")
     st.caption("Plan Smart . Finish Faster")
 
@@ -180,7 +203,7 @@ def app():
     st.markdown(
         """
     <h1 style= 'margin-bottom: 6px; font-weight: Bold;'>PRIORITIZE WHAT</h1>
-    <h1 style= 'margin-top: 12px; color: blue; font-weight: Bold;'>MATTERS MOST.</h>""",
+    <h1 style= 'margin-top: 6px; color: blue; font-weight: Bold;'>MATTERS MOST.</h1>""",
         unsafe_allow_html=True,
     )
 
@@ -188,6 +211,30 @@ def app():
         "### :grey[ Smart Task prioritizer powered by deadline urgency "
         "and intensity levels . Get automatic prioritization , visual roadmaps and email "
         "reminders to stay on top of your work.]"
+    )
+
+    st.markdown(
+        """
+    <style>
+    /* Target all Streamlit buttons */
+    div.stButton > button {
+        background-color: #2563eb;   /* Blue background */
+        color: white;               
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 10px 24px;
+        border: none;
+    }
+
+
+    div.stButton > button:hover {
+        background-color: #1d4ed8;
+        color: white;
+    }
+    </style>
+    """,
+        unsafe_allow_html=True,
     )
 
     if st.button("Sign-Up/Sign-In"):
@@ -297,30 +344,6 @@ def app():
             unsafe_allow_html=True,
         )
 
-    st.markdown(
-        """
-    <style>
-    /* Target all Streamlit buttons */
-    div.stButton > button {
-        background-color: #2563eb;   /* Blue background */
-        color: white;                /* Text color */
-        font-size: 16px;
-        font-weight: 600;
-        border-radius: 10px;
-        padding: 10px 24px;
-        border: none;
-    }
-
-    /* Hover effect */
-    div.stButton > button:hover {
-        background-color: #1d4ed8;
-        color: white;
-    }
-    </style>
-    """,
-        unsafe_allow_html=True,
-    )
-
     st.markdown("_ _ _")
     st.markdown(
         "<p style = 'text-align: left; font-family: Times New Roman; font-size: 30px; font-weight: Bold'>Ready to Take Control of Your Tasks ?</p>",
@@ -340,7 +363,6 @@ def app():
 
     Create_Users()
 
-
 # ---------------- AUTHENTICATED APP ----------------
 def nav_bar():
     nav = st.navigation(pages, position="sidebar")
@@ -349,13 +371,13 @@ def nav_bar():
     with st.sidebar:
         if not st.session_state.flag:
             if st.toggle("Dark Mode"):
-                print("dark:on")
+                print("dark: on")
                 st.session_state.flag = True
                 st.session_state.dark = True
                 st.rerun()
         else:
             if not st.toggle("Dark Mode"):
-                print("dark:off")
+                print("dark: off")
                 st.session_state.flag = False
                 st.session_state.dark = False
                 st.rerun()

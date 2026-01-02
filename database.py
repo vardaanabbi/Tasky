@@ -24,6 +24,7 @@ def Create_Users():
         priority INTEGER,
         task_status INTEGER DEFAULT 0,
         reminder TEXT,
+        custom_reminder TEXT,
         reminded INTEGER DEFAULT 0
     ) 
     ''')

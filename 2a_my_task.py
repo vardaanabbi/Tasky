@@ -1,6 +1,7 @@
 import streamlit as st
-from database import database_connection,sql
+from database import database_connection
 from datetime import datetime
+import time
 
 PAGE_ID = "my_task"
 
@@ -65,7 +66,11 @@ user_table = user_mail.replace("@", "_").replace(".", "_")
 st.session_state.tasks_data={}
 
 st.markdown("## 📋 My Tasks")
-creteria = st.pills("Task Status" , options=["All","Ongoing" , "Upcoming" , "Completed","Pending"] , default= "Ongoing")
+col1,col2=st.columns([0.7,0.3])
+with col1:
+    creteria=st.segmented_control("Task Status",options=["All","Ongoing" , "Upcoming" , "Completed","Pending"] , default= "Ongoing")
+
+creteria2 = st.pills("Task Status" , options=["All","Ongoing" , "Upcoming" , "Completed","Pending"] , default= "Ongoing")
 
 cursor.execute(
     f"SELECT id, task, deadline, priority, task_status, reminder FROM {user_table}"
@@ -73,6 +78,17 @@ cursor.execute(
 rows = cursor.fetchall()
 
 category_count={}
+
+
+with col2:
+    if creteria=='Completed':
+        if st.button("Clear completed tasks"):
+            cursor.execute(f"DELETE FROM {user_table} WHERE task_status=1")
+            cursor.execute(f"DELETE FROM reminders WHERE task_status=1")
+            conn.commit()
+            st.toast("History cleared!! ✅")
+            time.sleep(1)
+            st.rerun()
 
 if not rows:
     st.info("No tasks yet.")
@@ -113,5 +129,7 @@ else:
                 st.rerun()
         st.divider()
     
-    if category_count.get(creteria,0)==0 and creteria!="All":
-        st.info(f"No {creteria} tasks.")
+    if category_count.get(creteria,0)==0 and creteria!="All" and creteria!="Upcoming":
+        f"No {creteria.lower()} tasks."
+    if creteria=="Upcoming":
+        "Wohoo! No upcoming tasks 🥳"
