@@ -340,7 +340,7 @@ def app():
 
     with col6:
         if st.button("### **Start Prioritizing Today**", width=300):
-            login_popup()
+            st.session_state.show_login = True
 
     Create_Users()
 
@@ -368,7 +368,7 @@ def nav_bar():
             css_styles="""
                 button {
                 background-color: red;  
-                color: black;                
+                color: white;                
                 font-size: 16px;
                 font-weight: 1000;
                 height : 10px;

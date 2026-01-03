@@ -31,7 +31,7 @@ cursor = conn.cursor()
 user_mail = st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
 
-cursor.execute(f"SELECT task,deadline,priority,task_status FROM {user_table}")
+cursor.execute(f"SELECT task,deadline,priority,task_status FROM {user_table} WHERE task_status=0")
 data=cursor.fetchall()
 
 tasks_data={}
