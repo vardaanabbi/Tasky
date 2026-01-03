@@ -9,8 +9,6 @@ user_mail = st.session_state.user_mail
 
 user_table = user_mail.replace("@", "_").replace(".", "_")
 
-if "change" not in st.session_state:
-    st.session_state["change"] = False
 
 if "email_toast" in st.session_state:
     st.toast(st.session_state["email_toast"])
@@ -139,6 +137,12 @@ with st.expander("📋 Account Details:"):
                     st.rerun()
                 
 
-                    
+""
+""
+"**Formula used for calculating the Task rating:**"
+st.latex(r'''
+         Rating=
+        \left(\frac{Priority*60 + \frac{1}{Timeleft}*40}{100}\right)
+    ''')       
 
 # with st.expander("📋 Preferences:"):

@@ -1,7 +1,7 @@
 import streamlit as st
 from streamlit_extras.stylable_container import stylable_container
 from database import database_connection, Create_Users, signup, login, reset_pass
-import time
+import time as tx
 
 conn = database_connection()
 cursor = conn.cursor()
@@ -17,6 +17,8 @@ if "user_pass" not in st.session_state:
     st.session_state.user_pass = None
 if "show_login" not in st.session_state:
     st.session_state.show_login = False
+if "show_logout" not in st.session_state:
+    st.session_state.show_logout = False
 if "signup_done" not in st.session_state:
     st.session_state.signup_done = False
 if "logged_in" not in st.session_state:
@@ -34,7 +36,7 @@ if "flag" not in st.session_state:
 pages = {
     "": [
         st.Page("1_home.py", title="Home", icon="🏠"),
-        st.Page("3_roadmap.py", title="Roadmap", icon="📈"),
+        st.Page("3_roadmap.py", title="Roadmap", icon="🗺️"),
         st.Page("4_settings.py", title="Settings", icon="⚙️"),
         st.Page("5_about_us.py", title="About", icon="ℹ️"),
     ],
@@ -64,6 +66,11 @@ else:
     )
 
 def logout():
+    user_name=st.session_state.user_name
+    user_mail = st.session_state.user_mail
+    print(f"logout\t: {user_name} , {user_mail}")
+    st.toast("Logging out...👋!",duration=2)
+    tx.sleep(2)
     st.session_state.clear()
     st.navigation([st.Page("app.py", title="Login")])
 
@@ -84,7 +91,7 @@ if st.session_state.reset:
             else:
                 if reset_pass(reset_email, new_pass):
                     st.toast("Password Reset successfully 😊 , Please Login ")
-                    time.sleep(1)
+                    tx.sleep(1)
                     st.session_state.reset = False
                     st.session_state.reseted = True
                     st.rerun()
@@ -124,7 +131,7 @@ if st.session_state.show_login:
                 user = login(email, password)
 
                 if user:
-                    print(f"login\t: {user[1]},{email.strip()}")
+                    print(f"login\t: {user[1]} , {email.strip()}")
                     st.success("Signed In Successfully 👍")
                     st.session_state.user_name = user[1]
                     st.session_state.user_mail = user[2]
@@ -160,6 +167,29 @@ if st.session_state.show_login:
                 st.rerun()
 
     login_popup()
+         
+if st.session_state.show_logout:
+    @st.dialog("Confirm Logout:")
+    def confirm():
+        st.info("Are you sure to Logout?")
+
+        cancel, yes = st.columns(2)
+        with cancel:
+            if st.button("❌Cancel"):
+                st.session_state.show_logout = False
+                st.rerun()
+
+        with yes:
+            if st.button("🚪Yes, Logout"):
+                user_name=st.session_state.user_name
+                user_mail = st.session_state.user_mail
+                st.session_state.show_logout = False
+                print(f"logout\t: {user_name} , {user_mail}")
+                st.toast("Logging out...👋!")
+                tx.sleep(1)
+                logout()
+
+    confirm()
 
 def app():
     st.markdown(
@@ -379,13 +409,14 @@ def nav_bar():
                 }
                 button:hover {
                 background-color: red !important;
+                color:white;
                 transform: translateY(-1px);
                 box-shadow: 0 4px 8px rgba(0,0,0,0.4)
                 color: black !important;
                 }
             """
         ):
-            st.button("Logout", on_click=logout)
+            st.button("Logout",on_click=logout)
 
 
 if st.session_state.logged_in:

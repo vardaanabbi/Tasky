@@ -18,7 +18,7 @@ if not API_KEY:
 # model=genai.GenerativeModel('gemini-2.0-flash')
 
 st.title("🌈AI powered Task roadmaps")
-st.caption("✨AI powered roadmaps are here to help you")
+st.caption("✨AI powered roadmaps are here to help you complete your task.")
 
 PAGE_ID = "roadmap"
 if "last_page" not in st.session_state:

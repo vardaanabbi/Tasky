@@ -6,23 +6,12 @@ import time as tx
 conn=database_connection()
 cursor=conn.cursor()
 
-if "delete_selected" not in st.session_state:
-    st.session_state.delete_selected={}
-if "multi_del" not in st.session_state:
-    st.session_state.multi_del=False
-if "flag0" not in st.session_state:
-    st.session_state.flag0=False
-
 PAGE_ID = "edit_tasks"
 
 if st.session_state.last_page != PAGE_ID:
     st.session_state.multi_del = False
     st.session_state.flag0 = False
     st.session_state.delete_selected.clear()
-
-    for key in list(st.session_state.keys()):
-        if key.isdigit():
-            st.session_state.pop(key)
 
     st.session_state.last_page = PAGE_ID
 
@@ -68,7 +57,7 @@ else:
                     st.session_state.delete_selected.pop(tid,None)
 
         with col2:
-            with st.expander(f"✏️ Edit: {task}"):
+            with st.expander(f"✏️ Edit: {task}",width=500):
                 new_task = st.text_input("Task", task, key=f"et_{tid}")
                 new_deadline = st.date_input(
                     "Deadline", date.fromisoformat(deadline), key=f"ed_{tid}"
@@ -77,7 +66,7 @@ else:
                     "Priority", 1, 5, priority, key=f"ef_{tid}"
                 )
                 
-                colm, coln = st.columns([0.2, 0.8])
+                colm, coln = st.columns([0.4, 0.6])
                 with colm:
                     new_reminder = st.checkbox(
                         "Email Reminder",
@@ -142,7 +131,8 @@ else:
                                     task,
                                 ),
                             )
-
+                            if sql.Error:
+                                pass
                             conn.commit()
 
                             st.info("✅ Task updated!")
@@ -179,6 +169,8 @@ with coly:
                 )
             conn.commit()
             st.toast("✅ Selected tasks were deleted successfully")
+            print("Deleted selected tasks 🗑️")
+            print(tuple(st.session_state.delete_selected.values()))
             tx.sleep(1)
             st.session_state.delete_selected.clear()
             st.session_state.multi_del = False
@@ -202,8 +194,6 @@ if st.session_state.get("show_confirm"):
         with yes:
             if st.button("🗑️Yes, delete"):
                 st.session_state["show_confirm"] = False
-                print(f"Deleted Task:{task} 🗑️")
-
                 cursor.execute(
                     f"""
                     delete from {user_table}
@@ -221,8 +211,8 @@ if st.session_state.get("show_confirm"):
                 )
 
                 conn.commit()
-                st.toast("✅ Task deleted!")
-                tx.sleep(1)
+                print(f"Deleted Task:{task} 🗑️")
+                st.toast("✅ Task deleted!",duration=1)
                 st.rerun()
 
     confirm()

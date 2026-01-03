@@ -17,6 +17,10 @@ if st.session_state.last_page != PAGE_ID:
     existing = {}
     st.session_state.tasks_data = {}
 
+if st.session_state.submitted:
+    st.toast("Task added successfully", icon="👍",duration=2)
+    st.session_state.submitted=False
+
 user_name = st.session_state.user_name
 user_mail = st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
@@ -75,13 +79,13 @@ with coln:
 
 def no_warning():
     if task == "":
-        st.toast("Task cannot be empty", icon="❌")
+        st.toast("Task cannot be empty", icon="❌",duration=2)
     elif task in [
         t["task"] for idx, t in st.session_state.tasks_data.items() if idx != i
     ]:
-        st.toast("Duplicate task not allowed", icon="❌")
+        st.toast("Duplicate task not allowed", icon="❌",duration=2)
     elif st.session_state.all_tasks and (task,) in st.session_state.all_tasks:
-        st.toast("Task already exists in My Tasks", icon="❌")
+        st.toast("Task already exists in My Tasks", icon="❌",duration=2)
     else:
         return True
 
@@ -167,8 +171,7 @@ with col4:
 
             print("Added New Tasks➕")
             print(st.session_state.tasks_data)
-            st.toast("Task added successfully", icon="👍")
-            tx.sleep(1)
+            st.session_state.submitted=True
             st.session_state.dark=st.session_state.dark
             st.session_state.last_page = "submitted"
             st.session_state.tasks_data = {}
