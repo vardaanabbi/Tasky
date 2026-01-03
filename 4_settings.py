@@ -44,7 +44,7 @@ with col4:
                     st.rerun()
 
             with yes:
-                if st.button("🗑️Yes, delete"):
+                if st.button("🗑️ Delete"):
                     print(f"Deleted Account: {user_name},{user_mail} 🗑️")
 
                     cursor.execute(
