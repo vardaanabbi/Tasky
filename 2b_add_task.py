@@ -169,6 +169,7 @@ with col4:
             print(st.session_state.tasks_data)
             st.toast("Task added successfully", icon="👍")
             tx.sleep(1)
+            st.session_state.dark=st.session_state.dark
             st.session_state.last_page = "submitted"
             st.session_state.tasks_data = {}
             st.session_state.current_task = 1

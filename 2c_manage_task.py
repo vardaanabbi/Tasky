@@ -1,7 +1,7 @@
 import streamlit as st
 from database import database_connection,sql
-from datetime import date
-import time
+from datetime import date,datetime,timedelta,time
+import time as tx
 
 conn=database_connection()
 cursor=conn.cursor()
@@ -48,14 +48,14 @@ with colz:
         st.rerun()     
 
 cursor.execute(
-    f"SELECT id, task, deadline, priority, reminder FROM {user_table} WHERE task_status=0"
+    f"SELECT id, task, deadline, priority, reminder, custom_reminder FROM {user_table} WHERE task_status=0"
 )
 rows = cursor.fetchall()
 
 if not rows:
     st.info("No task to edit.")
 else:
-    for tid, task, deadline, priority, reminder in rows:
+    for tid, task, deadline, priority, reminder, custom_reminder in rows:
         col1,col2=st.columns([0.01,0.9])
 
         with col1:
@@ -67,7 +67,6 @@ else:
                 else:
                     st.session_state.delete_selected.pop(tid,None)
 
-
         with col2:
             with st.expander(f"✏️ Edit: {task}"):
                 new_task = st.text_input("Task", task, key=f"et_{tid}")
@@ -77,11 +76,34 @@ else:
                 new_priority = st.slider(
                     "Priority", 1, 5, priority, key=f"ef_{tid}"
                 )
-                new_reminder = st.checkbox(
-                    "Email Reminder",
-                    value=True if reminder == "ON" else False,
-                    key=f"er_{tid}",
-                )
+                
+                colm, coln = st.columns([0.2, 0.8])
+                with colm:
+                    new_reminder = st.checkbox(
+                        "Email Reminder",
+                        value=True if reminder == "ON" else False,
+                        key=f"er_{tid}",
+                    )
+
+                if new_deadline >= date.today() + timedelta(days=2):
+                    def_reminder = datetime.combine(new_deadline - timedelta(days=1), time(9, 0, 0))
+                else:
+                    def_reminder = datetime.now()
+
+                with coln:
+                    if new_reminder:
+                        new_custom_remind =st.datetime_input(
+                                label="⏱️Set reminder",
+                                value=def_reminder,
+                                min_value=date.today(),
+                                max_value=datetime.combine(new_deadline, time(23, 59, 59)),
+                                key=f"custom_remind_{tid}",
+                                width=150,
+                            )
+                        new_custom_reminder=new_custom_remind.strftime("%Y-%m-%d %H:%M:%S"+f".{new_custom_remind.microsecond}")
+                        
+                    else:
+                        new_custom_reminder = def_reminder
 
                 cola, colb = st.columns(2)
 
@@ -91,7 +113,7 @@ else:
                             cursor.execute(
                                 f"""
                                 UPDATE {user_table}
-                                SET task=?, deadline=?, priority=?, reminder=?
+                                SET task=?, deadline=?, priority=?, reminder=?, custom_reminder=?
                                 WHERE id=?
                             """,
                                 (
@@ -99,6 +121,7 @@ else:
                                     str(new_deadline),
                                     new_priority,
                                     "ON" if new_reminder == True else "OFF",
+                                    new_custom_reminder,
                                     tid,
                                 ),
                             )
@@ -106,7 +129,7 @@ else:
                             cursor.execute(
                                 f"""
                                 UPDATE reminders
-                                SET task=?, deadline=?, priority=?, reminder=?
+                                SET task=?, deadline=?, priority=?, reminder=?, custom_reminder=?
                                 WHERE email=? AND task=?
                             """,
                                 (
@@ -114,6 +137,7 @@ else:
                                     str(new_deadline),
                                     new_priority,
                                     "ON" if new_reminder == True else "OFF",
+                                    new_custom_reminder,
                                     user_mail,
                                     task,
                                 ),
@@ -155,7 +179,7 @@ with coly:
                 )
             conn.commit()
             st.toast("✅ Selected tasks were deleted successfully")
-            time.sleep(1)
+            tx.sleep(1)
             st.session_state.delete_selected.clear()
             st.session_state.multi_del = False
             st.session_state.flag0 = False
@@ -172,8 +196,8 @@ if st.session_state.get("show_confirm"):
         cancel, yes = st.columns(2)
         with cancel:
             if st.button("❌Cancel"):
-                st.rerun()
                 st.session_state["show_confirm"] = False
+                st.rerun()
 
         with yes:
             if st.button("🗑️Yes, delete"):
@@ -198,7 +222,7 @@ if st.session_state.get("show_confirm"):
 
                 conn.commit()
                 st.toast("✅ Task deleted!")
-                time.sleep(1)
+                tx.sleep(1)
                 st.rerun()
 
     confirm()

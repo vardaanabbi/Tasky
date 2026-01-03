@@ -21,13 +21,11 @@ if "all_tasks" not in st.session_state:
 if "generated" not in st.session_state:
     st.session_state.generated = ("","")
 
-
 PAGE_ID = "home"
 if "last_page" not in st.session_state:
     st.session_state.last_page = None
 if st.session_state.last_page != PAGE_ID:
     st.session_state.last_page = PAGE_ID
-
 
 user_name=st.session_state.user_name
 
@@ -79,6 +77,6 @@ progress=1
 
 if total !=0:
     progress=completed/total
-    st.progress(value=progress,text="Progress till now",width=200)
+    st.progress(value=progress,text=f"Progress till now: {int(progress*100)}%",width=200)
 if int(progress)==1 :
     st.info("Woohoo!! You are done with all the tasks 🥳",width=350)

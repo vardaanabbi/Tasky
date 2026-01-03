@@ -1,4 +1,5 @@
 import streamlit as st
+from streamlit_extras.stylable_container import stylable_container
 from dotenv import load_dotenv
 import os
 import google.generativeai as genai
@@ -13,12 +14,10 @@ if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing. Check your .env file.")
 
 genai.configure(api_key=API_KEY)
-
-# models= genai.list_models()
-# for model in models:
-#     print(model.name)
-
 model=genai.GenerativeModel('gemini-2.0-flash')
+
+st.title("🌈AI powered Task roadmaps")
+st.caption("✨AI powered roadmaps are here to help you")
 
 PAGE_ID = "roadmap"
 if "last_page" not in st.session_state:
@@ -65,40 +64,95 @@ selected=st.selectbox("Choose task for Roadmap:",options=[x for x in tasks_data]
 if selected:
     left, right = st.columns([1, 2])
     with left:
-        st.markdown(f"""
-        <div style="
-            background-color:#FFFFFF;
-            padding:20px;
-            border-radius:14px;
-            box-shadow:0 6px 16px rgba(0,0,0,0.08);
-        ">
-            <h4 style="color:#2563EB;">📌 Task Details</h4>
-            <p><strong>Task:</strong> {selected}</p>
-            <p><strong>Deadline:</strong> {datetime.strptime(tasks_data[selected]["deadline"],"%Y-%m-%d").strftime('%d %b, %Y')}</p>
-            <p><strong>Priority:</strong> {"High" if tasks_data[selected]["priority"]>3 else "Medium" if tasks_data[selected]["priority"]==3 else "Low"}</p>
-            <p><strong>Status:</strong>
-                <span style="
-                    background:#FEF3C7;
-                    color:#92400E;
-                    padding:4px 10px;
-                    border-radius:999px;
-                    font-weight:600;
-                ">
-                    {task_category(tasks_data[selected]["deadline"],tasks_data[selected]["task_status"])}
-                </span>
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        if not st.session_state.dark:
+            st.markdown(f"""
+            <div style="
+                background-color:#FFFFFF;
+                padding:20px;
+                border-radius:14px;
+                box-shadow:0 6px 16px rgba(0,0,0,0.08);
+            ">
+                <h4 style="color:#2563EB;">📌 Task Details</h4>
+                <p><strong>Task:</strong> {selected}</p>
+                <p><strong>Deadline:</strong> {datetime.strptime(tasks_data[selected]["deadline"],"%Y-%m-%d").strftime('%d %b, %Y')}</p>
+                <p><strong>Priority:</strong> {"High" if tasks_data[selected]["priority"]>3 else "Medium" if tasks_data[selected]["priority"]==3 else "Low"}</p>
+                <p><strong>Status:</strong>
+                    <span style="
+                        background:#FEF3C7;
+                        color:#92400E;
+                        padding:4px 10px;
+                        border-radius:999px;
+                        font-weight:600;
+                    ">
+                        {task_category(tasks_data[selected]["deadline"],tasks_data[selected]["task_status"])}
+                    </span>
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+        else:
+            st.markdown(f"""
+            <div style="
+                background-color:#000000;
+                padding:20px;
+                border-radius:14px;
+                box-shadow:0 6px 16px rgba(0,0,0,0.08);
+                border: 2px solid white;
+            ">
+                <h4 style="color:#2563EB;">📌 Task Details</h4>
+                <p><strong>Task:</strong> {selected}</p>
+                <p><strong>Deadline:</strong> {datetime.strptime(tasks_data[selected]["deadline"],"%Y-%m-%d").strftime('%d %b, %Y')}</p>
+                <p><strong>Priority:</strong> {"High" if tasks_data[selected]["priority"]>3 else "Medium" if tasks_data[selected]["priority"]==3 else "Low"}</p>
+                <p><strong>Status:</strong>
+                    <span style="
+                        background:#FEF3C7;
+                        color:#92400E;
+                        padding:4px 10px;
+                        border-radius:999px;
+                        font-weight:600;
+                    ">
+                        {task_category(tasks_data[selected]["deadline"],tasks_data[selected]["task_status"])}
+                    </span>
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
 
         st.markdown("<br>", unsafe_allow_html=True)
 
-        if st.button("🚀 Generate Roadmap"):
-            if tasks_data[selected]["task_status"] ==1:
-                print("here")
-                st.session_state.generated=("True","")
-            else:
-                st.session_state.generated=("True","True")
-            st.rerun()
+        if st.session_state.dark:
+            with stylable_container(
+            "generate_button",
+            css_styles="""
+                button {
+                background-color: grey;  
+                color: black;                
+                font-size: 16px;
+                font-weight: 1000;
+                height : 10px;
+                border-radius: 10px;
+                padding: 10px 24px;
+                border: 4px;
+                border-color: black;
+                }
+
+                div[data-testid="stSidebar"] .stButton> button:hover {
+                background-color: green !important;
+                color: black !important;
+                }
+            """
+            ):
+                if st.button("🚀 Generate Roadmap"):
+                    if tasks_data[selected]["task_status"] ==1:
+                        st.session_state.generated=("True","")
+                    else:
+                        st.session_state.generated=("True","True")
+                    st.rerun()
+        else:
+            if st.button("🚀 Generate Roadmap"):
+                if tasks_data[selected]["task_status"] ==1:
+                    st.session_state.generated=("True","")
+                else:
+                    st.session_state.generated=("True","True")
+                st.rerun()
 
 # <div style="border-left:3px solid #CBD5E1; padding-left:16px;">
 # <div style="margin-bottom:18px;">

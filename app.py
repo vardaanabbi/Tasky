@@ -1,4 +1,5 @@
 import streamlit as st
+from streamlit_extras.stylable_container import stylable_container
 from database import database_connection, Create_Users, signup, login, reset_pass
 import time
 
@@ -48,22 +49,7 @@ if st.session_state.dark:
     st.markdown(
     """
     <style>
-    .stApp { background: black ; font-family: 'Inter', sans-serif; color:white}
-    div.stButton > button {
-        background-color: white;  
-        color: black;                
-        font-size: 16px;
-        font-weight: 600;
-        height : 10px;
-        border-radius: 10px;
-        padding: 10px 24px;
-        border: none;
-    }
-
-    div.stButton > button:hover {
-        background-color: grey;
-        color: white;
-    }
+    .stApp { background: black ; font-family: 'Inter', sans-serif; color:white;}
     """,
         unsafe_allow_html=True,
     )
@@ -71,12 +57,7 @@ else:
     st.markdown(
         """
     <style>
-    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif;}
-
-    div.stButton > button {
-        height : 10px;
-    }
-
+    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif; color:black;}
     </style>
     """,
         unsafe_allow_html=True,
@@ -369,20 +350,41 @@ def nav_bar():
     nav.run()
 
     with st.sidebar:
-        if not st.session_state.flag:
-            if st.toggle("Dark Mode"):
-                print("dark: on")
-                st.session_state.flag = True
-                st.session_state.dark = True
-                st.rerun()
-        else:
-            if not st.toggle("Dark Mode"):
-                print("dark: off")
-                st.session_state.flag = False
-                st.session_state.dark = False
-                st.rerun()
+        # if not st.session_state.flag:
+        #     if st.toggle("Dark Mode"):
+        #         print("dark: on")
+        #         st.session_state.flag = True
+        #         st.session_state.dark = True
+        #         st.rerun()
+        # else:
+        #     if not st.toggle("Dark Mode"):
+        #         print("dark: off")
+        #         st.session_state.flag = False
+        #         st.session_state.dark = False
+        #         st.rerun()
 
-        st.button("Logout", on_click=logout)
+        with stylable_container(
+            "red",
+            css_styles="""
+                button {
+                background-color: red;  
+                color: black;                
+                font-size: 16px;
+                font-weight: 1000;
+                height : 10px;
+                border-radius: 10px;
+                padding: 10px 24px;
+                border: 4px;
+                border-color: black;
+                }
+
+                div[data-testid="stSidebar"] .stButton> button:hover {
+                background-color: green !important;
+                color: black !important;
+                }
+            """
+        ):
+            st.button("Logout", on_click=logout)
 
 
 if st.session_state.logged_in:
