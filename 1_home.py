@@ -1,21 +1,44 @@
 import streamlit as st
-from datetime import datetime, date
+from streamlit_extras.stylable_container import stylable_container
+from database import database_connection
+from datetime import datetime
 import time
+
+conn=database_connection()
+cursor=conn.cursor()
 
 if "animated" not in st.session_state:
     st.session_state.animated = False
-if "menu" not in st.session_state:
-    st.session_state.menu = "Add Tasks"
 if "current_task" not in st.session_state:
     st.session_state.current_task = 1
 if "tasks_data" not in st.session_state:
     st.session_state.tasks_data = {}
-if "submitted" not in st.session_state:
-    st.session_state.submitted = False
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
+if "all_tasks" not in st.session_state:
+    st.session_state.all_tasks = []
+if "generated" not in st.session_state:
+    st.session_state.generated = ("","")
+if "change" not in st.session_state:
+    st.session_state["change"] = False
+if "delete_selected" not in st.session_state:
+    st.session_state.delete_selected={}
+if "multi_del" not in st.session_state:
+    st.session_state.multi_del=False
+if "flag0" not in st.session_state:
+    st.session_state.flag0=False
+if "submitted" not in st.session_state:
+    st.session_state.submitted=False
+
+PAGE_ID = "home"
+if "last_page" not in st.session_state:
+    st.session_state.last_page = None
+if st.session_state.last_page != PAGE_ID:
+    st.session_state.last_page = PAGE_ID
 
 user_name=st.session_state.user_name
+user_mail =st.session_state.user_mail
+user_table = user_mail.replace("@", "_").replace(".", "_")
 
 # Wish
 hour = datetime.now().hour
@@ -50,3 +73,39 @@ st.markdown(
 ✔ Mark tasks as done  
 """
 )
+
+cursor.execute(f"SELECT task_status from {user_table}")
+data=cursor.fetchall()
+
+total=0
+completed=0
+for i in data:
+    total+=1
+    if i[0]==1:
+        completed+=1
+
+progress=1
+col1,col2,col3=st.columns([0.2,0.6,0.2])
+
+st.markdown("""
+    <style>
+        .stProgress>div>div>div>div{
+        background-color:#0aff95;
+        }
+            
+        .stProgress>div>div>div{
+        background-color:grey;
+        }
+
+    </style>
+""",unsafe_allow_html=True)
+        
+            
+with col2:
+    if total !=0:
+        progress=completed/total
+        st.progress(value=progress,text=f"Progress till now: {int(progress*100)}%",width=300)
+    if int(progress)==1 :
+       "Woohoo!! You are done with all the tasks 🥳"
+    else:
+        f"Let's finish the pending work , {user_name} 🔥🔥🔥"

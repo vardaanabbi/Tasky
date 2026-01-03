@@ -1,28 +1,38 @@
 import streamlit as st
 from database import database_connection
 
-
-conn=database_connection()
-cursor=conn.cursor()
+conn = database_connection()
+cursor = conn.cursor()
 
 user_name = st.session_state.user_name
 user_mail = st.session_state.user_mail
 
 user_table = user_mail.replace("@", "_").replace(".", "_")
 
+
+if "email_toast" in st.session_state:
+    st.toast(st.session_state["email_toast"])
+    del st.session_state["email_toast"]
+
+if "name_toast" in st.session_state:
+    st.toast(st.session_state["name_toast"])
+    del st.session_state["name_toast"]
+
 # Settings
-col1,col2,col3,col4= st.columns(4)
+col1, col2, col3, col4 = st.columns(4)
+
 
 def logout():
-    for k in list(st.session_state.keys()):
-        del st.session_state[k]
-    st.rerun()
+    st.session_state.clear()
+    st.navigation([st.Page("app.py", title="Login")])
+
 
 with col1:
     st.markdown("## ⚙️ Settings")
 
 with col4:
-    if st.button("Delete my account"):
+    if st.button("Delete account"):
+
         @st.dialog("Confirm account deletion:")
         def confirm():
             st.warning("Are you sure to delete your account?")
@@ -59,9 +69,9 @@ with col4:
                         (user_mail,),
                     )
                     conn.commit()
-
-                    logout()
                     st.warning("✅ Account deleted!")
+                    st.session_state.logged_in = False
+                    logout()
                     st.rerun()
 
         confirm()
@@ -69,44 +79,70 @@ with col4:
 with st.expander("📋 Account Details:"):
     cola, colb = st.columns([0.8, 0.2])
     with cola:
-        st.write(" Username:", user_name)
-        st.write(" Email Address:", user_mail)
+        st.write("Name:", user_name)
+        st.write("Email address:", user_mail)
 
     with colb:
         if st.button("Change"):
-            with cola:
-                new_name=st.text_input("New name:")
-                new_email = st.text_input(
-                    "New Email address:", key="new_email"
-                )
-                new_password = st.text_input(
-                    "New Password:",
-                    type="password",
-                    key="new_password",
-                )
+            if not st.session_state["change"]:
+                st.session_state["edit_mode"] = True
+                st.session_state["change"] = True
+            else:
+                st.session_state["edit_mode"] = False
+                st.session_state["change"] = False
+
+        with cola:
+            if st.session_state.get("edit_mode"):
+                st.session_state["new_name"] = st.text_input("New name:")
+                st.session_state["new_email"] = st.text_input("New Email address:")
 
                 if st.button("🗃️Submit"):
-                    if new_password!="":
-                        confirm_password = st.text_input(
-                        "Confirm Password:",
-                        type="password",
-                        key="new_password",
+                    if st.session_state.new_email != "":
+                        print("Updated new email",st.session_state.new_email)
+                        st.session_state["email_toast"] = "Email is changed succesfully 👍"
+                        
+                        new_user_table = st.session_state.new_email.replace(
+                            "@", "_"
+                        ).replace(".", "_")
+
+                        cursor.execute(
+                            "UPDATE Tasky_Users SET email=? where email=?",
+                            (st.session_state.new_email, user_mail),
                         )
-                        cursor.execute("UPDATE Tasky_Users SET password=?",(confirm_password,))
+                        cursor.execute(
+                            f"ALTER TABLE {user_table} RENAME TO {new_user_table}"
+                        )
+                        cursor.execute(
+                            f"UPDATE reminders SET email=? WHERE email=?",
+                            (st.session_state.new_email, user_mail),
+                        )
                         conn.commit()
-                        st.toast("New password is updated",icon="👍")
 
-                    if new_email!="":
-                        new_user_table = user_mail.replace("@", "_").replace(".", "_")
-                        cursor.execute("UPDATE Tasky_Users SET email=?",(new_email,))
-                        cursor.execute(f"RENAME TABLE {user_table} TO {new_user_table}")
-                        conn.commit()
-                        st.toast("New email is updated",icon="👍")
+                        st.session_state.user_mail = st.session_state.new_email
 
-                    if new_name!="":
-                        cursor.execute("UPDATE Tasky_Users SET name=?",(new_name,))
+                    if st.session_state.new_name != "":
+                        print("Updated new name",st.session_state.new_name)
+                        st.session_state["name_toast"] = "Name is changed successfully 👍"
+
+                        cursor.execute(
+                            "UPDATE Tasky_Users SET name=? where email=?",
+                            (st.session_state.new_name, st.session_state.user_mail),
+                        )
                         conn.commit()
-                        st.toast("New name is updated",icon="👍")
+
+                        st.session_state.user_name = st.session_state.new_name
+
+                    st.session_state["edit_mode"] = False
+                    
                     st.rerun()
+                
+
+""
+""
+"**Formula used for calculating the Task rating:**"
+st.latex(r'''
+         Rating=
+        \left(\frac{Priority*60 + \frac{1}{Timeleft}*40}{100}\right)
+    ''')       
 
 # with st.expander("📋 Preferences:"):

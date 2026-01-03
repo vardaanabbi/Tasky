@@ -1,7 +1,7 @@
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-from datetime import date, timedelta
+from datetime import datetime
 from database import database_connection
 from apscheduler.schedulers.blocking import BlockingScheduler
 
@@ -23,16 +23,10 @@ def check_and_send_emails():
 	conn = database_connection()
 	cursor = conn.cursor()
 
-	target=(date.today()+timedelta(days=2))
-	today=date.today().isoformat()
-
-	print(f"target:{target}, type: {type(target)}, today:{today}, type:{type(today)}")
-
-	cursor.execute(f"SELECT email,task,deadline,priority FROM reminders where reminder='ON' AND task_status=0 AND reminded=0 AND deadline<=? AND deadline>?",(target,today))
+	cursor.execute(f"SELECT email,task,deadline,priority FROM reminders where reminder='ON' AND task_status=0 AND reminded=0 AND custom_reminder<?",(datetime.now(),))
 	tasks=cursor.fetchall()
 
 	for email,task,deadline,priority in tasks:
-			user_table=email.replace("@", "_").replace(".", "_")
 			try:
 				send_email(task,deadline,priority,email)
 
@@ -50,6 +44,6 @@ if __name__=="__main__":
 	scheduler.add_job(
 		check_and_send_emails,
 		trigger="interval",
-		minutes=1
+		seconds=1
 	)
 	scheduler.start()

@@ -1,5 +1,7 @@
 import streamlit as st
-from database import database_connection, Create_Users, signup, login, sql
+from streamlit_extras.stylable_container import stylable_container
+from database import database_connection, Create_Users, signup, login, reset_pass
+import time as tx
 
 conn = database_connection()
 cursor = conn.cursor()
@@ -13,16 +15,28 @@ if "user_mail" not in st.session_state:
     st.session_state.user_mail = None
 if "user_pass" not in st.session_state:
     st.session_state.user_pass = None
+if "show_login" not in st.session_state:
+    st.session_state.show_login = False
+if "show_logout" not in st.session_state:
+    st.session_state.show_logout = False
 if "signup_done" not in st.session_state:
     st.session_state.signup_done = False
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
+if "reset" not in st.session_state:
+    st.session_state.reset = False
+if "reseted" not in st.session_state:
+    st.session_state.reseted=False
+if "dark" not in st.session_state:
+    st.session_state.dark = False
+if "flag" not in st.session_state:
+    st.session_state.flag = False
 
 
 pages = {
     "": [
         st.Page("1_home.py", title="Home", icon="🏠"),
-        st.Page("3_roadmap.py", title="Roadmap", icon="📈"),
+        st.Page("3_roadmap.py", title="Roadmap", icon="🗺️"),
         st.Page("4_settings.py", title="Settings", icon="⚙️"),
         st.Page("5_about_us.py", title="About", icon="ℹ️"),
     ],
@@ -33,73 +47,165 @@ pages = {
     ],
 }
 
+if st.session_state.dark:
+    st.markdown(
+    """
+    <style>
+    .stApp { background: black ; font-family: 'Inter', sans-serif; color:white;}
+    """,
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown(
+        """
+    <style>
+    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif; color:black;}
+    </style>
+    """,
+        unsafe_allow_html=True,
+    )
 
 def logout():
+    user_name=st.session_state.user_name
+    user_mail = st.session_state.user_mail
+    print(f"logout\t: {user_name} , {user_mail}")
+    st.toast("Logging out...👋!",duration=2)
+    tx.sleep(2)
     st.session_state.clear()
     st.navigation([st.Page("app.py", title="Login")])
 
+if not st.session_state.reseted:
+    st.session_state.reset = False
 
-@st.dialog("Welcome Back")
-def login_popup():
-    tab1, tab2 = st.tabs(["New User", "Existing User"])
+if st.session_state.reset:
+    @st.dialog("Reset Password")
+    def reset_dialog():
+        st.session_state.reseted=False
+        reset_email = st.text_input("Enter Registered email :").strip()
+        new_pass = st.text_input("Enter a new Password :", type="password")
+        confirm_pass = st.text_input("Confirm Password :", type="password")
 
-    with tab1:
-        name = st.text_input("Name", key="name", type="default")
-        email = st.text_input("Email", key="sign-up_email")
-        password = st.text_input("Password", type="password", key="sign-up_pass")
-
-        if st.button("Sign-Up"):
-            if signup(name, email, password):
-                print(f"signup\t: {name},{email.strip()}")
-                st.session_state.toast(
-                    "Account Created Successfully ! Please Sign In .", icon="✅"
-                )
-                st.session_state.signup_done = True
-
-                st.rerun()
+        if st.button("Resest Password"):
+            if new_pass != confirm_pass:
+                st.error("Passwords do not match 🙁")
             else:
-                st.error("User Already Exists")
+                if reset_pass(reset_email, new_pass):
+                    st.toast("Password Reset successfully 😊 , Please Login ")
+                    tx.sleep(1)
+                    st.session_state.reset = False
+                    st.session_state.reseted = True
+                    st.rerun()
+                else:
+                    st.error("Incorrect Email ! Please enter a valid registered Email ")
 
-    with tab2:
-        if st.session_state.signup_done:
-            st.info("Please Login using your new account")
-            st.session_state.signup_done = False
-        email = st.text_input("Email", key="login_email")
-        password = st.text_input("Password", type="password", key="login_pass")
+    reset_dialog()
 
-        if st.button("Sign-In"):
-            user = login(email, password)
+if st.session_state.show_login:
+    @st.dialog("Welcome Back")
+    def login_popup():
+        tab1, tab2 = st.tabs(["New User", "Existing User"])
 
-            if user:
-                print(f"login\t: {user[1]},{email.strip()}")
-                st.success("Signed In Successfully 👍")
-                st.session_state.user_name = user[1]
-                st.session_state.user_mail = user[2]
-                st.session_state.user_pass = user[3]
-                st.session_state.logged_in = True
+        with tab1:
+            name = st.text_input("Name", key="name", type="default")
+            email = st.text_input("Email", key="sign-up_email")
+            password = st.text_input("Password", type="password", key="sign-up_pass")
 
+            if st.button("Sign-Up"):
+                if signup(name, email, password):
+                    print(f"signup\t: {name},{email.strip()}")
+                    st.toast(
+                        "Account Created Successfully ! Please Sign In .", icon="✅"
+                    )
+                    st.session_state.signup_done = True
+                else:
+                    st.error("User Already Exists")
+
+        with tab2:
+            if st.session_state.signup_done:
+                st.info("Please Login using your new account")
+                st.session_state.signup_done = False
+            email = st.text_input("Email", key="login_email")
+            password = st.text_input("Password", type="password", key="login_pass")
+
+            if st.button("Sign-In"):
+                user = login(email, password)
+
+                if user:
+                    print(f"login\t: {user[1]} , {email.strip()}")
+                    st.success("Signed In Successfully 👍")
+                    st.session_state.user_name = user[1]
+                    st.session_state.user_mail = user[2]
+                    st.session_state.user_pass = user[3]
+                    st.session_state.logged_in = True
+                    st.session_state.show_login = False
+
+                    user_mail = st.session_state.user_mail
+                    user_table = user_mail.replace("@", "_").replace(".", "_")
+
+                    cursor.execute(
+                        f"""
+                    CREATE TABLE IF NOT EXISTS {user_table} (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        task TEXT UNIQUE,
+                        deadline TEXT,
+                        priority INTEGER,
+                        task_status INTEGER DEFAULT 0,
+                        reminder TEXT DEFAULT OFF,
+                        custom_reminder TEXT
+                    )
+                    """
+                    )
+                    conn.commit()
+                    st.rerun()
+                else:
+                    st.error("Invalid Email or Password")
+
+            if st.button("Forgot Password ?"):
+                st.session_state.show_login = False
+                st.session_state.reset = True
+                st.session_state.reseted=True
+                st.rerun()
+
+    login_popup()
+         
+if st.session_state.show_logout:
+    @st.dialog("Confirm Logout:")
+    def confirm():
+        st.info("Are you sure to Logout?")
+
+        cancel, yes = st.columns(2)
+        with cancel:
+            if st.button("❌Cancel"):
+                st.session_state.show_logout = False
+                st.rerun()
+
+        with yes:
+            if st.button("🚪Yes, Logout"):
+                user_name=st.session_state.user_name
                 user_mail = st.session_state.user_mail
-                user_table = user_mail.replace("@", "_").replace(".", "_")
+                st.session_state.show_logout = False
+                print(f"logout\t: {user_name} , {user_mail}")
+                st.toast("Logging out...👋!")
+                tx.sleep(1)
+                logout()
 
-                cursor.execute(
-                    f"""
-                CREATE TABLE IF NOT EXISTS {user_table} (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    task TEXT UNIQUE,
-                    deadline TEXT,
-                    priority INTEGER,
-                    task_status INTEGER DEFAULT 0,
-                    reminder TEXT DEFAULT False
-                )
-                """
-                )
-                conn.commit()
-                st.rerun()
-            else:
-                st.error("Invalid Email or Password")
-
+    confirm()
 
 def app():
+    st.markdown(
+        """
+    <style>
+    .stApp { background: #F8FAFC ; font-family: 'Inter', sans-serif; }
+
+    h1 { font-size: 52px !important; font-weight: 900; color: #2563eb; }
+    h2 { font-size: 32px; font-weight: 800; }
+    h3 { font-size: 26px; font-weight: 700; }
+    label { font-size: 22px; font-weight: 700; }
+    </style>
+    """,
+        unsafe_allow_html=True,
+    )
+    
     st.title("✅TASKY")
     st.caption("Plan Smart . Finish Faster")
 
@@ -108,7 +214,7 @@ def app():
     st.markdown(
         """
     <h1 style= 'margin-bottom: 6px; font-weight: Bold;'>PRIORITIZE WHAT</h1>
-    <h1 style= 'margin-top: 12px; color: blue; font-weight: Bold;'>MATTERS MOST.</h>""",
+    <h1 style= 'margin-top: 6px; color: blue; font-weight: Bold;'>MATTERS MOST.</h1>""",
         unsafe_allow_html=True,
     )
 
@@ -118,8 +224,32 @@ def app():
         "reminders to stay on top of your work.]"
     )
 
+    st.markdown(
+        """
+    <style>
+    /* Target all Streamlit buttons */
+    div.stButton > button {
+        background-color: #2563eb;   /* Blue background */
+        color: white;               
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 10px 24px;
+        border: none;
+    }
+
+
+    div.stButton > button:hover {
+        background-color: #1d4ed8;
+        color: white;
+    }
+    </style>
+    """,
+        unsafe_allow_html=True,
+    )
+
     if st.button("Sign-Up/Sign-In"):
-        login_popup()
+        st.session_state.show_login = True
 
     st.image(
         "https://imgs.search.brave.com/7tzPh-SwK6fXjCzdSftWXJ0rds7hfcsMLpnkaHLmq68/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9nbG9h/dC5jb20vd3AtY29u/dGVudC91cGxvYWRz/L3NodXR0ZXJzdG9j/a18yNDU1MjM5NTY5/LmpwZw",
@@ -127,7 +257,7 @@ def app():
     )
 
     st.markdown(
-        "<p style = 'text-align: center; font-family: Times New Roman ; font-size: 35px; font-weight: Bold'>Everything you need to Stay Organized</p>",
+        "<p style = 'texalign: center; font-family: Times New Roman ; font-size: 35px; font-weight: Bold'>Everything you need to Stay Organized</p>",
         unsafe_allow_html=True,
     )
     st.markdown(
@@ -225,30 +355,6 @@ def app():
             unsafe_allow_html=True,
         )
 
-    st.markdown(
-        """
-    <style>
-    /* Target all Streamlit buttons */
-    div.stButton > button {
-        background-color: #2563eb;   /* Blue background */
-        color: white;                /* Text color */
-        font-size: 16px;
-        font-weight: 600;
-        border-radius: 10px;
-        padding: 10px 24px;
-        border: none;
-    }
-
-    /* Hover effect */
-    div.stButton > button:hover {
-        background-color: #1d4ed8;
-        color: white;
-    }
-    </style>
-    """,
-        unsafe_allow_html=True,
-    )
-
     st.markdown("_ _ _")
     st.markdown(
         "<p style = 'text-align: left; font-family: Times New Roman; font-size: 30px; font-weight: Bold'>Ready to Take Control of Your Tasks ?</p>",
@@ -264,10 +370,9 @@ def app():
 
     with col6:
         if st.button("### **Start Prioritizing Today**", width=300):
-            login_popup()
+            st.session_state.show_login = True
 
     Create_Users()
-
 
 # ---------------- AUTHENTICATED APP ----------------
 def nav_bar():
@@ -275,8 +380,43 @@ def nav_bar():
     nav.run()
 
     with st.sidebar:
-        st.divider()
-        st.button("Logout", on_click=logout)
+        if not st.session_state.flag:
+            if st.toggle("Dark Mode"):
+                print("dark: on")
+                st.session_state.flag = True
+                st.session_state.dark = True
+                st.rerun()
+        else:
+            if not st.toggle("Dark Mode"):
+                print("dark: off")
+                st.session_state.flag = False
+                st.session_state.dark = False
+                st.rerun()
+
+        with stylable_container(
+            "red",
+            css_styles="""
+                button {
+                background-color: red;  
+                color: white;                
+                font-size: 16px;
+                font-weight: 1000;
+                height : 10px;
+                border-radius: 10px;
+                padding: 10px 24px;
+                border: 4px;
+                border-color: black;
+                }
+                button:hover {
+                background-color: red !important;
+                color:white;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.4)
+                color: black !important;
+                }
+            """
+        ):
+            st.button("Logout",on_click=logout)
 
 
 if st.session_state.logged_in:
