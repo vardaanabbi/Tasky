@@ -87,7 +87,7 @@ rows = cursor.fetchall()
 
 order=[]
 for row in rows:
-    if row[4]==0:
+
         time_left = datetime.strptime(row[2], "%Y-%m-%d").date() - date.today()
         if time_left==timedelta(days=0):
             time_left=0.1
@@ -111,11 +111,14 @@ else:
         category = task_category(deadline, task_status)
         category_count[category] = category_count.get(category, 0) + 1
         if criteria == "All":
-            if category != criteria:
+            # print("here1")
+            # if category != criteria:
+            #     print("here2")
                 pass
         else:
             if category != criteria:
                 continue
+        # print("here3")
 
         status = "✅ Done" if task_status else "⏳ Pending"
         st.markdown(
