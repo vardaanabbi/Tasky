@@ -380,18 +380,18 @@ def nav_bar():
     nav.run()
 
     with st.sidebar:
-        # if not st.session_state.flag:
-        #     if st.toggle("Dark Mode"):
-        #         print("dark: on")
-        #         st.session_state.flag = True
-        #         st.session_state.dark = True
-        #         st.rerun()
-        # else:
-        #     if not st.toggle("Dark Mode"):
-        #         print("dark: off")
-        #         st.session_state.flag = False
-        #         st.session_state.dark = False
-        #         st.rerun()
+        if not st.session_state.flag:
+            if st.toggle("Dark Mode"):
+                print("dark: on")
+                st.session_state.flag = True
+                st.session_state.dark = True
+                st.rerun()
+        else:
+            if not st.toggle("Dark Mode"):
+                print("dark: off")
+                st.session_state.flag = False
+                st.session_state.dark = False
+                st.rerun()
 
         with stylable_container(
             "red",
