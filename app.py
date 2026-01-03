@@ -377,9 +377,10 @@ def nav_bar():
                 border: 4px;
                 border-color: black;
                 }
-
-                div[data-testid="stSidebar"] .stButton> button:hover {
-                background-color: green !important;
+                button:hover {
+                background-color: red !important;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.4)
                 color: black !important;
                 }
             """

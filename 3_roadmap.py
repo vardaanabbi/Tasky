@@ -2,9 +2,10 @@ import streamlit as st
 from streamlit_extras.stylable_container import stylable_container
 from dotenv import load_dotenv
 import os
-import google.generativeai as genai
+# import google.generativeai as genai
 from database import database_connection
 from datetime import datetime
+import time
 
 load_dotenv()
 
@@ -13,8 +14,8 @@ API_KEY=os.getenv("GEMINI_API_KEY")
 if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing. Check your .env file.")
 
-genai.configure(api_key=API_KEY)
-model=genai.GenerativeModel('gemini-2.0-flash')
+# genai.configure(api_key=API_KEY)
+# model=genai.GenerativeModel('gemini-2.0-flash')
 
 st.title("🌈AI powered Task roadmaps")
 st.caption("✨AI powered roadmaps are here to help you")
@@ -153,6 +154,43 @@ if selected:
                 else:
                     st.session_state.generated=("True","True")
                 st.rerun()
+   
+    with right:
+        if st.session_state.generated[0]:
+            if st.session_state.generated[1]:
+                st.session_state.generated=("","")
+
+                st.markdown(f"""
+                    <div style="
+                        background-color:#FFFFFF;
+                        padding:24px;
+                        border-radius:16px;
+                        box-shadow:0 6px 16px rgba(0,0,0,0.08);
+                    ">
+                        <h4 style="color:#2563EB;">🗺️ Roadmap</h4>
+                    </div>
+                    """, unsafe_allow_html=True)
+                
+                try:
+                    with st.spinner("Generating..."):
+                        model.generate_content(f"Give a roadmap in four steps to complete the task {selected}").text
+                except:
+                    with st.spinner("Generating..."):
+                        time.sleep(1)
+                        "Something wrong with API quota."
+                
+            else:
+                st.markdown("""
+                <div style="
+                    background-color:#FFFFFF;
+                    padding:24px;
+                    border-radius:16px;
+                    box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:center;">
+                    Task already completed
+                </div>
+                """, unsafe_allow_html=True)
+                st.session_state.generated=("","")
+
 
 # <div style="border-left:3px solid #CBD5E1; padding-left:16px;">
 # <div style="margin-bottom:18px;">
@@ -172,33 +210,3 @@ if selected:
 #     Test authentication and handle edge cases
 # </div>
 # </div>    
-   
-    with right:
-        if st.session_state.generated[0]:
-            if st.session_state.generated[1]:
-                st.session_state.generated=("","")
-                st.markdown("""
-                <div style="
-                    background-color:#FFFFFF;
-                    padding:24px;
-                    border-radius:16px;
-                    box-shadow:0 6px 16px rgba(0,0,0,0.08);
-                ">
-                    <h4 style="color:#2563EB;">🗺️ Roadmap</h4>
-                </div>
-                """, unsafe_allow_html=True)
-
-                with st.spinner("Generating..."):
-                    model.generate_content(f"Give a roadmap in four steps to complete the task {selected}").text
-                
-            else:
-                st.markdown("""
-                <div style="
-                    background-color:#FFFFFF;
-                    padding:24px;
-                    border-radius:16px;
-                    box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:center;">
-                    Task already completed
-                </div>
-                """, unsafe_allow_html=True)
-                st.session_state.generated=("","")

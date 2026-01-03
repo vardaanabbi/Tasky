@@ -121,6 +121,7 @@ else:
         st.markdown(
             f"""
         ### 📝 {task}
+        **Task rating:** {rank} \n
         **📅 Deadline:** {deadline} |
         **🔥 Priority:** {priority} |
         **📧 Email Reminder:** {reminder}   |
