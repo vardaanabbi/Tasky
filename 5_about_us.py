@@ -72,9 +72,9 @@ with col1:
             Welcome Page • Authentication •  UX Flow
         </div>
         <div class="desc">
-            Designed the landing experience, login/signup popup,
-            authentication system,  session-based navigation, designed and maintained the flow of Web application 
-             ,integrated new and modern features .
+            Led the design and development of Tasky including the Welcome Page, landing experience, login/signup popup,
+            authentication system,  session-based navigation, handled the user experience and 
+            smooth flow of the web application  .  
         </div>
     <div class="links">
     <a href="https://github.com/vardaanabbi" target="_blank" class="frontend">GitHub</a> |
@@ -94,7 +94,7 @@ with col1:
         </div>
         <div class="desc">
             Implemented AI-powered task roadmaps and automated
-            email reminders to enhance task completion , did categorization of tasks and implemented custom reminders .
+            email reminders to enhance task completion , implemented custom reminders, various streamlit widgets,
             handled progress bar and settings section .
         </div>
     <div class="links">
@@ -115,7 +115,7 @@ with col1:
         </div>
         <div class="desc">
             Built the dashboard experience including task creation,
-            editing, updating, deletion, and progress visualization , integrated animation and time specific greetings with time module.  
+            editing, updating, deletion, and progress visualization , integrated animation effects and time specific greetings with time module.  
         </div>
     <div class="links">
     <a href="https://github.com/civilengineer2029" target="_blank" class="ai">GitHub</a> | 
