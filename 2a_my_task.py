@@ -112,9 +112,9 @@ if not rows:
 else:
     category_count = {}
     for rating, tid, task, deadline, priority, task_status, reminder in order:
-            category = task_category(deadline, task_status)
-            category_count[category] = category_count.get(category, 0) + 1
-            
+        category = task_category(deadline, task_status)
+        category_count[category] = category_count.get(category, 0) + 1
+        
     if (
         category_count.get(criteria, 0) == 0
         and criteria != "All"
@@ -125,9 +125,9 @@ else:
     elif category_count.get(criteria, 0) == 0 and criteria == "Upcoming":
         "Wohoo! No upcoming tasks 🥳"
     else:
-        for i in range(len(order)//2):
-            x,y,z=st.columns(3)
-            columns.extend([x,y,z])
+        for i in range(len(order)//2+1):
+            x,y=st.columns(2)
+            columns.extend([x,y])
 
         j=0
         for rating, tid, task, deadline, priority, task_status, reminder in order:
@@ -162,8 +162,6 @@ else:
                                 (user_mail, task),
                             )
                             conn.commit()
-                            st.balloons()
-                            time.sleep(2)
                             st.rerun()
                     else:
                         "Task is already completed."
