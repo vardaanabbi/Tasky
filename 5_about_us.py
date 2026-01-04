@@ -90,12 +90,13 @@ with col1:
     <div class="team-card">
         <div class="name ai">Utkarsh Thakur</div>
         <div class="role ai">
-            AI Integration • Task Roadmaps • Email Automation
+            UI Optimization • AI Task Roadmaps • Email Automation
         </div>
         <div class="desc">
             Implemented AI-powered task roadmaps and automated
-            email reminders to enhance task completion , implemented custom reminders, various streamlit widgets,
-            handled progress bar and settings section .
+            email reminders to enhance task completion ,handled settings section and implemented custom reminders,
+            progress bar and various streamlit widgets to optimize UI.
+        </div>
         </div>
     <div class="links">
     <a href="https://github.com/Utkarshthakur651" target="_blank" class="ai">GitHub</a> |
