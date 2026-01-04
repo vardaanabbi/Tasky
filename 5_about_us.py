@@ -72,8 +72,9 @@ with col1:
             Welcome Page • Authentication •  UX Flow
         </div>
         <div class="desc">
-            Designed the landing experience, login/signup popup,
-            authentication system, and session-based navigation.
+            Led the design and development of Tasky including the Welcome Page, landing experience, login/signup popup,
+            authentication system,  session-based navigation, handled the user experience and 
+            smooth flow of the web application  .  
         </div>
     <div class="links">
     <a href="https://github.com/vardaanabbi" target="_blank" class="frontend">GitHub</a> |
@@ -87,13 +88,14 @@ with col1:
     with col2:
         st.markdown("""
     <div class="team-card">
-        <div class="name ai">Utkarsh Kumar Thakur</div>
+        <div class="name ai">Utkarsh Thakur</div>
         <div class="role ai">
             AI Integration • Task Roadmaps • Email Automation
         </div>
         <div class="desc">
             Implemented AI-powered task roadmaps and automated
-            email reminders to enhance task completion.
+            email reminders to enhance task completion , implemented custom reminders, various streamlit widgets,
+            handled progress bar and settings section .
         </div>
     <div class="links">
     <a href="https://github.com/Utkarshthakur651" target="_blank" class="ai">GitHub</a> |
@@ -113,7 +115,7 @@ with col1:
         </div>
         <div class="desc">
             Built the dashboard experience including task creation,
-            editing, updating, deletion, and progress visualization.
+            editing, updating, deletion, and progress visualization , integrated animation effects and time specific greetings with time module.  
         </div>
     <div class="links">
     <a href="https://github.com/civilengineer2029" target="_blank" class="ai">GitHub</a> | 

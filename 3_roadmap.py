@@ -171,13 +171,13 @@ if selected:
                     </div>
                     """, unsafe_allow_html=True)
                 
-                try:
-                    with st.spinner("Generating..."):
-                        model.generate_content(f"Give a roadmap in four steps to complete the task {selected}").text
-                except:
-                    with st.spinner("Generating..."):
-                        time.sleep(1)
-                        "Something wrong with API quota."
+                # try:
+                #     with st.spinner("Generating..."):
+                        # model.generate_content(f"Give a roadmap in four steps to complete the task {selected}").text
+                # except:
+                with st.spinner("Generating..."):
+                    time.sleep(1)
+                    "Something wrong with API quota."
                 
             else:
                 st.markdown("""
