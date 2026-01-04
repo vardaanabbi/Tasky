@@ -94,8 +94,8 @@ with col1:
         </div>
         <div class="desc">
             Implemented AI-powered task roadmaps and automated
-            email reminders to enhance task completion, handled settings section, custom reminders,
-            progress bar and various streamlit widgets from documentation to optimize UI.
+            email reminders to enhance task completion, handled task sorting, settings section, custom reminders,
+            progress bar, other streamlit widgets from documentation to optimize UI.
         </div>
     <div class="links">
     <a href="https://github.com/Utkarshthakur651" target="_blank" class="ai">GitHub</a> |
