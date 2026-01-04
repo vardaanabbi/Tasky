@@ -33,11 +33,13 @@ def Create_Users():
 
 
 def hash_pass(password):
+    #.encode() converts it bytes , sha256() hash it into 256 bit format and hexdigest() converts it into hexa readable form for database
     return hash.sha256(password.encode()).hexdigest()
 
 def signup(name , email , password):
     connection = database_connection()
     cursor = connection.cursor()
+
     try:
         cursor.execute('''
         INSERT INTO Tasky_Users (name , email , password) VALUES (? , ? , ?)''' 
