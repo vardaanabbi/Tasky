@@ -59,11 +59,11 @@ def login(email , password):
     connection.close()
     return user 
 
-def reset_pass(email : str , new_pass : str ) -> bool :
-    # hash_new_pass = hash_pass(new_pass)
+def reset_pass(email , new_pass):
+    hash_new_pass = hash_pass(new_pass)
     connection = database_connection()
     cursor = connection.cursor()
-    cursor.execute(" UPDATE Tasky_Users SET password = ? WHERE email = ? ", (new_pass , email))
+    cursor.execute(" UPDATE Tasky_Users SET password = ? WHERE email = ? ", (hash_new_pass , email))
     connection.commit()
     updated = cursor.rowcount > 0 
     connection.close()

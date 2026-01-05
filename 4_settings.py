@@ -141,7 +141,7 @@ with st.expander("📋 Account Details:"):
 ""
 "**Formula used for calculating the Task rating:**"
 st.latex(r'''
-         Rating=
+         Task Rating=
         \left(\frac{Priority*60 + \frac{1}{Timeleft}*40}{100}\right)
     ''')       
 

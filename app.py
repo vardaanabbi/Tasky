@@ -1,7 +1,7 @@
 import streamlit as st
 from streamlit_extras.stylable_container import stylable_container
-from database import database_connection, Create_Users, signup, login, reset_pass
-import time as tx
+from database import *
+import time 
 
 conn = database_connection()
 cursor = conn.cursor()
@@ -31,7 +31,8 @@ if "dark" not in st.session_state:
     st.session_state.dark = False
 if "flag" not in st.session_state:
     st.session_state.flag = False
-
+if "animated" not in st.session_state:
+    st.session_state.animated = False
 
 pages = {
     "": [
@@ -70,12 +71,11 @@ def logout():
     user_mail = st.session_state.user_mail
     print(f"logout\t: {user_name} , {user_mail}")
     st.toast("Logging out...👋!",duration=2)
-    tx.sleep(2)
+    time.sleep(2)
     st.session_state.clear()
     st.navigation([st.Page("app.py", title="Login")])
 
-if not st.session_state.reseted:
-    st.session_state.reset = False
+
 
 if st.session_state.reset:
     @st.dialog("Reset Password")
@@ -91,7 +91,7 @@ if st.session_state.reset:
             else:
                 if reset_pass(reset_email, new_pass):
                     st.toast("Password Reset successfully 😊 , Please Login ")
-                    tx.sleep(1)
+                    time.sleep(1)
                     st.session_state.reset = False
                     st.session_state.reseted = True
                     st.rerun()
@@ -108,10 +108,10 @@ if st.session_state.show_login:
         with tab1:
             name = st.text_input("Name", key="name", type="default")
             email = st.text_input("Email", key="sign-up_email")
-            password = st.text_input("Password", type="password", key="sign-up_pass")
+            password = hash_pass(st.text_input("Password", type="password", key="sign-up_pass"))
 
             if st.button("Sign-Up"):
-                if signup(name, email, password):
+                if signup(name, email, password ):
                     print(f"signup\t: {name},{email.strip()}")
                     st.toast(
                         "Account Created Successfully ! Please Sign In .", icon="✅"
@@ -125,8 +125,8 @@ if st.session_state.show_login:
                 st.info("Please Login using your new account")
                 st.session_state.signup_done = False
             email = st.text_input("Email", key="login_email")
-            password = st.text_input("Password", type="password", key="login_pass")
-
+            password = hash_pass(st.text_input("Password", type="password", key="login_pass"))
+            
             if st.button("Sign-In"):
                 user = login(email, password)
 
@@ -138,6 +138,7 @@ if st.session_state.show_login:
                     st.session_state.user_pass = user[3]
                     st.session_state.logged_in = True
                     st.session_state.show_login = False
+                    st.session_state.animated = True
 
                     user_mail = st.session_state.user_mail
                     user_table = user_mail.replace("@", "_").replace(".", "_")
@@ -181,12 +182,8 @@ if st.session_state.show_logout:
 
         with yes:
             if st.button("🚪Yes, Logout"):
-                user_name=st.session_state.user_name
-                user_mail = st.session_state.user_mail
+
                 st.session_state.show_logout = False
-                print(f"logout\t: {user_name} , {user_mail}")
-                st.toast("Logging out...👋!")
-                tx.sleep(1)
                 logout()
 
     confirm()

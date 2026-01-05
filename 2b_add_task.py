@@ -50,7 +50,7 @@ priority = st.slider(
     "🔥 Priority", 1, 5, value=existing.get("priority", 1), key=f"diff_{i}"
 )
 
-colm, coln = st.columns([0.2, 0.8])
+colm, coln = st.columns([1, 4])
 with colm:
     reminder = st.checkbox(
         "📧Email Reminder", value=existing.get("reminder", False), key=f"remind_{i}"

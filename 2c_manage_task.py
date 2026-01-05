@@ -179,7 +179,7 @@ with coly:
                 
 if st.session_state.get("show_confirm"):
     @st.dialog("Confirm deletion:")
-    def confirm():
+    def confirm_2():
         tid = st.session_state["delete_tid"]
         task = st.session_state["delete_task"]
         st.info("Are you sure to delete this task?")
@@ -215,4 +215,4 @@ if st.session_state.get("show_confirm"):
                 st.toast("✅ Task deleted!",duration=1)
                 st.rerun()
 
-    confirm()
+    confirm_2()

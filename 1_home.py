@@ -20,7 +20,7 @@ if "all_tasks" not in st.session_state:
 if "generated" not in st.session_state:
     st.session_state.generated = ("","")
 if "change" not in st.session_state:
-    st.session_state["change"] = False
+    st.session_state.change = False
 if "delete_selected" not in st.session_state:
     st.session_state.delete_selected={}
 if "multi_del" not in st.session_state:
@@ -41,17 +41,16 @@ user_mail =st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
 
 # Wish
-hour = datetime.now().hour
-if hour < 12:
+time_in_hour = datetime.now().hour
+if time_in_hour < 12:
     greeting = "Good Morning"
-elif hour < 17:
+    
+elif 12 < time_in_hour < 16 :
     greeting = "Good Afternoon"
 else:
     greeting = "Good Evening"
 
-if not st.session_state.animated:
-    st.empty()
-
+if st.session_state.animated:
     placeholder = st.empty()
     text = f" {greeting}, {user_name} "
 
@@ -60,7 +59,7 @@ if not st.session_state.animated:
         typed += ch
         placeholder.markdown(f"# {typed} ")
         time.sleep(0.05)
-    st.session_state.animated = True
+    st.session_state.animated = False
 else:
     st.title(f"{greeting}, {user_name}")
 
@@ -105,7 +104,9 @@ with col2:
     if total !=0:
         progress=completed/total
         st.progress(value=progress,text=f"Progress till now: {int(progress*100)}%",width=300)
-    if int(progress)==1 :
-       "Woohoo!! You are done with all the tasks 🥳"
-    else:
-        f"Let's finish the pending work , {user_name} 🔥🔥🔥"
+        if int(progress)==1 :
+            "Woohoo!! You are done with all the tasks 🥳"
+        else:
+            f"Let's finish the pending task , {user_name} 🔥🔥🔥"
+    else :
+        st.header(f"Let's Get Started {user_name} 🔥")

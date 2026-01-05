@@ -170,7 +170,7 @@ else:
 
 if st.session_state.get("show_confirm_clear"):
     @st.dialog("Confirm deletion:")
-    def confirm():
+    def confirm_1():
         st.info("Are you sure to clear the history of completed tasks?")
         st.caption("*This action cannot be undone.")
 
@@ -192,4 +192,4 @@ if st.session_state.get("show_confirm_clear"):
                 st.session_state.submitted=True
                 st.rerun()
 
-    confirm()
+    confirm_1()
