@@ -84,7 +84,7 @@ for i in data:
         completed+=1
 
 progress=1
-col1,col2,col3=st.columns([0.2,0.6,0.2])
+col1,col2,col3=st.columns([1,3,1])
 
 st.markdown("""
     <style>

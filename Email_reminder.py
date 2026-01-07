@@ -4,9 +4,14 @@ from email.mime.multipart import MIMEMultipart
 from datetime import datetime
 from database import database_connection
 from apscheduler.schedulers.blocking import BlockingScheduler
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+email_pass = os.getenv("server_email_pass")
 
 server_email_add="Tasky3679@gmail.com"
-server_email_pass="bwmpqgumeylwddlh"
+server_email_pass= email_pass
 
 def send_email(task,due_date,priority,email_to):
     msg=MIMEMultipart()
@@ -33,7 +38,7 @@ def check_and_send_emails():
 				cursor.execute(f"UPDATE reminders SET reminded=1 WHERE email=? AND task=? ", (email,task))
 				conn.commit()
 
-				print(f"Reminder Sent for task:{task}",)
+				print(f"Reminder Sent to user with email: {email} for task:{task}",)
 			except Exception as e:
 				print(f"***************[ERROR] Reminder:{e}**********************",)
 	conn.close()

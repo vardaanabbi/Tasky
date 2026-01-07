@@ -35,7 +35,7 @@ with col4:
 
         @st.dialog("Confirm account deletion:")
         def confirm():
-            st.warning("Are you sure to delete your account?")
+            st.warning("Are you sure you want to delete your account?")
             st.caption("*This action cannot be undone.")
 
             cancel, yes = st.columns(2)
@@ -76,7 +76,7 @@ with col4:
 
         confirm()
 
-with st.expander("📋 Account Details:"):
+with st.expander("📋 Account Details:" , width=500 ,  expanded=False):
     cola, colb = st.columns([0.8, 0.2])
     with cola:
         st.write("Name:", user_name)
@@ -99,7 +99,7 @@ with st.expander("📋 Account Details:"):
                 if st.button("🗃️Submit"):
                     if st.session_state.new_email != "":
                         print("Updated new email",st.session_state.new_email)
-                        st.session_state["email_toast"] = "Email is changed succesfully 👍"
+                        st.session_state["email_toast"] = "Email is changed successfully 👍"
                         
                         new_user_table = st.session_state.new_email.replace(
                             "@", "_"
@@ -139,10 +139,13 @@ with st.expander("📋 Account Details:"):
 
 ""
 ""
-"**Formula used for calculating the Task rating:**"
+"**This is how your Task Rating is calculated:**"
 st.latex(r'''
          Task Rating=
         \left(\frac{Priority*60 + \frac{1}{Timeleft}*40}{100}\right)
     ''')       
-
+for i in range(4):
+    st.write("")
+st.markdown(r"⚠️ Please note that Task Rating is a ombined outcome of priority and deadline set for the task , 60% dependent on  priority and 40% dependent on the deadline" )
+       
 # with st.expander("📋 Preferences:"):

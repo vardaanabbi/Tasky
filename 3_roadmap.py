@@ -48,7 +48,7 @@ def task_category(deadline , task_status):
     time_left = deadline_date - now
 
     if time_left.total_seconds() <= 86400 :
-        return"Ongoing"
+        return"Urgent"
     if time_left.total_seconds() > 86400 :
         return "Upcoming"
 
@@ -59,7 +59,7 @@ for row in data:
         "task_status":row[3]
     }
 
-selected=st.selectbox("Choose task for Roadmap:",options=[x for x in tasks_data],index=None,placeholder="Select a task",width=250)
+selected=st.selectbox("Choose task for Roadmap:",options= list(tasks_data.keys()),index=None,placeholder="Select a task",width=250)
 
 
 if selected:

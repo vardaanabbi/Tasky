@@ -83,7 +83,7 @@ def no_warning():
     elif task in [
         t["task"] for idx, t in st.session_state.tasks_data.items() if idx != i
     ]:
-        st.toast("Duplicate task not allowed", icon="❌",duration=2)
+        st.toast("Task already added !", icon="❌",duration=2)
     elif st.session_state.all_tasks and (task,) in st.session_state.all_tasks:
         st.toast("Task already exists in My Tasks", icon="❌",duration=2)
     else:

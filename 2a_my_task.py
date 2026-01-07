@@ -29,8 +29,8 @@ st.markdown(
             padding: 6px 14px;
         }
 
-        /* Ongoing */
-        div[data-testid="stPills"] button:has(span:contains("Ongoing")) {
+        /* Urgent */
+        div[data-testid="stPills"] button:has(span:contains("Urgent")) {
             background-color: #FEF3C7 !important;
             color: #92400E !important;
         }
@@ -55,7 +55,7 @@ st.markdown(
 def task_category(deadline, task_status):
     if task_status == 1:
         return "Completed"
-    if task_status == -1:
+    elif task_status == -1:
         return "Pending"
 
     deadline_date = datetime.strptime(deadline, "%Y-%m-%d")
@@ -64,7 +64,7 @@ def task_category(deadline, task_status):
     time_left = deadline_date - now
 
     if time_left.total_seconds() <= 86400:
-        return "Ongoing"
+        return "Urgent"
 
     if time_left.total_seconds() > 86400:
         return "Upcoming"
@@ -80,12 +80,12 @@ cursor.execute(
 rows = cursor.fetchall()
 
 st.markdown("## 📋 My Tasks")
-col1, col2 = st.columns([0.7, 0.3])
+col1, col2 = st.columns([7, 3])
 with col1:
     criteria = st.segmented_control(
         "Task Status",
-        options=["All", "Ongoing", "Upcoming", "Completed", "Pending"],
-        default="Ongoing",
+        options=["All", "Urgent", "Upcoming", "Completed", "Pending"],
+        default="Urgent",
     )
 
 
@@ -108,7 +108,7 @@ with col2:
 columns=[]
 
 if not rows:
-    "No tasks yet."
+    st.write("No tasks yet.")
 else:
     category_count = {}
     for rating, tid, task, deadline, priority, task_status, reminder in order:
@@ -121,9 +121,9 @@ else:
         and criteria != "Upcoming"
         and criteria != None
     ):
-        f"No {criteria.lower()} tasks."
+        st.write(f"No {criteria.lower()} tasks.")
     elif category_count.get(criteria, 0) == 0 and criteria == "Upcoming":
-        "Wohoo! No upcoming tasks 🥳"
+        st.write("Wohoo! No upcoming tasks 🥳")
     else:
         for i in range(len(order)//2+1):
             x,y=st.columns(2)
@@ -171,8 +171,8 @@ else:
 if st.session_state.get("show_confirm_clear"):
     @st.dialog("Confirm deletion:")
     def confirm_1():
-        st.info("Are you sure to clear the history of completed tasks?")
-        st.caption("*This action cannot be undone.")
+        st.info("Are you sure you want to clear the history of completed tasks?")
+        st.caption("This action cannot be undone.")
 
         cancel, yes = st.columns(2)
         with cancel:
