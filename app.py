@@ -85,7 +85,7 @@ if st.session_state.reset:
         new_pass = st.text_input("Enter a new Password :", type="password")
         confirm_pass = st.text_input("Confirm Password :", type="password")
 
-        if st.button("Resest Password"):
+        if st.button(label="Resest Password" ,shortcut="Enter" ):
             if new_pass != confirm_pass:
                 st.error("Passwords do not match 🙁")
             else:
@@ -110,7 +110,7 @@ if st.session_state.show_login:
             email = st.text_input("Email", key="sign-up_email")
             password = hash_pass(st.text_input("Password", type="password", key="sign-up_pass"))
 
-            if st.button("Sign-Up"):
+            if st.button(label="Sign-Up" , shortcut="Enter"):
                 if signup(name, email, password ):
                     print(f"signup\t: {name},{email.strip()}")
                     st.toast(
@@ -127,7 +127,7 @@ if st.session_state.show_login:
             email = st.text_input("Email", key="login_email")
             password = hash_pass(st.text_input("Password", type="password", key="login_pass"))
             
-            if st.button("Sign-In"):
+            if st.button(label="Sign-In" , shortcut="Enter"):
                 user = login(email, password)
 
                 if user:
