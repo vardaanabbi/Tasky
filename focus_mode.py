@@ -1,73 +1,152 @@
 import streamlit as st 
-import time
-import requests 
+from database import database_connection
 
-st.markdown(
-        """
-    <style>
-    /* Target all Streamlit buttons */
-    div.stButton > button {
-        background-color: #2563eb;   /* Blue background */
-        color: white;               
-        font-size: 16px;
-        font-weight: 600;
-        border-radius: 10px;
-        padding: 10px 24px;
-        border: none;
-    }
-
-
-    div.stButton > button:hover {
-        background-color: #1d4ed8;
-        color: white;
-    }
-    </style>
-    """,
-        unsafe_allow_html=True,
-    )
-
-def stream_data(data_variable):
-    for letter in data_variable.split() :
-        yield letter + " "
-        time.sleep(0.03) 
-
-tips = ("### :small[:violet-background[:blue[ **This is Tasky's special focus mode designed to increase productivity**]]]" )
-
-st.set_page_config(page_title="Tasky Focus Mode " , page_icon="🎯" , layout="wide" )
-
-st.title("TASKY :green[FOCUS] MODE 🎯" ,width="stretch" , text_alignment= "center")
 #st.write_stream(stream_data(tips))
-st.caption("### :green-background[:blue[ **This is Tasky's special focus mode designed to increase productivity** ]] " , text_alignment="center" )
-# can use badges (highlight) , background text colour , logos , coloured text too for beautification 
-for i in range(4):
-    st.write(" ")
+if "verify" not in st.session_state :
+    st.session_state.verify = False
 
-st.markdown(" :rainbow[Here are some recommendations to increase your productivity in focus mode .]\n 1. Turn on Airplane mode .\n 2. Sit alone in a peaceful atmosphere .\n 3. Keep away all the sources of distraction\n 4. Let's Focus :fire:")
-st.markdown(":material/Settings: ")
+if "regular" not in st.session_state :
+    st.session_state.regular = True
+if "clicked" not in st.session_state :
+    st.session_state.clicked = True
+
+con = database_connection()
+cursor = con.cursor()
 
 
-column1 , column2= st.columns([9,1],width="stretch")
-with column1 :
-    if st.button("Ready to Go 🏹" ,type="primary" , shortcut="Enter" , disabled=False) :
-        st.markdown(":blue-badge[Choose a platform ⬇️]")
-        Hackerrank , Leetcode , Codewars , CodeChef , Codeforces = st.columns(5 ,width="stretch")
-        with Hackerrank :
-            st.link_button(label=":rainbow[Hackerrank]" , url="https://hackerrank.com/" )
-        with Leetcode :
-            st.link_button(label=":rainbow[Leetcode]" , url="https://leetcode.com/" )
-        with Codewars :
-            st.link_button(label=":rainbow[Codewars]" , url="https://codewars.com/" )
-        with CodeChef:
-            st.link_button(label=":rainbow[CodeChef]" , url="https://codechef.com/" )
-        with Codeforces:
-            st.link_button(label=":rainbow[Codeforces]" , url="https://codeforces.com/" )
+# user_name=st.session_state.user_name
+# user_mail =st.session_state.user_mail
+# user_table = user_mail.replace("@", "_").replace(".", "_")
+user_mail="vardaanabbi18@gmail.com"
+
+cursor.execute(f"SELECT * FROM preferences WHERE email = ?" , (user_mail ,) )
+preferences = cursor.fetchone()
+
+if preferences[1:]==(None,None,None,None,None):
+    st.session_state.regular=False
+
+
+def new_user_page():
+    st.set_page_config(page_title="Tasky Focus Mode " , page_icon="🎯" , layout="wide" )
+    st.title("TASKY :green[FOCUS] MODE 🎯" ,width="stretch" , text_alignment= "center")
+    st.caption("### :green-background[:blue[ **This is Tasky's special focus mode designed to increase productivity** ]] " , text_alignment="center" )
+
+    for i in range(4):
+        st.write(" ")
+
+    st.markdown(" :rainbow[Here are some recommendations to increase your productivity in focus mode .]\n 1. Turn on DND mode .\n 2. Sit alone in a peaceful atmosphere .\n 3. Keep aside all the sources of distraction\n 4. Think of the purpose you are doing this for 🥸")
+    column1 , column2= st.columns([9,1],width="stretch")
+
+    
+    with column1 :
+        if st.button("Ready to Go 🏹" ,type="primary" , shortcut="Enter" , disabled=False) :
+            st.session_state.clicked=True
+        if st.session_state.clicked:
+            st.success("Disclosing a secret -> We have a special CP Mode for you inside Codeforces 🤫") 
+            st.markdown(":blue-badge[Choose a platform ⬇️]")
+            choices = []
+            platforms = ["Hackerrank" , "Leetcode" , "Codechef" , "Codeforces⚡" , "Codewars"]
+            
+            for i in range(5):
+                choice = st.checkbox(label=f" :yellow[**{platforms[i]}**]" , value= True if preferences[i+1]==1 else False , key= f"platform {i}")
+                choices.append(choice)
+            
+            for i in range(5):
+                if choices[i]==True:
+                    choices[i]=1
+                else:
+                    choices[i]=0
+
+            if st.button(label="Submit Preferences"):
+                cursor.execute(f"UPDATE preferences SET Hackerrank=?,Leetcode=?,Codechef=?,Codeforces=?,Codewars=? WHERE email=? " , (choices[0],choices[1],choices[2],choices[3],choices[4],user_mail))
+                con.commit()
+                st.toast("Preferences submitted successfully!! 👍")
+                st.session_state.regular=True
+                st.rerun()
+                
+
+def regular_page():
+    st.set_page_config(page_title="Tasky Focus Mode " , page_icon="🎯" , layout="wide" )
+    st.title("TASKY :green[FOCUS] MODE 🎯" ,width="stretch" , text_alignment= "center")
+    st.caption("### :green-background[:blue[ **This is Tasky's special focus mode designed to increase productivity** ]] " , text_alignment="center" )
+ 
+    for i in range(4):
+        st.write(" ")
+
+    st.markdown(" :rainbow[Here are some recommendations to increase your productivity in focus mode .]\n 1. Turn on DND mode .\n 2. Sit alone in a peaceful atmosphere .\n 3. Keep aside all the sources of distraction\n 4. Think of the purpose you are doing this for 🥸")
+    column1 , column2= st.columns([7,3],width="stretch")
+
+    with column2:
+        if st.button("Edit Preferences"):
+            st.session_state.regular=False
+            st.rerun()
+
+    with column1 :
+        if st.button("Ready to Go 🏹" ,type="primary" , shortcut="Enter" , disabled=False) :
+            st.session_state.clicked=True
         
+        if st.session_state.clicked:
+            platforms = ["Hackerrank" , "Leetcode" , "Codechef" , "Codeforces⚡" , "Codewars"]
+
+            cursor.execute(f"SELECT * FROM preferences WHERE email = ?" , (user_mail ,) )
+            preferences = cursor.fetchone() 
+
+            platform = preferences.count(1)
+
+            checked=[]
+            for i in range(5):
+                if preferences[i+1]==1:
+                    checked.append(platforms[i])
+            
+            if platform==1:
+                columns,=st.columns(platform)
+            else:
+                columns=st.columns(platform)
+
+            if platform == 1 :
+                with columns :
+                    st.link_button(label=f":rainbow[{checked[0]}]" , url=f"https://www.{platforms[preferences.index(1)-1]}.com/" )
+
+            elif platform == 2:
+                with columns[0] :
+                    st.link_button(label=f":rainbow[{checked[0]}]" , url=f"https://www.{checked[0]}.com/" )
+                with columns[1]:
+                    st.link_button(label=f":rainbow[{checked[1]}]" , url=f"https://www.{checked[1]}.com/" )
+                
+            elif platform == 3 :
+                with columns[0] :
+                    st.link_button(label=f":rainbow[{checked[0]}]" , url=f"https://www.{checked[0]}.com/" )
+                with columns[1]:
+                    st.link_button(label=f":rainbow[{checked[1]}]" , url=f"https://www.{checked[1]}.com/" )
+                with columns[2]:
+                    st.link_button(label=f":rainbow[{checked[2]}]" , url=f"https://www.{checked[2]}.com/" )
+
+            elif platform == 4 :
+                with columns[0] :
+                    st.link_button(label=f":rainbow[{checked[0]}]" , url=f"https://www.{checked[0]}.com/" )
+                with columns[1]:
+                    st.link_button(label=f":rainbow[{checked[1]}]" , url=f"https://www.{checked[1]}.com/" )
+                with columns[2]:
+                    st.link_button(label=f":rainbow[{checked[2]}]" , url=f"https://www.{checked[2]}.com/" )
+                with columns[3]:
+                    st.link_button(label=f":rainbow[{checked[3]}]" , url=f"https://www.{checked[3]}.com/" )
 
 
+            elif platform == 5 :
+                with columns[0] :
+                    st.link_button(label=f":rainbow[{checked[0]}]" , url=f"https://www.{checked[0]}.com/" )
+                with columns[1]:
+                    st.link_button(label=f":rainbow[{checked[1]}]" , url=f"https://www.{checked[1]}.com/" )
+                with columns[2]:
+                    st.link_button(label=f":rainbow[{checked[2]}]" , url=f"https://www.{checked[2]}.com/" )
+                with columns[3]:
+                    st.link_button(label=f":rainbow[{checked[3]}]" , url=f"https://www.{checked[3]}.com/" )
+                with columns[4]:
+                    st.link_button(label=f":rainbow[{checked[4]}]" , url=f"https://www.{checked[4]}.com/" )
+        con.close()
 
+if st.session_state.regular :
+    regular_page()
+else:
+    new_user_page()
 
-#use st.navigation , st.switch page , st.pagelink in general as well as at cards in about us page . 
-# check config.toml options in streamlit to apply a specific theme to the app
-
-# you can read or study streamlit documentation for user authentication and functions like st.login , st.logout , st.user etc for
-# the exact purpose what we require . read the documentation . 

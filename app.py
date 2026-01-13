@@ -33,11 +33,16 @@ if "flag" not in st.session_state:
     st.session_state.flag = False
 if "animated" not in st.session_state:
     st.session_state.animated = False
+if "flag_focus" not in st.session_state:
+    st.session_state.flag_focus=False
+if "focus" not in st.session_state:
+    st.session_state.focus = False
 
 pages = {
     "": [
         st.Page("1_home.py", title="Home", icon="🏠"),
         st.Page("3_roadmap.py", title="Roadmap", icon="🗺️"),
+        st.Page("focus_mode.py",title="Competetive Programming"),
         st.Page("4_settings.py", title="Settings", icon="⚙️"),
         st.Page("5_about_us.py", title="About", icon="ℹ️"),
     ],
@@ -66,6 +71,11 @@ else:
         unsafe_allow_html=True,
     )
 
+# if st.session_state.focus:
+#     st.switch_page("focus_mode.py")
+# else:
+#     pass
+
 def logout():
     user_name=st.session_state.user_name
     user_mail = st.session_state.user_mail
@@ -74,8 +84,6 @@ def logout():
     time.sleep(2)
     st.session_state.clear()
     st.navigation([st.Page("app.py", title="Login")])
-
-
 
 if st.session_state.reset:
     @st.dialog("Reset Password")
@@ -152,7 +160,7 @@ if st.session_state.show_login:
                         priority INTEGER,
                         task_status INTEGER DEFAULT 0,
                         reminder TEXT DEFAULT OFF,
-                        custom_reminder TEXT
+                        custom_reminder TEXT 
                     )
                     """
                     )
@@ -389,6 +397,19 @@ def nav_bar():
         #         st.session_state.flag = False
         #         st.session_state.dark = False
         #         st.rerun()
+
+        if not st.session_state.flag_focus:
+            if st.toggle("Focus Mode"):
+                print("focus: on")
+                st.session_state.flag_focus = True
+                st.session_state.focus = True
+                st.rerun()
+        else:
+            if not st.toggle("Focus Mode"):
+                print("focus: off")
+                st.session_state.flag_focus = False
+                st.session_state.focus = False
+                st.rerun()
 
         with stylable_container(
             "red",

@@ -6,54 +6,70 @@ if "sgpa_calculator_page" not in st.session_state :
 if "sgpa_calculator" not in st.session_state:
     st.session_state.sgpa_calculator = False
 
+if "submitted" not in st.session_state:
+    st.session_state.submit = False
+
 def semester(year):
-    if year == 1:
+    if year==None:
+        return 0
+    elif year == 1:
         sem = st.radio(label=":red-badge[choose your semester :]" ,options=["Semester 1" , "Semester 2"] ,index=None , key= "year1" )
-        return sem
+        if sem=="Semester 1":
+            return 1
+        elif sem=="Semester 2":
+            return 2
+        
     elif year == 2:
         sem = st.radio(label=":red-badge[choose your semester :]" ,options=["Semester 3" , "Semester 4"] , index=None ,key="year2")
-        return sem
+        if sem=="Semester 3":
+            return 3
+        elif sem=="Semester 4":
+            return 4
     elif year == 3:
         sem = st.radio(label=":red-badge[choose your semester :]" ,options=["Semester 5" , "Semester 6"] , index=None , key="year3")
-        return sem
+        if sem=="Semester 5":
+            return 5
+        elif sem=="Semester 6":
+            return 6
     elif year == 4:
         sem = st.radio(label=":red-badge[choose your semester :]" ,options=["Semester 7" , "Semester 8"] , index=None , key="year4")
-        return sem
-    else :
-        # st.error("Please select year of education")
-        pass
-    
-subjects_S1 = {
-    "CSE" : ["Maths" , "Discipline" , "Communication" , "Physics" , "IEEE" , "EVS" , "CP" , "Orientation" ] ,
-    "CIVIL" :["Maths" , "Discipline" , "Communication" , "SOM" , "Physics" , "EVS" , "CP" , "Orientation" ] ,
-    "AI" : ["Maths" , "Chemistry" , "ED" , "Human Values" , "Mechatronics" , "Siemen Workshop" , "Discipline" , "Product Design" , "Orientation"] ,
-    "DS" : ["Maths" , "Discipline" , "Communication" , "Physics" , "IEEE" , "EVS" , "CP" , "Orientation" ] ,        
-    "AERO" : ["Maths" , "Chemistry" , "ED" , "Human Values" , "Product Design" , "Mechatronics" , "Skill Workshop" , "Discipline" , "Orientation"] ,
-    "ECE" : ["Maths" , "Chemistry" , "ED" , "Human Values" , "Product Design" , "Mechatronics" , "Skill Workshop" , "Discipline" , "Orientation" ] ,
-    "VLSI" : ["Maths" , "Chemistry" , "ED" , "Human Values" , "Product Design" , "Mechatronics" , "Skill Workshop" , "Discipline"  , "Orientation"] ,
-    "EE" : ["Maths" , "Discipline" , "Communication" , "Physics" , "IEEE" , "EVS" , "CP" , "Orientation" ] ,
-    "MECHANICAL" : ["Maths" , "Chemistry" , "ED" , "Human Values" , "Product Design" , "Mechatronics" , "Skill Workshop" , "Discipline" , "Orientation"] ,
-    "METTA" : ["Maths" , "Chemistry" , "ED" , "Human Values" , "Product Design" , "Mechatronics" , "Skill Workshop" , "Discipline" , "Orientation" ] ,
-    "PROD" : ["Maths" , "Discipline" , "Communication" , "SOM" , "Physics" , "EVS" , "CP" , "Orientation"] ,
-    "MnC" : ["Maths" , "Chemistry" , "ED" , "Human Values" , "Mechatronics" , "Siemen Workshop" , "Discipline" , "Product Design" , "Orientation"] 
-               }
+        if sem=="Semester 7":
+            return 7
+        elif sem=="Semester 8":
+            return 8
 
-subjects_S2 = {
-    "CSE" : ["Chemistry" , "ED" , "Maths" , "Mechatronics" , "Siemen Workshop" , "Human Values"] ,
-    "CIVIL" : ["Maths" , "Chemistry" , "ED" , "Human Values" , "Product Design" , "Mechatronics" , "Skill Workshop"] ,
-    "AI" : ["Maths" , "Communication" , "Physics" , "IEEE" , "EVS" , "CP" ] ,       
-    "DS" : ["Chemistry" , "ED" , "Maths" , "Mechatronics" , "Siemen Workshop" , "Human Values"] ,           
-    "AERO" : ["Maths" , "Communication" , "SOM" , "Physics" , "EVS" , "CP"] ,
-    "ECE" : ["Maths" , "Communication" , "Physics" , "IEEE" , "EVS" , "CP"] ,
-    "VLSI" : ["Maths" , "Communication" , "Physics" , "IEEE" , "EVS" , "CP"] ,
-    "EE" : ["Chemistry" , "ED" , "Maths" , "Mechatronics" , "Siemen Workshop" , "Human Values"] ,
-    "MECHANICAL" : ["Maths" , "Communication" , "SOM" , "Physics" , "EVS" , "CP"] ,
-    "METTA" : ["Maths" , "Communication" , "SOM" , "Physics" , "EVS" , "CP"] ,
-    "PROD" : ["Maths" , "Chemistry" , "ED" , "Human Values" , "Product Design" , "Mechatronics" , "Siemen Workshop"] ,
-    "MnC" :  ["Maths" , "Communication" , "Physics" , "IEEE" , "EVS" , "CP" ]
-                }
+subjects={
+1: {
+    "CSE" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,
+    "CIVIL" :[("Maths",4) , ("Discipline",1) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,
+    "AI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] ,
+    "DS" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,        
+    "AERO" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1) , ("Orientation",1)] ,
+    "ECE" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1) , ("Orientation",1) ] ,
+    "VLSI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1)  , ("Orientation",1)] ,
+    "EE" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,
+    "MECHANICAL" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1) , ("Orientation",1)] ,
+    "METTA" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1) , ("Orientation",1) ] ,
+    "PROD" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4) , ("Orientation",1)] ,
+    "MnC" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] 
+    },
 
-subjects_S3 = {
+2 : {
+    "CSE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Human Values",1)] ,
+    "CIVIL" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop"] ,
+    "AI" : [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) ] ,       
+    "DS" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Human Values",1)] ,           
+    "AERO" : [("Maths",4) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4)] ,
+    "ECE" : [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4)] ,
+    "VLSI" : [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4)] ,
+    "EE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Human Values",1)] ,
+    "MECHANICAL" : [("Maths",4) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4)] ,
+    "METTA" : [("Maths",4) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4)] ,
+    "PROD" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("Siemen Workshop",4)] ,
+    "MnC" :  [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) ]
+                },
+
+3 : {
     "CSE" : ["HSM" , "Data Structures" , "Data Science and ML" , "OOP's" , "Discrete Structures"] ,
     "CIVIL" : ["Geo Informatics" , "Fluid Mech" , "Structural Analysis" , "Transportation" , "Building Material and Construction"] ,             
     "AI" : ["HSM" , "Data Structures" , "Data Science and ML" , "OOP's" , "Mathematical AI"] ,        
@@ -66,9 +82,9 @@ subjects_S3 = {
     "METTA" : ["Special Materials" , "Mettalurgy" , "Electric Vehicle Material" , "Thermo and Kinetics" , "Metta of Non Ferrous metals" , "Physical Metta"] ,
     "PROD" : ["Kinematics and Dynamics" , "Casting Mettalurgy" , "Engineering Economy" , "Machine Science" , "Manufaturing and Metrology"] ,
     "MnC" : []
-               }
+               },
 
-subjects_S4 = {
+4: {
     "CSE" : ["OS" , "CN" , "IOT" , "AI" , "Design and Analysis of Algo" , "Arhcitecture and Organisation"] ,
     "CIVIL" : ["Concrete structure" , "Structural Analysis" , "Soil Mechanics" , "Irrigation and Hydraulics" , "Environment" , "Railway,Airport and Tunnel" , "EVC"] ,          
     "AI" : ["OS" , "Software Engineering" , "AI" , "Modern Database" , "Data Exploartion"] ,
@@ -81,9 +97,9 @@ subjects_S4 = {
     "METTA" : ["HSM", "Iron Tech" , "Corrosion and Control" , "Metal Casting Tech" , "Behaviour of Materials" , "Heat treatment and Phase Tranformation"] ,
     "PROD" : ["HSM" , "Machine and Tool Design" , "Industrial Enginnering" , "Supply Chain" , "Production and Operation" , "Joining and Forming"] ,
     "MnC" : []
-               }
+               },
 
-subjects_S5 = {
+5 : {
     "CSE" : ["Soft computing" , "DBMS" , "Software Engineering" , "Minor_Project" , "Theory of Computation" ] ,
     "CIVIL" : ["Design of Steel Structure" , "Concrete Structures" , "Environment" , "Foundation" , "Hydrology and Hydraulic" , "Minor Project"] ,          
     "AI" : ["Deep Learning" , "Theory of Computation" , "CN" , "Minor Project" , "Human Machine Interaction" ] ,         
@@ -97,9 +113,9 @@ subjects_S5 = {
     "PROD" : ["Smart Manufacturing" , "Design of Machine" , "Quality Control" , "Operations Research" , "Minor Project"] ,          
     "MnC" : []
                }
+}
 
 def convert_grades(grade):
-
     if grade.upper() == "A+" :
         grade = 10
         return grade
@@ -124,52 +140,55 @@ def convert_grades(grade):
     elif grade.upper() == "F":
         grade = 0
         return grade
-    elif grade.upper() == "" :
+    elif grade.upper() == "":
         pass
     else :
-        st.error("Please Enter a valid Grade !")
+        if st.session_state.submitted:
+            st.error("Please Enter a valid Grade !")
+        return None
+        
 
-credits_s1 = {
-    "Maths" : 4 , "Physics" : 4 , "IEEE" : 4 , "CP" : 4 , "SOM" : 4 , "Chemistry" : 4 , "ED" : 4 ,  "Mechatronics" : 4 ,             
-    "Communication" : 3 ,
-    "Product Design" : 2  , "Siemen Workshop" : 4 , "Skill Workshop" : 2 ,
-    "Orientation" : 1 , "EVS" : 1 , "Discipline" : 1 , "Human Values" : 1          
-            }
+# credits_s1 = {
+#     ("Maths",4) : 4 , ("Physics",4) : 4 , ("IEEE",4) : 4 , ("CP",4) : 4 , ("SOM",4) : 4 , ("Chemistry",4) : 4 , ("ED",4) : 4 ,  ("Mechatronics",4) : 4 ,             
+#     ("Communication",3) : 3 ,
+#     ("Product Design",2) : 2  , ("Siemen Workshop",4) : 4 , "Skill Workshop" : 2 ,
+#     ("Orientation",1) : 1 , ("EVS",1) : 1 , ("Discipline",1) : 1 , ("Human Values",1) : 1          
+#             }
 
-credits_s3 = {
-    "HSM" : 3 , "Data Structures" : 4 , "Data Science and ML" : 4 , "OOP's" : 4 , "Discrete Structures" : 4 ,         
-    "Geo Informatics" : 4 , "Fluid Mech" : 4 , "Structural Analysis" : 4 , "Transportation" : 4 , "Building Material and Construction" : 4 ,
-    "Mathematical AI" : 4 , "OS" : 4, "CN" : 4 , "Python for DS" : 4 , "Aerodynamics" : 4 , "Aero Performance" : 4 , "Aero Material" : 4 , "Aero System" : 4 , "Fundamentals" : 4 ,
-    "Digital Logic" : 4 , "Devices and Circuits" : 4 , "Citrcuit Theory" : 4 , "Probability" : 4 , "HSM" : 3 , "MOOC" : 3 ,                   
-    "Network and Circuit Theory" : 4 , "Semi Material" : 4 , "Semi Circuits" : 4 , "Network and System" : 4 , "Electrical Machine" : 4 ,        
-    "Power System" : 4 , "Measurement and Instrumentation" : 4 , "Analog and Digital" : 4 ,           
-    "Thermodynamics" : 4 , "MoM" : 3 , "KoM" : 3 , "Fluid Mech" : 3 , "Physical Mettalurgy" : 3 , "Manufacturing" : 4 ,         
-    "Special Materials" : 4 , "Mettalurgy" : 4 , "Electric Vehicle Material" : 4 , "Thermo and Kinetics" : 4 , "Metta of Non Ferrous metals" : 4 , "Physical Metta" : 4 ,         
-    "Kinematics and Dynamics" : 4 , "Casting Mettalurgy" : 4 , "Engineering Economy" : 4 , "Machine Science" : 4 , "Manufaturing and Metrology" : 4        
-              }
+# credits_s3 = {
+#     "HSM" : 3 , "Data Structures" : 4 , "Data Science and ML" : 4 , "OOP's" : 4 , "Discrete Structures" : 4 ,         
+#     "Geo Informatics" : 4 , "Fluid Mech" : 4 , "Structural Analysis" : 4 , "Transportation" : 4 , "Building Material and Construction" : 4 ,
+#     "Mathematical AI" : 4 , "OS" : 4, "CN" : 4 , "Python for DS" : 4 , "Aerodynamics" : 4 , "Aero Performance" : 4 , "Aero Material" : 4 , "Aero System" : 4 , "Fundamentals" : 4 ,
+#     "Digital Logic" : 4 , "Devices and Circuits" : 4 , "Citrcuit Theory" : 4 , "Probability" : 4 , "HSM" : 3 , "MOOC" : 3 ,                   
+#     "Network and Circuit Theory" : 4 , "Semi Material" : 4 , "Semi Circuits" : 4 , "Network and System" : 4 , "Electrical Machine" : 4 ,        
+#     "Power System" : 4 , "Measurement and Instrumentation" : 4 , "Analog and Digital" : 4 ,           
+#     "Thermodynamics" : 4 , "MoM" : 3 , "KoM" : 3 , "Fluid Mech" : 3 , "Physical Mettalurgy" : 3 , "Manufacturing" : 4 ,         
+#     "Special Materials" : 4 , "Mettalurgy" : 4 , "Electric Vehicle Material" : 4 , "Thermo and Kinetics" : 4 , "Metta of Non Ferrous metals" : 4 , "Physical Metta" : 4 ,         
+#     "Kinematics and Dynamics" : 4 , "Casting Mettalurgy" : 4 , "Engineering Economy" : 4 , "Machine Science" : 4 , "Manufaturing and Metrology" : 4        
+#               }
 
-credits_s4 = { 
-    "OS" : 4 , "CN" : 4 , "IOT" : 4 , "AI" : 4 , "Design and Analysis of Algo" : 4 , "Arhcitecture and Organisation" : 4 ,
-    "Concrete structure" : 4 , "Structural Analysis" : 3 , "Soil Mechanics" : 4 , "Irrigation and Hydraulics" : 4 , "Environment" : 4 , "Railway,Airport and Tunnel" : 3 , "EVC" : 3 ,            
-    "Software Engineering" : 4 , "Modern Database" : 4 , "Data Exploartion" : 4 ,  "Discrete Structures" : 4 , "DBMS" : 4 , "Data Sci and ML" : 4 , "Data Analytics" : 4 , "Statistical Thinking" : 4 ,       
-    "High Speed Aerodynamic" : 4 , "Aero Structures" : 4 , "Gas Turbine Propulsion" : 4 , "Fluid Dynamics" : 4 , "Stability and Control" : 4 , "HSM" : 3,       
-    "Analog" : 4 , "Analog and Digital" : 4 , "Signal and System" : 4 , "Control System" : 4 , "Vlsi" : 4 , "Microprocessor and Microcontroller" : 4 ,        
-    "Semi Memories" : 4 , "Microfabrication" : 4 , "Digital Vlsi" : 4 , "Electrical Machine" : 4 , "Power System" : 4 , "Power Electronics" : 4 , "HSM" : 3 , "Renewable Technologies" : 4 ,         
-    "Manufacturing" : 4  , "Thermodynamics" : 4 , "Refrigerators and AC" : 4 , "Vibrations" : 4 , "Dynamics of Machines" : 4 ,         
-    "Iron Tech" : 4 , "Corrosion and Control" : 4 , "Metal Casting Tech" : 4 , "Behaviour of Materials" : 4 , "Heat treatment and Phase Tranformation" : 4 ,          
-    "Machine and Tool Design" : 4 , "Industrial Enginnering" : 4 , "Supply Chain" : 4 , "Production and Operation" : 4 , "Joining and Forming" : 4         
-}
+# credits_s4 = { 
+#     "OS" : 4 , "CN" : 4 , "IOT" : 4 , "AI" : 4 , "Design and Analysis of Algo" : 4 , "Arhcitecture and Organisation" : 4 ,
+#     "Concrete structure" : 4 , "Structural Analysis" : 3 , "Soil Mechanics" : 4 , "Irrigation and Hydraulics" : 4 , "Environment" : 4 , "Railway,Airport and Tunnel" : 3 , "EVC" : 3 ,            
+#     "Software Engineering" : 4 , "Modern Database" : 4 , "Data Exploartion" : 4 ,  "Discrete Structures" : 4 , "DBMS" : 4 , "Data Sci and ML" : 4 , "Data Analytics" : 4 , "Statistical Thinking" : 4 ,       
+#     "High Speed Aerodynamic" : 4 , "Aero Structures" : 4 , "Gas Turbine Propulsion" : 4 , "Fluid Dynamics" : 4 , "Stability and Control" : 4 , "HSM" : 3,       
+#     "Analog" : 4 , "Analog and Digital" : 4 , "Signal and System" : 4 , "Control System" : 4 , "Vlsi" : 4 , "Microprocessor and Microcontroller" : 4 ,        
+#     "Semi Memories" : 4 , "Microfabrication" : 4 , "Digital Vlsi" : 4 , "Electrical Machine" : 4 , "Power System" : 4 , "Power Electronics" : 4 , "HSM" : 3 , "Renewable Technologies" : 4 ,         
+#     "Manufacturing" : 4  , "Thermodynamics" : 4 , "Refrigerators and AC" : 4 , "Vibrations" : 4 , "Dynamics of Machines" : 4 ,         
+#     "Iron Tech" : 4 , "Corrosion and Control" : 4 , "Metal Casting Tech" : 4 , "Behaviour of Materials" : 4 , "Heat treatment and Phase Tranformation" : 4 ,          
+#     "Machine and Tool Design" : 4 , "Industrial Enginnering" : 4 , "Supply Chain" : 4 , "Production and Operation" : 4 , "Joining and Forming" : 4         
+# }
 
-credits_s5 = {
-    "Soft computing" : 4 , "DBMS" : 4 , "Software Engineering" : 4 , "Theory of Computation" : 4 ,           
-    "Design of Steel Structure" : 3 , "Concrete Structures" : 3 , "Environment" : 4 , "Foundation" : 3 , "Hydrology and Hydraulic" : 3 , "Minor Project" : 4 ,          
-    "Deep Learning" : 4 , "CN" : 4 , "Deep Learning" : 4 , "Human Machine Interaction" : 4 , "IOT" : 4 , "Anaytical Tools" : 4 , "Data Acquisition" : 4 ,      
-    "Vehicle Design" : 4 , "Aerospace Propulsion" : 4 , "Flght Control" : 4 , "Structural Analysis" : 4 ,  "Computer Architecture" : 4 , "Mobile Communication" : 4 ,
-    "Digital Signal" : 4 , "Microwave and Radar" : 4 , "Embedded Systems Design" : 4 , "Analog IC Design" : 4 , "Electronic Packaging" : 4 , "Vlsi Testing" : 4 ,          
-    "Electric Vehicles" : 4 , "Electric Drives" : 4 , "Microprocessor and Microcontroller" : 4 , "Power system Protection" : 4 ,               
-    "Design of Mech systems" : 3 , "Heat and Mass transfer" : 4 , "CAD/CAM" : 3 , "Production and Operation Management" : 3 , "Measurement and Control" : 4 ,         
-    "Steel Tech" : 4 , "Welding Tech" : 4 , "Material Testing" : 4 , "Adv Material Processing" : 4 , "Smart Manufacturing" : 4 , "Design of Machine" : 4 , "Quality Control" : 4 , "Operations Research" : 4                
-        }
+# credits_s5 = {
+#     "Soft computing" : 4 , "DBMS" : 4 , "Software Engineering" : 4 , "Theory of Computation" : 4 ,           
+#     "Design of Steel Structure" : 3 , "Concrete Structures" : 3 , "Environment" : 4 , "Foundation" : 3 , "Hydrology and Hydraulic" : 3 , "Minor Project" : 4 ,          
+#     "Deep Learning" : 4 , "CN" : 4 , "Deep Learning" : 4 , "Human Machine Interaction" : 4 , "IOT" : 4 , "Anaytical Tools" : 4 , "Data Acquisition" : 4 ,      
+#     "Vehicle Design" : 4 , "Aerospace Propulsion" : 4 , "Flght Control" : 4 , "Structural Analysis" : 4 ,  "Computer Architecture" : 4 , "Mobile Communication" : 4 ,
+#     "Digital Signal" : 4 , "Microwave and Radar" : 4 , "Embedded Systems Design" : 4 , "Analog IC Design" : 4 , "Electronic Packaging" : 4 , "Vlsi Testing" : 4 ,          
+#     "Electric Vehicles" : 4 , "Electric Drives" : 4 , "Microprocessor and Microcontroller" : 4 , "Power system Protection" : 4 ,               
+#     "Design of Mech systems" : 3 , "Heat and Mass transfer" : 4 , "CAD/CAM" : 3 , "Production and Operation Management" : 3 , "Measurement and Control" : 4 ,         
+#     "Steel Tech" : 4 , "Welding Tech" : 4 , "Material Testing" : 4 , "Adv Material Processing" : 4 , "Smart Manufacturing" : 4 , "Design of Machine" : 4 , "Quality Control" : 4 , "Operations Research" : 4                
+#         }
 
 #sem1  
 
@@ -196,123 +215,41 @@ credits_s5 = {
 
 def sgpa_calculator():
     branch = st.selectbox(label="**Select your Course** 🎓 :" , options = ["CSE" , "AI" , "DS" ,"MnC" , "ECE" , "EE" , "VLSI" , "MECHANICAL" ,"AERO" , "CIVIL" , "METTA" , "PRODUCTION"] ,index=None)
-    year = st.slider(label="**Select year of education**" , min_value=0 , max_value=4 , step=1 )
+    year = st.selectbox(label="Choose year:",options=[1,2,3,4],index=None,placeholder="Select-a-year")
 
     selected_semester = semester(year)
 
+    global Grades
     Grades = {}
 
-    for courses in subjects_S1.keys() :
-        if branch == courses and selected_semester == "Semester 1" :
-            scores = []
-            for subjects in  subjects_S1[courses] :
-                grade =st.text_input(label= f"Enter your Grade in {subjects}" , help="Enter the grade in alphabets : A+ , B , D+ ..." , width="stretch" , key= f"s1 {branch} {subjects}")
-                converted_grade = convert_grades(grade)
-                scores.append(credits_s1[subjects])
-                if converted_grade is not None :
-                    Grades[subjects] = converted_grade        
-            sgpa = 0
-            total_credits = 0    
-            if st.button(label = "SUBMIT" , type="primary"):
-                try :
-                    for grades , credits in zip(Grades.values() , scores):
-                        total_credits += credits
-                        sgpa += grades*credits
-                    st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓") 
-                except ZeroDivisionError :
-                    st.error("Please Enter the Grades")
-
-                    
-
-    #sem 2: 
-
-    for courses in subjects_S2.keys() :
-        if branch == courses and selected_semester == "Semester 2" :
-            scores = []
-            for subjects in  subjects_S2[courses] :
-                grade = st.text_input(label= f"Enter your Grade in {subjects}" , help="Enter the grade in alphabets : A+ , B , D+ ..." , width="stretch" , key=f"s2 {branch} {subjects}")
-                converted_grade = convert_grades(grade)
-                scores.append(credits_s1[subjects])
-                if converted_grade is not None :
-                    Grades[subjects] = converted_grade  
-            sgpa = 0
-            total_credits = 0 
-            if st.button(label = "SUBMIT" , type="primary"):
-                try :       
-                    for grades , credits in zip(Grades.values() , scores):
-                        total_credits += credits
-                        sgpa += grades*credits 
-                    st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓")
-                except ZeroDivisionError :
-                    st.error("Please Enter the Grades")
-                    
-
-    #sem3 :
-
-    for courses in subjects_S3.keys() :
-        if branch == courses and selected_semester == "Semester 3" :
-            scores = []
-            for subjects in  subjects_S3[courses] :
-                grade = st.text_input(label= f"Enter your Grade in {subjects}" , help="Enter the grade in alphabets : A+ , B , D+ ..." , width="stretch" , key= f"s3 {branch} {subjects}")
-                converted_grade = convert_grades(grade)
-                scores.append(credits_s3[subjects])
-                if converted_grade is not None :
-                    Grades[subjects] = converted_grade
-                    sgpa = 0
-            total_credits = 0 
-            if st.button(label = "SUBMIT" , type="primary"):
-                try :       
-                    for grades , credits in zip(Grades.values() , scores):
-                        total_credits += credits
-                        sgpa += grades*credits 
-                    st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓")
-                except ZeroDivisionError:
-                    st.error("Please Enter all Grades")
-
-    #sem 4
-
-    for courses in subjects_S4.keys() :
-        if branch == courses and selected_semester == "Semester 4" :
-            scores = []
-            for subjects in  subjects_S4[courses] :
-                grade = st.text_input(label= f"Enter your Grade in {subjects}" , help="Enter the grade in alphabets : A+ , B , D+ ..." , width="stretch" , key= f"s4 {branch} {subjects}")
-                converted_grade = convert_grades(grade)
-                scores.append(credits_s4[subjects])
-                if converted_grade is not None :
-                    Grades[subjects] = converted_grade
-                    sgpa = 0
-            total_credits = 0 
-            if st.button(label = "SUBMIT" , type="primary"):
-                try :       
-                    for grades , credits in zip(Grades.values() , scores):
-                        total_credits += credits
-                        sgpa += grades*credits 
-                    st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓")
-                except ZeroDivisionError :
-                    st.error("Please Enter the Grades")
-                    
-
-    #sem 5
-
-    for courses in subjects_S5.keys() :
-        if branch == courses and selected_semester == "Semester 5" :
-            scores = []
-            for subjects in  subjects_S5[courses] :
-                grade = st.text_input(label= f"Enter your Grade in {subjects}" , help="Enter the grade in alphabets : A+ , c , b+ " , width="stretch" , key=f"s5 {branch} {subjects}")
-                converted_grade = convert_grades(grade)
-                scores.append(credits_s5[subjects])
-                if converted_grade is not None :
-                    Grades[subjects] = converted_grade
-            sgpa = 0
-            total_credits = 0 
-            if st.button(label = "SUBMIT" , type="primary"):
-                try :       
-                    for grades , credits in zip(Grades.values() , scores):
-                        total_credits += credits
-                        sgpa += grades*credits 
-                    st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓")
-                except ZeroDivisionError :
-                    st.error("Please Enter the Grades")
+    global subjects 
+    if selected_semester:
+        for courses in subjects[selected_semester].keys() :
+            if branch == courses:
+                global scores
+                scores = []
+                for subject in  subjects[selected_semester][courses] :
+                    grade =st.text_input(label= f"Enter your Grade in {subject[0]}" , help="Enter the grade in alphabets : A+ , B , D+ ..." , width="stretch" , key= f"s1 {branch} {subject}")
+                    converted_grade = convert_grades(grade)
+                    scores.append(subject[1])
+                    Grades[subject[0]] = converted_grade        
+                  
+                if st.button(label = "SUBMIT" , type="primary"):
+                    st.session_state.submit=True
+                    print(Grades.values())
+                    if None not in Grades.values():
+                        try :
+                            sgpa = 0
+                            total_credits = 0  
+                            for grades , credits in zip(Grades.values() , scores):
+                                total_credits += credits
+                                sgpa += grades*credits
+                            st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓") 
+                            st.session_state.submitted=False
+                        except ZeroDivisionError :
+                            st.error("Please Enter the Grades")
+                    else:
+                        st.error("Please Enter a valid Grade !")
                     
 
 def sgpa_calculator_page():
@@ -332,4 +269,5 @@ if st.session_state.sgpa_calculator_page :
 if st.session_state.sgpa_calculator :
     sgpa_calculator()
 
-# Starting the Google Classroom thing : 
+# Starting the Google Classroom thing tomorrow : 
+

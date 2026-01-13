@@ -12,7 +12,8 @@ def Create_Users():
         id INTEGER PRIMARY KEY AUTOINCREMENT  ,
         name TEXT UNIQUE , 
         email TEXT UNIQUE , 
-        password TEXT
+        password TEXT,
+        preferences TEXT
     ) 
     ''')
 
@@ -28,6 +29,19 @@ def Create_Users():
         reminded INTEGER DEFAULT 0
     ) 
     ''')
+
+    cursor.execute(''' 
+    CREATE TABLE IF NOT EXISTS preferences(
+        email TEXT,
+        Hackerrank INTEGER,
+        Leetcode INTEGER,
+        Codechef INTEGER,
+        Codeforces INTEGER,
+        Codewars INTEGER
+    ) 
+    ''')
+
+
     connection.commit()
     connection.close()
 
@@ -44,6 +58,9 @@ def signup(name , email , password):
         cursor.execute('''
         INSERT INTO Tasky_Users (name , email , password) VALUES (? , ? , ?)''' 
         , (name , email.strip() , password) )
+        cursor.execute('''
+        INSERT INTO preferences (email) VALUES (? )''' 
+        , (email.strip() ,) )
         connection.commit()
         return True
     except sql.IntegrityError:
