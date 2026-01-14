@@ -84,7 +84,7 @@ This project was built collaboratively by a **team of three members**, each cont
 ### 👤 Utkarsh Kumar Thakur
 - Integrated **AI for task roadmap generation**
 - Implemented **Email Reminder system**
-- Worked on intelligent task planning features
+- Optimized UI by managing various streamlit widgets.
 
 ---
 
