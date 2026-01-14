@@ -102,15 +102,15 @@ subjects={
 5 : {
     "CSE" : [("Soft computing",4) , ("DBMS",4) , ("Software Engineering",4) , ("Minor_Project",4) , ("Theory of Computation",4) ] ,
     "CIVIL" : [("Design of Steel Structure",4) , ("Concrete Structures",4) , ("Environment",3) , ("Foundation",4) , ("Hydrology and Hydraulic",4) , ("Minor Project",4)] ,          
-    "AI" : [("Deep Learning",4) , ("Theory of Computation",4) , ("CN",4) , ("Minor Project",3) , ("Human Machine Interaction",4) ] ,         
-    "DS" : [("Software Engineering",4) , ("IOT",4) , ("Minor Project",3) , ("Anaytical Tools",4) , ("Data Acquisition",4)] ,
-    "AERO" : [("Vehicle Design",4) , ("Aerospace Propulsion",4) , ("Flght Control",4) , ("Structural Analysis",4) , ("Minor Project",3)] ,
-    "ECE" : [("Computer Architecture",4) , ("Mobile Communication",4) , ("Digital Signal",4) , ("Microwave and Radar",4) , ("Minor Project",3)] ,
-    "VLSI" : [("Embedded Systems Design",4) , ("Analog IC Design",4) , ("Electronic Packaging",4) , ("Vlsi Testing",4) , ("Minor Project",3)] ,
-    "EE" : [("Electric Vehicles",4) , ("Electric Drives",4) , ("Minor Project",3) , ("Microprocessor and Microcontroller",4) , ("Power system Protection",4)] ,
-    "MECHANICAL" : [("Design of Mech systems",3), ("Heat and Mass transfer",4) , ("CAD/CAM",3) , ("Production and Operation Management",3) , ("Minor Project",3) , ("Measurement and Control",4) ] ,
-    "METTA" : [("Steel Tech",4) , ("Welding Tech",4) , ("Material Testing",4) , ("Minor Project",3) , ("Adv Material Processing",4)] ,           
-    "PROD" : [("Smart Manufacturing",4) , ("Design of Machine",4) , ("Quality Control",4) , ("Operations Research",4) , ("Minor Project",3)] ,          
+    "AI" : [("Deep Learning",4) , ("Theory of Computation",4) , ("CN",4) , ("Minor Project",4) , ("Human Machine Interaction",4) ] ,         
+    "DS" : [("Software Engineering",4) , ("IOT",4) , ("Minor Project",4) , ("Anaytical Tools",4) , ("Data Acquisition",4)] ,
+    "AERO" : [("Vehicle Design",4) , ("Aerospace Propulsion",4) , ("Flght Control",4) , ("Structural Analysis",4) , ("Minor Project",4)] ,
+    "ECE" : [("Computer Architecture",4) , ("Mobile Communication",4) , ("Digital Signal",4) , ("Microwave and Radar",4) , ("Minor Project",4)] ,
+    "VLSI" : [("Embedded Systems Design",4) , ("Analog IC Design",4) , ("Electronic Packaging",4) , ("Vlsi Testing",4) , ("Minor Project",4)] ,
+    "EE" : [("Electric Vehicles",4) , ("Electric Drives",4) , ("Minor Project",4) , ("Microprocessor and Microcontroller",4) , ("Power system Protection",4)] ,
+    "MECHANICAL" : [("Design of Mech systems",3), ("Heat and Mass transfer",4) , ("CAD/CAM",3) , ("Production and Operation Management",3) , ("Minor Project",4) , ("Measurement and Control",4) ] ,
+    "METTA" : [("Steel Tech",4) , ("Welding Tech",4) , ("Material Testing",4) , ("Minor Project",4) , ("Adv Material Processing",4)] ,           
+    "PROD" : [("Smart Manufacturing",4) , ("Design of Machine",4) , ("Quality Control",4) , ("Operations Research",4) , ("Minor Project",4)] ,          
     "MnC" : []
                }
 }
