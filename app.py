@@ -42,7 +42,7 @@ pages = {
     "": [
         st.Page("1_home.py", title="Home", icon="🏠"),
         st.Page("3_roadmap.py", title="Roadmap", icon="🗺️"),
-        st.Page("focus_mode.py",title="Competetive Programming"),
+        st.Page("focus_mode.py",title="Competetive Programming",icon='💻'),
         st.Page("4_settings.py", title="Settings", icon="⚙️"),
         st.Page("5_about_us.py", title="About", icon="ℹ️"),
     ],

@@ -42,75 +42,75 @@ subjects={
 1: {
     "CSE" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,
     "CIVIL" :[("Maths",4) , ("Discipline",1) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,
-    "AI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] ,
+    "AI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Seimen Workshop",2) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] ,
     "DS" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,        
-    "AERO" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1) , ("Orientation",1)] ,
-    "ECE" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1) , ("Orientation",1) ] ,
-    "VLSI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1)  , ("Orientation",1)] ,
+    "AERO" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2) , ("Discipline",1) , ("Orientation",1)] ,
+    "ECE" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2) , ("Discipline",1) , ("Orientation",1) ] ,
+    "VLSI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , (("skill workshop" , 2) , 2) , ("Discipline",1)  , ("Orientation",1)] ,
     "EE" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,
-    "MECHANICAL" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1) , ("Orientation",1)] ,
-    "METTA" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop" , ("Discipline",1) , ("Orientation",1) ] ,
+    "MECHANICAL" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2) , ("Discipline",1) , ("Orientation",1)] ,
+    "METTA" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2) , ("Discipline",1) , ("Orientation",1) ] ,
     "PROD" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4) , ("Orientation",1)] ,
-    "MnC" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] 
+    "MnC" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Siemen Workshop",2) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] 
     },
 
 2 : {
-    "CSE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Human Values",1)] ,
-    "CIVIL" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , "Skill Workshop"] ,
+    "CSE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",2) , ("Human Values",1) , ("Product Design",2)] ,
+    "CIVIL" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2)] ,
     "AI" : [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) ] ,       
-    "DS" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Human Values",1)] ,           
+    "DS" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",2) , ("Human Values",1) , ("Product Design",2)] ,           
     "AERO" : [("Maths",4) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4)] ,
     "ECE" : [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4)] ,
     "VLSI" : [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4)] ,
-    "EE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",4) , ("Human Values",1)] ,
+    "EE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",2) , ("Human Values",1)] ,
     "MECHANICAL" : [("Maths",4) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4)] ,
     "METTA" : [("Maths",4) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4)] ,
-    "PROD" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("Siemen Workshop",4)] ,
+    "PROD" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("Siemen Workshop",2)] ,
     "MnC" :  [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) ]
                 },
 
 3 : {
-    "CSE" : ["HSM" , "Data Structures" , "Data Science and ML" , "OOP's" , "Discrete Structures"] ,
-    "CIVIL" : ["Geo Informatics" , "Fluid Mech" , "Structural Analysis" , "Transportation" , "Building Material and Construction"] ,             
-    "AI" : ["HSM" , "Data Structures" , "Data Science and ML" , "OOP's" , "Mathematical AI"] ,        
-    "DS" : ["HSM" , "Data Structures" , "OS" , "CN" , "Python for DS"] ,
-    "AERO" : ["Aerodynamics" , "Aero Performance" , "Aero Material" , "Aero System" , "Fundamentals" , "HSM"] ,
-    "ECE" : ["Digital Logic" , "Devices and Circuits" , "Citrcuit Theory" , "Probability" , "HSM" , "MOOC"] ,
-    "VLSI" : ["Digital Logic" , "Network and Circuit Theory" , "Semi Material" , "Semi Circuits" , "HSM" , "MOOC" ] ,
-    "EE" : ["Network and System" , "Electrical Machine" , "Power System" , "Measurement and Instrumentation" , "HSM" ] ,
-    "MECHANICAL" : ["Thermodynamics" , "MoM" , "KoM" , "Fluid Mech" , "Physical Mettalurgy" , "Manufacturing"] ,
-    "METTA" : ["Special Materials" , "Mettalurgy" , "Electric Vehicle Material" , "Thermo and Kinetics" , "Metta of Non Ferrous metals" , "Physical Metta"] ,
-    "PROD" : ["Kinematics and Dynamics" , "Casting Mettalurgy" , "Engineering Economy" , "Machine Science" , "Manufaturing and Metrology"] ,
+    "CSE" : [("HSM",3) , ("Data Structures",4) , ("Data Science and ML",4) , ("OOP's",4) , ("Discrete Structures",4)] ,
+    "CIVIL" : [("Geo Informatics",4) , ("Fluid Mech",4) , ("Structural Analysis",4) , ("Transportation",4) , ("Building Material and Construction",4)] ,             
+    "AI" : [("HSM",3) , ("Data Structures",4) , ("Data Science and ML",4) , ("OOP's",4) , ("Mathematical AI",4)] ,        
+    "DS" : [("HSM",3) , ("Data Structures",4) , ("OS",4) , ("CN",4) , ("Python for DS",4)] ,
+    "AERO" : [("Aerodynamics",4) , ("Aero Performance",4) , ("Aero Material",4) , ("Aero System",4) , ("Fundamentals",4) , ("HSM",3)] ,
+    "ECE" : [("Digital Logic",4) , ("Devices and Circuits",4) , ("Citrcuit Theory",4) , ("Probability",4) , ("HSM",3) , ("MOOC",3)] ,
+    "VLSI" : [("Digital Logic",4) , ("Network and Circuit Theory",4) , ("Semi Material",4) , ("Semi Circuits",4) , ("HSM",3) , ("MOOC",3) ] ,
+    "EE" : [("Network and System",4) , ("Electrical Machine",4) , ("Power System",4) , ("Measurement and Instrumentation",4) , ("HSM",3) ] ,
+    "MECHANICAL" : [("Thermodynamics",4) , ("MoM",3) , ("KoM",3) , ("Fluid Mech",3) , ("Physical Mettalurgy",3) , ("Manufacturing",4)] ,
+    "METTA" : [("Special Materials",4) , ("Mettalurgy",4) , ("Electric Vehicle Material",4) , ("Thermo and Kinetics",4) , ("Metta of Non Ferrous metals",4) , ("Physical Metta",4)] ,
+    "PROD" : [("Kinematics and Dynamics",4) , ("Casting Mettalurgy",4) , ("Engineering Economy",4) , ("Machine Science",4) , ("Manufaturing and Metrology",4)] ,
     "MnC" : []
                },
 
 4: {
-    "CSE" : ["OS" , "CN" , "IOT" , "AI" , "Design and Analysis of Algo" , "Arhcitecture and Organisation"] ,
-    "CIVIL" : ["Concrete structure" , "Structural Analysis" , "Soil Mechanics" , "Irrigation and Hydraulics" , "Environment" , "Railway,Airport and Tunnel" , "EVC"] ,          
-    "AI" : ["OS" , "Software Engineering" , "AI" , "Modern Database" , "Data Exploartion"] ,
-    "DS" : ["Discrete Structures" , "AI" , "DBMS" , "Data Sci and ML" , "Data Analytics" , "Statistical Thinking"] ,
-    "AERO" : ["High Speed Aerodynamic" , "Aero Structures" , "Gas Turbine Propulsion" , "Fluid Dynamics" , "Stability and Control" , "HSM"] ,
-    "ECE" : ["Analog" , "Analog and Digital" , "Signal and System" , "Control System" , "Vlsi" , "Microprocessor and Microcontroller"] ,
-    "VLSI" : ["Analog"  , "Signal and System" , "Semi Memories" , "Microfabrication" , "Digital Vlsi" , "Microprocessor and Microcontroller"] ,
-    "EE" : ["Control System" , "Electrical Machine" , "Power System" , "Power Electronics" , "Analog and Digital" , "Renewable Technologies"] ,
-    "MECHANICAL" : ["HSM" , "Manufacturing" , "Thermodynamics" , "Refrigerators and AC" , "Vibrations" , "Dynamics of Machines"] ,
-    "METTA" : ["HSM", "Iron Tech" , "Corrosion and Control" , "Metal Casting Tech" , "Behaviour of Materials" , "Heat treatment and Phase Tranformation"] ,
-    "PROD" : ["HSM" , "Machine and Tool Design" , "Industrial Enginnering" , "Supply Chain" , "Production and Operation" , "Joining and Forming"] ,
+    "CSE" : [("OS",4) , ("CN",4) , ("IOT",4) , ("AI",4) , ("Design and Analysis of Algo",4) , ("Arhcitecture and Organisation",4)] ,
+    "CIVIL" : [("Concrete structure",4) , ("Structural Analysis",3) , ("Soil Mechanics",4) , ("Irrigation and Hydraulics",4) , ("Environment",4) , ("Railway,Airport and Tunnel",3) , ("EVC",3)] ,          
+    "AI" : [("OS",4) , ("Software Engineering",4) , ("AI",4) , ("Modern Database",4) , ("Data Exploartion",4)] ,
+    "DS" : [("Discrete Structures",4) , ("AI",4) , ("DBMS",4) , ("Data Sci and ML",4) , ("Data Analytics",4) , ("Statistical Thinking",4)] ,
+    "AERO" : [("High Speed Aerodynamic",4) , ("Aero Structures",4) , ("Gas Turbine Propulsion",4) , ("Fluid Dynamics",4) , ("Stability and Control",4) , ("HSM",3)] ,
+    "ECE" : [("Analog",4) , ("Analog and Digital",4) , ("Signal and System",4) , ("Control System",4) , ("Vlsi",4) , ("Microprocessor and Microcontroller",4)] ,
+    "VLSI" : [("Analog",4)  , ("Signal and System",4) , ("Semi Memories",4) , ("Microfabrication",4) , ("Digital Vlsi",4) , ("Microprocessor and Microcontroller",4)] ,
+    "EE" : [("Control System",4) , ("Electrical Machine",4) , ("Power System",4) , ("Power Electronics",4) , ("Analog and Digital",4) , ("Renewable Technologies",4)] ,
+    "MECHANICAL" : [("HSM",3) , ("Manufacturing",4) , ("Thermodynamics",4) , ("Refrigerators and AC",4) , ("Vibrations",4) , ("Dynamics of Machines",4)] ,
+    "METTA" : [("HSM",3), ("Iron Tech",4) , ("Corrosion and Control",4) , ("Metal Casting Tech",4) , ("Behaviour of Materials",4) , ("Heat treatment and Phase Tranformation",4)] ,
+    "PROD" : [("HSM",3) , ("Machine and Tool Design",4) , ("Industrial Enginnering",4) , ("Supply Chain",4) , ("Production and Operation",4) , ("Joining and Forming",4)] ,
     "MnC" : []
                },
 
 5 : {
-    "CSE" : ["Soft computing" , "DBMS" , "Software Engineering" , "Minor_Project" , "Theory of Computation" ] ,
-    "CIVIL" : ["Design of Steel Structure" , "Concrete Structures" , "Environment" , "Foundation" , "Hydrology and Hydraulic" , "Minor Project"] ,          
-    "AI" : ["Deep Learning" , "Theory of Computation" , "CN" , "Minor Project" , "Human Machine Interaction" ] ,         
-    "DS" : ["Software Engineering" , "IOT" , "Minor Project" , "Anaytical Tools" , "Data Acquisition"] ,
-    "AERO" : ["Vehicle Design" , "Aerospace Propulsion" , "Flght Control" , "Structural Analysis" , "Minor Project"] ,
-    "ECE" : ["Computer Architecture" , "Mobile Communication" , "Digital Signal" , "Microwave and Radar" , "Minor Project"] ,
-    "VLSI" : ["Embedded Systems Design" , "Analog IC Design" , "Electronic Packaging" , "Vlsi Testing" , "Minor Project"] ,
-    "EE" : ["Electric Vehicles" , "Electric Drives" , "Minor Project" , "Microprocessor and Microcontroller" , "Power system Protection"] ,
-    "MECHANICAL" : ["Design of Mech systems" , "Heat and Mass transfer" , "CAD/CAM" , "Production and Operation Management" , "Minor Project" , "Measurement and Control" ] ,
-    "METTA" : ["Steel Tech" , "Welding Tech" , "Material Testing" , "Minor Project" , "Adv Material Processing"] ,           
-    "PROD" : ["Smart Manufacturing" , "Design of Machine" , "Quality Control" , "Operations Research" , "Minor Project"] ,          
+    "CSE" : [("Soft computing",4) , ("DBMS",4) , ("Software Engineering",4) , ("Minor_Project",4) , ("Theory of Computation",4) ] ,
+    "CIVIL" : [("Design of Steel Structure",4) , ("Concrete Structures",4) , ("Environment",3) , ("Foundation",4) , ("Hydrology and Hydraulic",4) , ("Minor Project",4)] ,          
+    "AI" : [("Deep Learning",4) , ("Theory of Computation",4) , ("CN",4) , ("Minor Project",3) , ("Human Machine Interaction",4) ] ,         
+    "DS" : [("Software Engineering",4) , ("IOT",4) , ("Minor Project",3) , ("Anaytical Tools",4) , ("Data Acquisition",4)] ,
+    "AERO" : [("Vehicle Design",4) , ("Aerospace Propulsion",4) , ("Flght Control",4) , ("Structural Analysis",4) , ("Minor Project",3)] ,
+    "ECE" : [("Computer Architecture",4) , ("Mobile Communication",4) , ("Digital Signal",4) , ("Microwave and Radar",4) , ("Minor Project",3)] ,
+    "VLSI" : [("Embedded Systems Design",4) , ("Analog IC Design",4) , ("Electronic Packaging",4) , ("Vlsi Testing",4) , ("Minor Project",3)] ,
+    "EE" : [("Electric Vehicles",4) , ("Electric Drives",4) , ("Minor Project",3) , ("Microprocessor and Microcontroller",4) , ("Power system Protection",4)] ,
+    "MECHANICAL" : [("Design of Mech systems",3), ("Heat and Mass transfer",4) , ("CAD/CAM",3) , ("Production and Operation Management",3) , ("Minor Project",3) , ("Measurement and Control",4) ] ,
+    "METTA" : [("Steel Tech",4) , ("Welding Tech",4) , ("Material Testing",4) , ("Minor Project",3) , ("Adv Material Processing",4)] ,           
+    "PROD" : [("Smart Manufacturing",4) , ("Design of Machine",4) , ("Quality Control",4) , ("Operations Research",4) , ("Minor Project",3)] ,          
     "MnC" : []
                }
 }
@@ -151,33 +151,10 @@ def convert_grades(grade):
 # credits_s1 = {
 #     ("Maths",4) : 4 , ("Physics",4) : 4 , ("IEEE",4) : 4 , ("CP",4) : 4 , ("SOM",4) : 4 , ("Chemistry",4) : 4 , ("ED",4) : 4 ,  ("Mechatronics",4) : 4 ,             
 #     ("Communication",3) : 3 ,
-#     ("Product Design",2) : 2  , ("Siemen Workshop",4) : 4 , "Skill Workshop" : 2 ,
+#     ("Product Design",2) : 2  , ("Siemen Workshop",2) : 4 , ("skill workshop" , 2) : 2 ,
 #     ("Orientation",1) : 1 , ("EVS",1) : 1 , ("Discipline",1) : 1 , ("Human Values",1) : 1          
 #             }
-
-# credits_s3 = {
-#     "HSM" : 3 , "Data Structures" : 4 , "Data Science and ML" : 4 , "OOP's" : 4 , "Discrete Structures" : 4 ,         
-#     "Geo Informatics" : 4 , "Fluid Mech" : 4 , "Structural Analysis" : 4 , "Transportation" : 4 , "Building Material and Construction" : 4 ,
-#     "Mathematical AI" : 4 , "OS" : 4, "CN" : 4 , "Python for DS" : 4 , "Aerodynamics" : 4 , "Aero Performance" : 4 , "Aero Material" : 4 , "Aero System" : 4 , "Fundamentals" : 4 ,
-#     "Digital Logic" : 4 , "Devices and Circuits" : 4 , "Citrcuit Theory" : 4 , "Probability" : 4 , "HSM" : 3 , "MOOC" : 3 ,                   
-#     "Network and Circuit Theory" : 4 , "Semi Material" : 4 , "Semi Circuits" : 4 , "Network and System" : 4 , "Electrical Machine" : 4 ,        
-#     "Power System" : 4 , "Measurement and Instrumentation" : 4 , "Analog and Digital" : 4 ,           
-#     "Thermodynamics" : 4 , "MoM" : 3 , "KoM" : 3 , "Fluid Mech" : 3 , "Physical Mettalurgy" : 3 , "Manufacturing" : 4 ,         
-#     "Special Materials" : 4 , "Mettalurgy" : 4 , "Electric Vehicle Material" : 4 , "Thermo and Kinetics" : 4 , "Metta of Non Ferrous metals" : 4 , "Physical Metta" : 4 ,         
-#     "Kinematics and Dynamics" : 4 , "Casting Mettalurgy" : 4 , "Engineering Economy" : 4 , "Machine Science" : 4 , "Manufaturing and Metrology" : 4        
-#               }
-
-# credits_s4 = { 
-#     "OS" : 4 , "CN" : 4 , "IOT" : 4 , "AI" : 4 , "Design and Analysis of Algo" : 4 , "Arhcitecture and Organisation" : 4 ,
-#     "Concrete structure" : 4 , "Structural Analysis" : 3 , "Soil Mechanics" : 4 , "Irrigation and Hydraulics" : 4 , "Environment" : 4 , "Railway,Airport and Tunnel" : 3 , "EVC" : 3 ,            
-#     "Software Engineering" : 4 , "Modern Database" : 4 , "Data Exploartion" : 4 ,  "Discrete Structures" : 4 , "DBMS" : 4 , "Data Sci and ML" : 4 , "Data Analytics" : 4 , "Statistical Thinking" : 4 ,       
-#     "High Speed Aerodynamic" : 4 , "Aero Structures" : 4 , "Gas Turbine Propulsion" : 4 , "Fluid Dynamics" : 4 , "Stability and Control" : 4 , "HSM" : 3,       
-#     "Analog" : 4 , "Analog and Digital" : 4 , "Signal and System" : 4 , "Control System" : 4 , "Vlsi" : 4 , "Microprocessor and Microcontroller" : 4 ,        
-#     "Semi Memories" : 4 , "Microfabrication" : 4 , "Digital Vlsi" : 4 , "Electrical Machine" : 4 , "Power System" : 4 , "Power Electronics" : 4 , "HSM" : 3 , "Renewable Technologies" : 4 ,         
-#     "Manufacturing" : 4  , "Thermodynamics" : 4 , "Refrigerators and AC" : 4 , "Vibrations" : 4 , "Dynamics of Machines" : 4 ,         
-#     "Iron Tech" : 4 , "Corrosion and Control" : 4 , "Metal Casting Tech" : 4 , "Behaviour of Materials" : 4 , "Heat treatment and Phase Tranformation" : 4 ,          
-#     "Machine and Tool Design" : 4 , "Industrial Enginnering" : 4 , "Supply Chain" : 4 , "Production and Operation" : 4 , "Joining and Forming" : 4         
-# }
+      
 
 # credits_s5 = {
 #     "Soft computing" : 4 , "DBMS" : 4 , "Software Engineering" : 4 , "Theory of Computation" : 4 ,           
