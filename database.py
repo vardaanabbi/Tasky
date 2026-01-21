@@ -37,7 +37,7 @@ def Create_Users():
         Leetcode INTEGER,
         Codechef INTEGER,
         Codeforces INTEGER,
-        Codewars INTEGER
+        geeksforgeeks INTEGER
     ) 
     ''')
 

@@ -2,17 +2,35 @@ import streamlit as st
 from streamlit_extras.stylable_container import stylable_container
 from dotenv import load_dotenv
 import os
-# import google.generativeai as genai
+import ollama 
 from database import database_connection
 from datetime import datetime
 import time
 
-load_dotenv()
+if "messages" not in st.session_state :
+    st.session_state.messages = []
 
-API_KEY=os.getenv("GEMINI_API_KEY")
+if "generated_chat" not in st.session_state :
+    st.session_state.generated_chat = []
 
-if not API_KEY:
-    raise RuntimeError("GEMINI_API_KEY is missing. Check your .env file.")
+if "user_chat" not in st.session_state :
+    st.session_state.user_chat = "" 
+
+if "chat_history" not in st.session_state :
+    st.session_state.chat_history = []
+
+
+
+def stream_data(text , delay:float=0.02):
+    for word in text.split() :
+        yield word + " "
+        time.sleep(delay)
+# load_dotenv()
+
+# API_KEY=os.getenv("GEMINI_API_KEY")
+
+# if not API_KEY:
+#     raise RuntimeError("GEMINI_API_KEY is missing. Check your .env file.")
 
 # genai.configure(api_key=API_KEY)
 # model=genai.GenerativeModel('gemini-2.0-flash')
@@ -170,14 +188,25 @@ if selected:
                         <h4 style="color:#2563EB;">🗺️ Roadmap</h4>
                     </div>
                     """, unsafe_allow_html=True)
-                
-                # try:
-                #     with st.spinner("Generating..."):
-                        # model.generate_content(f"Give a roadmap in four steps to complete the task {selected}").text
-                # except:
-                with st.spinner("Generating..."):
-                    time.sleep(1)
-                    "Something wrong with API quota."
+                st.space("small")
+
+                prompt = st.chat_input(" Give some context about your task ")
+                if prompt :
+                    # st.session_state.messages.append({"role" : "user" , "content" : prompt})
+                    try :
+                        with st.chat_message("user" , width="content") :
+                            st.write("wait for some time", prompt)
+                            # with st.spinner("Generating Response"):
+                            #     time.sleep(1.5)
+                            #     result = ollama.chat("gpt-oss:120b-cloud" , messages= st.session_state.messages)
+                            #     response = result["message"]["content"]
+                                # st.write_stream(stream_data(response))
+                    except Exception as e :
+                        st.write("Something went wrong !")
+
+                # with st.spinner("Generating..."):
+                #     time.sleep(1)
+                #     "Something wrong with API quota."
                 
             else:
                 st.markdown("""

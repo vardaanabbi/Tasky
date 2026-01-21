@@ -1,4 +1,7 @@
 import streamlit as st
+import ollama
+import time
+
 
 if "sgpa_calculator_page" not in st.session_state :
     st.session_state.sgpa_calculator_page = True
@@ -147,46 +150,6 @@ def convert_grades(grade):
             st.error("Please Enter a valid Grade !")
         return None
         
-
-# credits_s1 = {
-#     ("Maths",4) : 4 , ("Physics",4) : 4 , ("IEEE",4) : 4 , ("CP",4) : 4 , ("SOM",4) : 4 , ("Chemistry",4) : 4 , ("ED",4) : 4 ,  ("Mechatronics",4) : 4 ,             
-#     ("Communication",3) : 3 ,
-#     ("Product Design",2) : 2  , ("Siemen Workshop",2) : 4 , ("skill workshop" , 2) : 2 ,
-#     ("Orientation",1) : 1 , ("EVS",1) : 1 , ("Discipline",1) : 1 , ("Human Values",1) : 1          
-#             }
-      
-
-# credits_s5 = {
-#     "Soft computing" : 4 , "DBMS" : 4 , "Software Engineering" : 4 , "Theory of Computation" : 4 ,           
-#     "Design of Steel Structure" : 3 , "Concrete Structures" : 3 , "Environment" : 4 , "Foundation" : 3 , "Hydrology and Hydraulic" : 3 , "Minor Project" : 4 ,          
-#     "Deep Learning" : 4 , "CN" : 4 , "Deep Learning" : 4 , "Human Machine Interaction" : 4 , "IOT" : 4 , "Anaytical Tools" : 4 , "Data Acquisition" : 4 ,      
-#     "Vehicle Design" : 4 , "Aerospace Propulsion" : 4 , "Flght Control" : 4 , "Structural Analysis" : 4 ,  "Computer Architecture" : 4 , "Mobile Communication" : 4 ,
-#     "Digital Signal" : 4 , "Microwave and Radar" : 4 , "Embedded Systems Design" : 4 , "Analog IC Design" : 4 , "Electronic Packaging" : 4 , "Vlsi Testing" : 4 ,          
-#     "Electric Vehicles" : 4 , "Electric Drives" : 4 , "Microprocessor and Microcontroller" : 4 , "Power system Protection" : 4 ,               
-#     "Design of Mech systems" : 3 , "Heat and Mass transfer" : 4 , "CAD/CAM" : 3 , "Production and Operation Management" : 3 , "Measurement and Control" : 4 ,         
-#     "Steel Tech" : 4 , "Welding Tech" : 4 , "Material Testing" : 4 , "Adv Material Processing" : 4 , "Smart Manufacturing" : 4 , "Design of Machine" : 4 , "Quality Control" : 4 , "Operations Research" : 4                
-#         }
-
-#sem1  
-
-# settle siemen workshop and skill workshop issue in semester subjects . 
-
-
-# subjects_s6 = {'''
-#     "CSE" : ["Intern 1" , "Intern 2" , "Intern 3"]   
-#     "CIVIL" : ["Intern 1" , "Intern 2" , "Intern 3"]  
-#     "AI" : ["Intern 1" , "Intern 2" , "Intern 3"]           
-#     "DS" : ["Intern 1" , "Intern 2" , "Intern 3"]
-#     "MnC" : ["Intern 1" , "Intern 2" , "Intern 3"]
-#     "ECE" : ["Intern 1" , "Intern 2" , "Intern 3"]
-#     "VLSI" : ["Intern 1" , "Intern 2" , "Intern 3"]
-#     "EE" : ["Intern 1" , "Intern 2" , "Intern 3"]
-#     "MECH" : ["Intern 1" , "Intern 2" , "Intern 3"]
-#     "AERO" : ["Intern 1" , "Intern 2" , "Intern 3"]   
-#     "METTA" : ["Intern 1" , "Intern 2" , "Intern 3"]
-#     "PROD" : ["Intern 1" , "Intern 2" , "Intern 3"]
-            # '''}
-
 # sort out the subjects thing in skill and siemen workshop 
 # sort out hsm or analog and digital in EE sem 3 and sem 4 .
 
@@ -228,6 +191,10 @@ def sgpa_calculator():
                     else:
                         st.error("Please Enter a valid Grade !")
                     
+# def stream_data(text , delay:float=0.02):
+#     for word in text.split() :
+#         yield word + " "
+#         time.sleep(delay)
 
 def sgpa_calculator_page():
     
@@ -236,6 +203,18 @@ def sgpa_calculator_page():
 
     for gap in range(4):
         st.write("    ")
+
+    # prompt = st.chat_input("Ask any academic doubt : ")
+    # if prompt :
+    #     with st.chat_message("user" , width="content"):
+    #         st.write(prompt)
+
+    #     with st.spinner("generating response") :
+    #         time.sleep(1.5)
+    #         result = ollama.chat("gpt-oss:120b-cloud" , messages=[{"role" : "user" , "content" : prompt}] )
+    #         response = result["message"]["content"]
+    #         st.write_stream(stream_data(response))
+
     st.markdown("## :red-badge[**Curious about sgpa ? Click on the button below to calculate your sgpa**]")
     if st.button(label="Caculate SGPA" , type="primary"):
         st.session_state.sgpa_calculator = True
@@ -246,5 +225,8 @@ if st.session_state.sgpa_calculator_page :
 if st.session_state.sgpa_calculator :
     sgpa_calculator()
 
-# Starting the Google Classroom thing tomorrow : 
+# show academic calender and mess menu and class shedules :
+
+
+
 
