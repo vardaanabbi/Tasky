@@ -1,6 +1,11 @@
 import streamlit as st 
 from database import database_connection
+import time
 
+def stream_instructions(text , delay : float = 0.02) :
+    for word in text :
+        yield word + " "
+        time.sleep(delay)
 
 #st.write_stream(stream_data(tips))
 if "verify" not in st.session_state :

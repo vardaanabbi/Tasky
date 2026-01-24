@@ -2,6 +2,17 @@ import streamlit as st
 from streamlit_extras.stylable_container import stylable_container
 from database import *
 import time 
+import re 
+import random 
+from Email_reminder import send_email 
+from dotenv import load_dotenv
+import os 
+
+load_dotenv()
+email_pass = os.getenv("server_email_pass")
+
+server_email_add="Tasky3679@gmail.com"
+server_email_pass= email_pass
 
 conn = database_connection()
 cursor = conn.cursor()
@@ -9,6 +20,14 @@ cursor = conn.cursor()
 st.set_page_config(page_title="TASKY", page_icon="✅", layout="wide")
 
 # ---------------- SESSION INIT ----------------
+if "otp_sent" not in st.session_state :
+    st.session_state.otp_sent = False
+if "otp" not in st.session_state :
+    st.session_state.otp = None
+if "otp_verified" not in st.session_state :
+    st.session_state.otp_verified = False
+if "finally_sign_up" not in st.session_state :
+    st.session_state.finally_sign_up = False
 if "user_name" not in st.session_state:
     st.session_state.user_name = None
 if "user_mail" not in st.session_state:
@@ -114,19 +133,55 @@ if st.session_state.show_login:
         tab1, tab2 = st.tabs(["New User", "Existing User"])
 
         with tab1:
+            
             name = st.text_input("Name", key="name", type="default")
             email = st.text_input("Email", key="sign-up_email")
-            password = hash_pass(st.text_input("Password", type="password", key="sign-up_pass"))
+            email_form = r"^[a-zA-Z0-9._7%+-]+@[a-zA-Z0-9,-]+\.[a-zA-Z]{2,}$"
+            password = st.text_input("Password", type="password", key="sign-up_pass")
+            secured_pass = hash_pass(password)
+            verify = re.fullmatch(email_form , email)
+            if ( name and name.strip() ) and ( email and email.strip())  and ( password and password.strip()) :
+                if verify :
+                        if st.button(label="Verify Email" , shortcut="Enter" , type="primary") :
+                            st.session_state.otp_sent = True
+                            if st.session_state.otp_sent : 
+                                st.session_state.otp = random.randint(1000,9999)
+                                try :
+                                    st.toast("A 4-Digit OTP has been sent to your Email for verification" , duration=3)
+                                    send_email(email)
+                                except Exception:
+                                    st.error(" no such email found ! , Enter a valid email ")  
+                                else :
+                                    st.session_state.otp_sent = False
+                                    st.session_state.otp_verified = True
 
-            if st.button(label="Sign-Up" , shortcut="Enter"):
-                if signup(name, email, password ):
-                    print(f"signup\t: {name},{email.strip()}")
-                    st.toast(
-                        "Account Created Successfully ! Please Sign In .", icon="✅"
-                    )
-                    st.session_state.signup_done = True
-                else:
-                    st.error("User Already Exists")
+                        if not st.session_state.otp_sent and st.session_state.otp_verified :
+                            st.session_state.otp_user = st.text_input("**Enter the 4-digit OTP for email verification**")
+                            if (st.session_state.otp_user).split() :
+                                if st.session_state.otp_user == str(st.session_state.otp) :
+                                    st.toast("Email Verified")
+                                    if st.button(label="Sign-Up" , shortcut="Enter") :
+                                        st.session_state.finally_sign_up = True
+                                        if st.session_state.finally_sign_up :
+                                            if signup(name, email, secured_pass ) : 
+                                                print(f"signup\t: {name},{email.strip()}")
+                                                st.toast("Account Created Successfully ! Please Sign In .", icon="✅")
+                                                st.session_state.signup_done = True
+                                                st.session_state.otp_verified = False
+                                            else:
+                                                st.error("User Already Exists , Please Sign In !")
+                                                st.session_state.finally_sign_up = False
+                                                st.session_state.otp_verified = False
+                                else :
+                                    st.error("Wrong OTP")
+                            else :
+                                st.toast("Please Enter the 4-digit OTP sent to your email" , duration=3)
+
+                else :
+                    st.error("Please enter a Valid Email !")
+            else :
+                if st.button(label="Verify Email" , shortcut="Enter" , type="primary") :
+                    st.error("Please Enter the details first ")
 
         with tab2:
             if st.session_state.signup_done:
@@ -255,6 +310,7 @@ def app():
 
     if st.button("Sign-Up/Sign-In"):
         st.session_state.show_login = True
+        st.rerun()
 
     st.image(
         "https://imgs.search.brave.com/7tzPh-SwK6fXjCzdSftWXJ0rds7hfcsMLpnkaHLmq68/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9nbG9h/dC5jb20vd3AtY29u/dGVudC91cGxvYWRz/L3NodXR0ZXJzdG9j/a18yNDU1MjM5NTY5/LmpwZw",
@@ -376,6 +432,7 @@ def app():
     with col6:
         if st.button("### **Start Prioritizing Today**", width=300):
             st.session_state.show_login = True
+            st.rerun()
 
     Create_Users()
 

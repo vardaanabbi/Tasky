@@ -10,9 +10,9 @@ def Create_Users():
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS Tasky_Users (
         id INTEGER PRIMARY KEY AUTOINCREMENT  ,
-        name TEXT UNIQUE , 
-        email TEXT UNIQUE , 
-        password TEXT,
+        name TEXT NOT NULL, 
+        email TEXT UNIQUE NOT NULL, 
+        password TEXT NOT NULL,
         preferences TEXT
     ) 
     ''')

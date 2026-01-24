@@ -36,6 +36,11 @@ if "last_page" not in st.session_state:
 if st.session_state.last_page != PAGE_ID:
     st.session_state.last_page = PAGE_ID
 
+def stream_greet(text, delay : float = 0.2):
+    for word in text :
+        yield word + " "
+        time.sleep(delay)
+
 user_name=st.session_state.user_name
 user_mail =st.session_state.user_mail
 user_table = user_mail.replace("@", "_").replace(".", "_")
@@ -43,25 +48,22 @@ user_table = user_mail.replace("@", "_").replace(".", "_")
 # Wish
 time_in_hour = datetime.now().hour
 if time_in_hour < 12:
-    greeting = "Good Morning"
+    greeting = "Good Morning "
     
 elif 12 < time_in_hour < 16 :
-    greeting = "Good Afternoon"
+    greeting = "Good Afternoon "
 else:
-    greeting = "Good Evening"
+    greeting = "Good Evening "
 
 if st.session_state.animated:
-    placeholder = st.empty()
-    text = f" {greeting}, {user_name} "
+    text = f"{greeting} {user_name}" 
+    st.write_stream(stream_greet(text))
 
-    typed = ""
-    for ch in text:
-        typed += ch
-        placeholder.markdown(f"# {typed} ")
-        time.sleep(0.05)
     st.session_state.animated = False
 else:
-    st.title(f"{greeting}, {user_name}")
+    text = f"{greeting} {user_name}"
+    st.write_stream(stream_greet(text))
+    # st.title(f"{greeting}, {user_name}")
 
 st.markdown(
     """

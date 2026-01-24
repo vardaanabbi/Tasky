@@ -6,6 +6,8 @@ from database import database_connection
 from apscheduler.schedulers.blocking import BlockingScheduler
 import os
 from dotenv import load_dotenv
+import streamlit as st 
+import random
 
 load_dotenv()
 email_pass = os.getenv("server_email_pass")
@@ -52,3 +54,20 @@ if __name__=="__main__":
 		seconds=1
 	)
 	scheduler.start()
+
+
+st.session_state.otp = random.randint(1000,9999)
+def send_email(email_to):
+    msg=MIMEMultipart()
+    msg["Subject"]="OTP for Email Verification"
+    msg["From"]=server_email_add
+    msg["To"]=email_to
+    msg.attach(MIMEText(f"The OTP for your Tasky Web App is {st.session_state.otp}" , "plain"))
+    with smtplib.SMTP_SSL("smtp.gmail.com",465) as server:
+        server.login(server_email_add,server_email_pass)
+        server.send_message(msg)
+
+try :
+	send_email()
+except Exception as e :
+	print(" no such email found ! ")

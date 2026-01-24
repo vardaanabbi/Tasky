@@ -7,22 +7,36 @@ from database import database_connection
 from datetime import datetime
 import time
 
+
+# def generate_response():
+#     response = ollama.chat("gpt-oss:120b-cloud" , stream=True , messages=st.session_state.messages)
+    # with st.chat_message("user" , width="content") :
+    #                         st.write("wait for some time", prompt)
+                                # with st.spinner("Generating Response"):
+                                #     time.sleep(1.5)
+                                #     result = ollama.chat("gpt-oss:120b-cloud" , messages= st.session_state.messages)
+                                #     response = result["message"]["content"]
+# if "start_AI" not in st.session_state :
+#     st.session_state.start_AI = False
+
 if "messages" not in st.session_state :
     st.session_state.messages = []
+if "generate" not in st.session_state :
+    st.session_state.generate = False
 
-if "generated_chat" not in st.session_state :
-    st.session_state.generated_chat = []
+# if "generated_chat" not in st.session_state :
+#     st.session_state.generated_chat = []
 
-if "user_chat" not in st.session_state :
-    st.session_state.user_chat = "" 
+# if "user_chat" not in st.session_state :
+#     st.session_state.user_chat = "" 
 
-if "chat_history" not in st.session_state :
-    st.session_state.chat_history = []
+# if "chat_history" not in st.session_state :
+#     st.session_state.chat_history = []
 
 
 
 def stream_data(text , delay:float=0.02):
-    for word in text.split() :
+    for word in text.split()  :
         yield word + " "
         time.sleep(delay)
 # load_dotenv()
@@ -190,23 +204,25 @@ if selected:
                     """, unsafe_allow_html=True)
                 st.space("small")
 
-                prompt = st.chat_input(" Give some context about your task ")
-                if prompt :
-                    # st.session_state.messages.append({"role" : "user" , "content" : prompt})
-                    try :
-                        with st.chat_message("user" , width="content") :
-                            st.write("wait for some time", prompt)
-                            # with st.spinner("Generating Response"):
-                            #     time.sleep(1.5)
-                            #     result = ollama.chat("gpt-oss:120b-cloud" , messages= st.session_state.messages)
-                            #     response = result["message"]["content"]
-                                # st.write_stream(stream_data(response))
-                    except Exception as e :
-                        st.write("Something went wrong !")
+                context = st.chat_input(" Give some context about your task ")
+                if context :
+                    st.session_state.generate = True
+                    if st.session_state.generate : 
+                        prompt = f''' You are an expert project planner and task manager . {context}
+                        Create a clear , step by step roadmap : 
+                        organize the task in phases as per the deadline provided , there should be some practical 
+                        and doable actions regarding the task . Be concise . create a nice and practically achievable roadmap for 
+                        the task {tasks_data[selected]} and deadline {tasks_data[selected]["deadline"]} and priority of task is {tasks_data[selected]["priority"]}
+                        
+                        '''
+                        with st.chat_message("assistant" , width="content") :
+                            with st.spinner("Generating Response"):
+                                time.sleep(1)
+                                response = ollama.chat("gpt-oss:120b-cloud" , messages=[{"role" : "user" , "content" : context}])
+                            
+                                roadmap = response["message"]["content"]
+                                st.write_stream(stream_data(roadmap))
 
-                # with st.spinner("Generating..."):
-                #     time.sleep(1)
-                #     "Something wrong with API quota."
                 
             else:
                 st.markdown("""
