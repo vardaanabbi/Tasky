@@ -49,8 +49,8 @@ def stream_data(text , delay:float=0.02):
 # genai.configure(api_key=API_KEY)
 # model=genai.GenerativeModel('gemini-2.0-flash')
 
-st.title("🌈AI powered Task roadmaps")
-st.caption("AI powered roadmaps are here to help you complete your task.")
+st.title(":material/graph_5: AI powered Task roadmaps")
+st.caption(":material/robot_2: AI powered roadmaps are here to help you complete your task.")
 
 PAGE_ID = "roadmap"
 if "last_page" not in st.session_state:
@@ -173,14 +173,14 @@ if selected:
                 }
             """
             ):
-                if st.button("🚀 Generate Roadmap"):
+                if st.button(" :material/lightning_stand: Generate Roadmap"):
                     if tasks_data[selected]["task_status"] ==1:
                         st.session_state.generated=("True","")
                     else:
                         st.session_state.generated=("True","True")
                     st.rerun()
         else:
-            if st.button("🚀 Generate Roadmap"):
+            if st.button(":material/lightning_stand: Generate Roadmap"):
                 if tasks_data[selected]["task_status"] ==1:
                     st.session_state.generated=("True","")
                 else:
@@ -199,7 +199,7 @@ if selected:
                         border-radius:16px;
                         box-shadow:0 6px 16px rgba(0,0,0,0.08);
                     ">
-                        <h4 style="color:#2563EB;">🗺️ Roadmap</h4>
+                        <h4 style="color:#2563EB;">🌍 Roadmap</h4>
                     </div>
                     """, unsafe_allow_html=True)
                 st.space("small")

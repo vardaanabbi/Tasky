@@ -43,25 +43,25 @@ if preferences[1:]==(None,None,None,None,None):
 
 
 def new_user_page():
-    st.set_page_config(page_title="Tasky Focus Mode " , page_icon="🎯" , layout="wide" )
-    st.title("TASKY :green[FOCUS] MODE 🎯" ,width="stretch" , text_alignment= "center")
-    st.caption("### :green-background[:blue[ **This is Tasky's special focus mode designed to increase productivity** ]] " , text_alignment="center" )
+    st.set_page_config(page_title="Tasky Focus Mode " , page_icon="material/target:" , layout="wide" )
+    st.title("TASKY :green[FOCUS] MODE :material/target:" ,width="stretch" , text_alignment= "center")
+    st.caption("###  **This is Tasky's special focus mode designed to increase productivity** " , text_alignment="center" )
 
-    for i in range(4):
+    for i in range(2):
         st.write(" ")
 
-    st.markdown(" :rainbow[Here are some recommendations to increase your productivity in focus mode .]\n 1. Turn on DND mode .\n 2. Sit alone in a peaceful atmosphere .\n 3. Keep aside all the sources of distraction\n 4. Think of the purpose you are doing this for 🥸")
+    st.markdown(" :rainbow[Here are some recommendations to increase your productivity in focus mode :material/keyboard_arrow_down: git\n 1. Turn on DND mode .\n 2. Sit alone in a peaceful atmosphere .\n 3. Keep aside all the sources of distraction\n 4. Think of the purpose you are doing this for 🥸")
     column1 , column2= st.columns([9,1],width="stretch")
 
     
     with column1 :
-        if st.button("Ready to Go 🏹" ,type="primary" , shortcut="Enter" , disabled=False) :
+        if st.button("Ready to Go :material/check_circle:" ,type="primary" , shortcut="Enter" , disabled=False) :
             st.session_state.clicked=True
         if st.session_state.clicked:
             st.success("Disclosing a secret -> We have a special CP Mode for you inside Codeforces 🤫") 
-            st.markdown(":blue-badge[Choose a platform ⬇️]")
+            st.markdown(":blue-badge[Choose a platform :material/start_minus_1]")
             choices = []
-            platforms = ["Hackerrank" , "Leetcode" , "Codechef" , "Codeforces⚡" , "geeksforgeeks"]
+            platforms = ["Hackerrank" , "Leetcode" , "Codechef" , "Codeforce :material/bolt:" , "geeksforgeeks"]
             
             for i in range(5):
                 choice = st.checkbox(label=f" :yellow[**{platforms[i]}**]" , value= True if preferences[i+1]==1 else False , key= f"platform {i}")
@@ -76,24 +76,24 @@ def new_user_page():
             if st.button(label="Submit Preferences"):
                 cursor.execute(f"UPDATE preferences SET Hackerrank=?,Leetcode=?,Codechef=?,Codeforces=?,geeksforgeeks=? WHERE email=? " , (choices[0],choices[1],choices[2],choices[3],choices[4],user_mail))
                 con.commit()
-                st.toast("Preferences submitted successfully!! 👍")
+                st.toast("Preferences submitted successfully!! :material/recommend:")
                 st.session_state.regular=True
                 st.rerun()
                 
 
 def regular_page():
-    st.set_page_config(page_title="Tasky Focus Mode " , page_icon="🎯" , layout="wide" )
-    st.title("TASKY :green[FOCUS] MODE 🎯" ,width="stretch" , text_alignment= "center")
-    st.caption("### :green-background[:blue[ **This is Tasky's special focus mode designed to increase productivity** ]] " , text_alignment="center" )
+    st.set_page_config(page_title="Tasky Focus Mode " , page_icon=":material/target:" , layout="wide" )
+    st.title("TASKY :green[FOCUS] MODE :material/target: " ,width="stretch" , text_alignment= "center")
+    st.caption("###  **This is Tasky's special focus mode designed to increase productivity** " , text_alignment="center" )
  
-    for i in range(4):
+    for i in range(2):
         st.write(" ")
     st.space("small")
-    st.markdown("### :rainbow[Here are some recommendations to increase your productivity in focus mode .] ")
+    st.markdown("### :rainbow[Here are some recommendations to increase your productivity in focus mode :material/keyboard_arrow_down: ] ")
     text = [ "1. Turn on DND mode ." , 
              "2. Sit alone in a peaceful atmosphere ." ,
              "3. Keep aside all the sources of distraction ." ,
-             "4. Think of the purpose you are doing this for 🥸"
+             "4. Think of the purpose you are doing this for :material/trending_up:"
             ]
     st.write_stream(stream_instructions(text))
     column1 , column2= st.columns([7,3],width="stretch" , vertical_alignment="top")

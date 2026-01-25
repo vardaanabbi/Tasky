@@ -24,7 +24,7 @@ data=cursor.fetchall()
 codeforces_id=data[0][0]
 leetcode_id=data[0][1]
 
-st.title("🎯Practice")
+st.title("Practice :material/target:")
 
 fields=["Competetive Programming","Mathematics"]
 selection=st.segmented_control(label="Choose what to practice:",options=fields,selection_mode='single')
@@ -54,10 +54,10 @@ if selection=="Competetive Programming":
     colx,coly=st.columns([0.25,0.75])
 
     with colx:
-        platform=st.selectbox(label="Choose where to practice",options=["Leetcode","Codeforces📊"],index=None,placeholder="Select a platform",width=200)
+        platform=st.selectbox(label="Choose where to practice",options=["Leetcode","Codeforces  :material/bar_chart:"],index=None,placeholder="Select a platform",width=200)
 
     with coly:
-        if platform=="Codeforces📊":
+        if platform=="Codeforces :material/bar_chart:":
             if not codeforces_id:
                 codeforces_id=register()
                 st.rerun()

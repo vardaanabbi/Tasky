@@ -56,7 +56,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("🤝 Let Us Introduce Ourselves")
+st.title(":material/handshake: Let Us Introduce Ourselves")
 st.caption("The people behind Tasky — building productivity with passion")
 st.markdown("---")
 

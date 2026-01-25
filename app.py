@@ -59,12 +59,12 @@ if "focus" not in st.session_state:
 
 pages = {
     "": [
-        st.Page("1_home.py", title="Home", icon="🏠"),
-        st.Page("3_roadmap.py", title="Roadmap", icon="🗺️"),
-        st.Page("College_Mode.py" , title = "PEC Mode" , icon= "🎓") ,
-        st.Page("focus_mode.py",title="Competitive Programming",icon='💻'),
-        st.Page("4_settings.py", title="Settings", icon="⚙️"),
-        st.Page("5_about_us.py", title="About", icon="ℹ️"),
+        st.Page("1_home.py", title="Home", icon=":material/home:"),
+        st.Page("3_roadmap.py", title="Roadmap", icon=":material/eco:"),
+        st.Page("College_Mode.py" , title = "PEC Mode" , icon= ":material/school:") ,
+        st.Page("focus_mode.py",title="Competitive Programming",icon=':material/computer:'),
+        st.Page("4_settings.py", title="Settings", icon=":material/settings:"),
+        st.Page("5_about_us.py", title="About", icon=":material/info:"),
     ],
     "Dashboard": [
         st.Page("2a_my_task.py", title="My Tasks"),
@@ -95,7 +95,7 @@ def logout():
     user_name=st.session_state.user_name
     user_mail = st.session_state.user_mail
     print(f"logout\t: {user_name} , {user_mail}")
-    st.toast("Logging out...👋!",duration=2)
+    st.toast("Logging out... :material/logout: !",duration=2)
     time.sleep(2)
     st.session_state.clear()
     st.navigation([st.Page("app.py", title="Login")])
@@ -110,10 +110,10 @@ if st.session_state.reset:
 
         if st.button(label="Resest Password" ,shortcut="Enter" ):
             if new_pass != confirm_pass:
-                st.error("Passwords do not match 🙁")
+                st.error("Passwords do not match :material/sentiment_very_dissatisfied:")
             else:
                 if reset_pass(reset_email, new_pass):
-                    st.toast("Password Reset successfully 😊 , Please Login ")
+                    st.toast("Password Reset successfully :material/sentiment_satisfied: , Please Login ")
                     time.sleep(1)
                     st.session_state.reset = False
                     st.session_state.reseted = True
@@ -191,7 +191,7 @@ if st.session_state.show_login:
 
                 if user:
                     print(f"login\t: {user[1]} , {email.strip()}")
-                    st.success("Signed In Successfully 👍")
+                    st.success("Signed In Successfully :material/check_circle:")
                     st.session_state.user_name = user[1]
                     st.session_state.user_mail = user[2]
                     st.session_state.user_pass = user[3]
@@ -235,12 +235,12 @@ if st.session_state.show_logout:
 
         cancel, yes = st.columns(2)
         with cancel:
-            if st.button("❌Cancel"):
+            if st.button(":material/cancel: Cancel"):
                 st.session_state.show_logout = False
                 st.rerun()
 
         with yes:
-            if st.button("🚪Yes, Logout"):
+            if st.button(":material/logout: Yes, Logout"):
 
                 st.session_state.show_logout = False
                 logout()

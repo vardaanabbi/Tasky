@@ -38,8 +38,10 @@ if st.session_state.last_page != PAGE_ID:
 
 def stream_greet(text, delay : float = 0.05):
     for word in text :
-        yield word + " "
-        time.sleep(delay)
+        for letters in word :
+            yield letters
+            time.sleep(delay)
+        yield " "
 
 user_name=st.session_state.user_name
 user_mail =st.session_state.user_mail
@@ -48,26 +50,25 @@ user_table = user_mail.replace("@", "_").replace(".", "_")
 # Wish
 time_in_hour = datetime.now().hour
 if 4 <= time_in_hour < 12:
-    greeting = "Good Morning "
+    greeting = "Good" + " " + "Morning"
     
 elif 12 <= time_in_hour <= 15 :
-    greeting = "Good Afternoon "
+    greeting = "Good" + " " + "Afternoon"
 else:
-    greeting = "Good Evening "
+    greeting = "Good" + " " + "Evening"
 
 if st.session_state.animated:
-    text = f"{greeting} {user_name}" 
+    text =[greeting , user_name] 
     st.write_stream(stream_greet(text))
 
     st.session_state.animated = False
 else:
-    text = f"{greeting} {user_name}"
+    text = [greeting , user_name]
     st.write_stream(stream_greet(text))
-    # st.title(f"{greeting}, {user_name}")
 
 st.markdown(
     """
-### 🚀 Plan • Organize • Achieve
+### :material/cannabis:  Plan • Organize • Achieve
 ✔ Add tasks  
 ✔ Track deadlines  
 ✔ Edit easily  
@@ -107,8 +108,8 @@ with col2:
         progress=completed/total
         st.progress(value=progress,text=f"Progress till now: {int(progress*100)}%",width=300)
         if int(progress)==1 :
-            "Woohoo!! You are done with all the tasks 🥳"
+            "Woohoo!! You are done with all the tasks :material/person_celebrate:"
         else:
-            f"Let's finish the pending task , {user_name} 🔥🔥🔥"
+            f"Let's finish the pending task , {user_name} :material/trophy:"
     else :
-        st.header(f"Let's Get Started {user_name} 🔥")
+        st.header(f"Let's Get Started {user_name} :material/trophy: ")

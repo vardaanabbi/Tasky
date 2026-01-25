@@ -16,7 +16,7 @@ cursor = conn.cursor()
 
 
 if st.session_state.submitted:
-    st.toast("Task added successfully", icon="👍",duration=2)
+    st.toast("Task added successfully", icon=":material/check:",duration=2)
     st.session_state.submitted=False
 
 st.markdown(
@@ -79,7 +79,7 @@ cursor.execute(
 )
 rows = cursor.fetchall()
 
-st.markdown("## 📋 My Tasks")
+st.markdown("## :material/ad: My Tasks")
 col1, col2 = st.columns([7, 3])
 with col1:
     criteria = st.segmented_control(
@@ -123,7 +123,7 @@ else:
     ):
         st.write(f"No {criteria.lower()} tasks.")
     elif category_count.get(criteria, 0) == 0 and criteria == "Upcoming":
-        st.write("Wohoo! No upcoming tasks 🥳")
+        st.write("Wohoo! No upcoming tasks :material/trophy:")
     else:
         for i in range(len(order)//2+1):
             x,y=st.columns(2)
@@ -139,19 +139,19 @@ else:
                     continue
 
             with columns[j]:
-                status = "✅ Done" if task_status else "⏳ Pending"
+                status = "✅ Done" if task_status else ":material/hourglass: Pending"
                 with st.container(border=True):
                     st.markdown(
                         f"""
-                            ### {j+1}. 📌 {task}\n
-                            **Task rating:** {rating} | **📌 Status:** {status}\n
-                            **📅 Deadline:** {deadline} |
-                            **🔥 Priority:** {priority} |\n
-                            **📧 Email Reminder:** {reminder}
+                            ### {j+1}. :material/progress_activity: {task}\n
+                            **Task rating:** {rating} | **:material/planner_review: Status:** {status}\n
+                            **:material/calendar_today: Deadline:** {deadline} |
+                            **:material/whatshot: Priority:** {priority} |\n
+                            **":material/mark_email_unread: Email Reminder:** {reminder}
                         """)
                     
                     if not task_status:
-                        if st.button("✔ Mark as Done", key=f"done_{tid}"):
+                        if st.button(":material/check: Mark as Done", key=f"done_{tid}"):
                             print(f"Task:{task} DONE✅")
                             cursor.execute(
                                 f"UPDATE {user_table} SET task_status=1 WHERE id=?", (tid,)
@@ -176,14 +176,14 @@ if st.session_state.get("show_confirm_clear"):
 
         cancel, yes = st.columns(2)
         with cancel:
-            if st.button("❌Cancel"):
+            if st.button(":material/dangerous: Cancel"):
                 st.session_state["show_confirm_clear"] = False
                 st.rerun()
 
         with yes:
-            if st.button("🗑️Yes, delete"):
+            if st.button(":material/delete: Yes, delete"):
                 st.session_state["show_confirm_clear"] = False
-                print(f"Task history cleared 🗑️")
+                print(f"Task history cleared :material/delete: ")
 
                 cursor.execute(f"DELETE FROM {user_table} WHERE task_status=1")
                 cursor.execute(f"DELETE FROM reminders WHERE task_status=1")

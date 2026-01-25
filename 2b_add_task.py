@@ -18,7 +18,7 @@ if st.session_state.last_page != PAGE_ID:
     st.session_state.tasks_data = {}
 
 if st.session_state.submitted:
-    st.toast("Task added successfully", icon="👍",duration=2)
+    st.toast("Task added successfully", icon=":material/check_circle:",duration=2)
     st.session_state.submitted=False
 
 user_name = st.session_state.user_name
@@ -36,24 +36,24 @@ existing = st.session_state.tasks_data.get(i, {})
 j = len(list(st.session_state.tasks_data.keys()))
 
 task = st.text_input(
-    "📝 Task Description", value=existing.get("task", ""), key=f"task_{i}"
+    ":material/description: Task Description", value=existing.get("task", ""), key=f"task_{i}"
 ).strip()
 
 deadline = st.date_input(
-    "📅 Deadline",
+    ":material/calendar_today: Deadline",
     value=existing.get("deadline", date.today()),
     min_value=date.today(),
     key=f"date_{i}",
 )
 
 priority = st.slider(
-    "🔥 Priority", 1, 5, value=existing.get("priority", 1), key=f"diff_{i}"
+    ":material/whatshot: Priority", 1, 5, value=existing.get("priority", 1), key=f"diff_{i}"
 )
 
 colm, coln = st.columns([1, 4])
 with colm:
     reminder = st.checkbox(
-        "📧Email Reminder", value=existing.get("reminder", False), key=f"remind_{i}"
+        " :material/mark_email_unread: Email Reminder", value=existing.get("reminder", False), key=f"remind_{i}"
     )
 
 if deadline >= date.today() + timedelta(days=2):
@@ -64,7 +64,7 @@ else:
 with coln:
     if reminder:
         custom_remind =st.datetime_input(
-                label="⏱️Set reminder",
+                label=":material/circle_notifications: Set reminder",
                 value=existing.get("custom_reminder", def_reminder),
                 min_value=date.today(),
                 max_value=datetime.combine(deadline, time(23, 59, 59)),
@@ -79,13 +79,13 @@ with coln:
 
 def no_warning():
     if task == "":
-        st.toast("Task cannot be empty", icon="❌",duration=2)
+        st.toast("Task cannot be empty", icon=":material/dangerous:",duration=2)
     elif task in [
         t["task"] for idx, t in st.session_state.tasks_data.items() if idx != i
     ]:
-        st.toast("Task already added !", icon="❌",duration=2)
+        st.toast("Task already added !", icon=":material/dangerous:",duration=2)
     elif st.session_state.all_tasks and (task,) in st.session_state.all_tasks:
-        st.toast("Task already exists in My Tasks", icon="❌",duration=2)
+        st.toast("Task already exists in My Tasks", icon=":material/dangerous:",duration=2)
     else:
         return True
 
@@ -109,7 +109,7 @@ with col1:
 
 with col2:
     if i < j and j > 1:
-        if st.button("➡️ Next"):
+        if st.button(":material/keyboard_arrow_right: Next"):
             if no_warning():
                 st.session_state.tasks_data[i] = {
                     "task": task,
@@ -122,7 +122,7 @@ with col2:
                 st.rerun()
 
 with col3:
-    if st.button("➕ Add"):
+    if st.button(":material/add_circle: Add"):
         if no_warning():
             st.session_state.tasks_data[i] = {
                 "task": task,
@@ -133,9 +133,10 @@ with col3:
             }
             st.session_state.current_task = j + 1
             st.rerun()
+    
 
 with col4:
-    if st.button("✅ Submit"):
+    if st.button(":material/check_circle: Submit"):
         if no_warning():
             st.session_state.tasks_data[i] = {
                 "task": task,
@@ -169,7 +170,7 @@ with col4:
                 )
                 conn.commit()
 
-            print("Added New Tasks➕")
+            print("Added New Tasks:material/add_circle:")
             print(st.session_state.tasks_data)
             st.session_state.submitted=True
             st.session_state.dark=st.session_state.dark

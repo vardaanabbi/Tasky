@@ -1,6 +1,14 @@
 import streamlit as st
 from database import database_connection 
 import time
+import datetime 
+from PIL import Image
+
+user_name = st.session_state.user_name
+user_mail = st.session_state.user_mail
+
+if "academic_calender" not in st.session_state :
+    st.session_state.academic_calender = False
 
 if "sgpa_calculator_page" not in st.session_state :
     st.session_state.sgpa_calculator_page = False
@@ -26,6 +34,19 @@ if "new_user" not in st.session_state :
 if "sgpa" not in st.session_state :
     st.session_state.sgpa = None
 
+
+def check_sgpa(email):
+    con  = database_connection()
+    cursor = con.cursor()
+    cursor.execute(f"SELECT sgpa FROM Tasky_Users WHERE email = ?" , (email,))
+    sgpa = cursor.fetchone()
+    con.close()
+    print(sgpa)
+    return sgpa 
+
+
+sgpa = check_sgpa(user_mail)
+
 def semester(year):
     if year==None:
         return 0
@@ -43,46 +64,39 @@ def semester(year):
         elif sem=="Semester 4":
             return 4
     elif year == 3:
-        sem = st.radio(label=":red-badge[choose your semester :]" ,options=["Semester 5" , "Semester 6"] , index=None , key="year3")
+        sem = st.radio(label=":red-badge[choose your semester :]" ,options=["Semester 5"] , index=None , key="year3")
         if sem=="Semester 5":
             return 5
-        elif sem=="Semester 6":
-            return 6
-    elif year == 4:
-        sem = st.radio(label=":red-badge[choose your semester :]" ,options=["Semester 7" , "Semester 8"] , index=None , key="year4")
-        if sem=="Semester 7":
-            return 7
-        elif sem=="Semester 8":
-            return 8
+
 
 subjects={
 1: {
     "CSE" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,
     "CIVIL" :[("Maths",4) , ("Discipline",1) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,
-    "AI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Seimen Workshop",2) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] ,
+    "AI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Skill Workshop",2) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] ,
     "DS" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,        
-    "AERO" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2) , ("Discipline",1) , ("Orientation",1)] ,
-    "ECE" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2) , ("Discipline",1) , ("Orientation",1) ] ,
-    "VLSI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , (("skill workshop" , 2) , 2) , ("Discipline",1)  , ("Orientation",1)] ,
+    "AERO" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("Skill Workshop" , 2) , ("Discipline",1) , ("Orientation",1)] ,
+    "ECE" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("Skill Workshop" , 2) , ("Discipline",1) , ("Orientation",1) ] ,
+    "VLSI" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("Skill Workshop" , 2) , ("Discipline",1)  , ("Orientation",1)] ,
     "EE" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) , ("Orientation",1) ] ,
-    "MECHANICAL" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2) , ("Discipline",1) , ("Orientation",1)] ,
+    "MECHANICAL" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("Skill Workshop" , 2) , ("Discipline",1) , ("Orientation",1)] ,
     "METTA" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2) , ("Discipline",1) , ("Orientation",1) ] ,
     "PROD" : [("Maths",4) , ("Discipline",1) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4) , ("Orientation",1)] ,
-    "MnC" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Siemen Workshop",2) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] 
+    "MnC" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Mechatronics",4) , ("Skill Workshop" , 2) , ("Discipline",1) , ("Product Design",2) , ("Orientation",1)] 
     },
 
 2 : {
-    "CSE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",2) , ("Human Values",1) , ("Product Design",2)] ,
+    "CSE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Skill Workshop",2) , ("Human Values",1) , ("Product Design",2)] ,
     "CIVIL" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("skill workshop" , 2)] ,
     "AI" : [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) ] ,       
-    "DS" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",2) , ("Human Values",1) , ("Product Design",2)] ,           
+    "DS" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Skill Workshop",2) , ("Human Values",1) , ("Product Design",2)] ,           
     "AERO" : [("Maths",4) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4)] ,
     "ECE" : [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4)] ,
     "VLSI" : [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4)] ,
-    "EE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Siemen Workshop",2) , ("Human Values",1)] ,
+    "EE" : [("Chemistry",4) , ("ED",4) , ("Maths",4) , ("Mechatronics",4) , ("Skill Workshop",2) , ("Human Values",1)] ,
     "MECHANICAL" : [("Maths",4) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4)] ,
     "METTA" : [("Maths",4) , ("Communication",3) , ("SOM",4) , ("Physics",4) , ("EVS",1) , ("CP",4)] ,
-    "PROD" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("Siemen Workshop",2)] ,
+    "PROD" : [("Maths",4) , ("Chemistry",4) , ("ED",4) , ("Human Values",1) , ("Product Design",2) , ("Mechatronics",4) , ("Skill Workshop",2)] ,
     "MnC" :  [("Maths",4) , ("Communication",3) , ("Physics",4) , ("IEEE",4) , ("EVS",1) , ("CP",4) ]
                 },
 
@@ -98,7 +112,7 @@ subjects={
     "MECHANICAL" : [("Thermodynamics",4) , ("MoM",3) , ("KoM",3) , ("Fluid Mech",3) , ("Physical Mettalurgy",3) , ("Manufacturing",4)] ,
     "METTA" : [("Special Materials",4) , ("Mettalurgy",4) , ("Electric Vehicle Material",4) , ("Thermo and Kinetics",4) , ("Metta of Non Ferrous metals",4) , ("Physical Metta",4)] ,
     "PROD" : [("Kinematics and Dynamics",4) , ("Casting Mettalurgy",4) , ("Engineering Economy",4) , ("Machine Science",4) , ("Manufaturing and Metrology",4)] ,
-    "MnC" : []
+    "MnC" : [("OOP's",4) , ("Discrete Mathematics",4) ,("Data Structures",4) , ("Groups and Rings", 4) , ("Real Analysis" , 4) , ("MOOC" , 3)]
                },
 
 4: {
@@ -113,8 +127,7 @@ subjects={
     "MECHANICAL" : [("HSM",3) , ("Manufacturing",4) , ("Thermodynamics",4) , ("Refrigerators and AC",4) , ("Vibrations",4) , ("Dynamics of Machines",4)] ,
     "METTA" : [("HSM",3), ("Iron Tech",4) , ("Corrosion and Control",4) , ("Metal Casting Tech",4) , ("Behaviour of Materials",4) , ("Heat treatment and Phase Tranformation",4)] ,
     "PROD" : [("HSM",3) , ("Machine and Tool Design",4) , ("Industrial Enginnering",4) , ("Supply Chain",4) , ("Production and Operation",4) , ("Joining and Forming",4)] ,
-    "MnC" : []
-               },
+    "MnC" : [("Diferrential Equations " ,4 ), ("Probability and Stats", 4) , ("Numerical Analysis" , 4) , ("OS and Processor Architecture" , 4) , ("Design and Analysis of Algorithms" , 4) , ("EVC Course" , 3)]               },
 
 5 : {
     "CSE" : [("Soft computing",4) , ("DBMS",4) , ("Software Engineering",4) , ("Minor_Project",4) , ("Theory of Computation",4) ] ,
@@ -128,9 +141,25 @@ subjects={
     "MECHANICAL" : [("Design of Mech systems",3), ("Heat and Mass transfer",4) , ("CAD/CAM",3) , ("Production and Operation Management",3) , ("Minor Project",4) , ("Measurement and Control",4) ] ,
     "METTA" : [("Steel Tech",4) , ("Welding Tech",4) , ("Material Testing",4) , ("Minor Project",4) , ("Adv Material Processing",4)] ,           
     "PROD" : [("Smart Manufacturing",4) , ("Design of Machine",4) , ("Quality Control",4) , ("Operations Research",4) , ("Minor Project",4)] ,          
-    "MnC" : []
+    "MnC" : [("Number Theory and Cryptography" , 4) , ("AI" , 4) , ("DBMS" ,4) , ("Theory of Computation", 4) , ("Minor Project" , 4)] 
                }
 }
+
+TIMETABLE = {
+"CSE" : [("Monday" , r"c:\Users\kumar\Downloads\demo.jpeg" ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] , 
+"AI" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,
+"CIVIL" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,
+"AERO" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,
+"DS" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,                   
+"MECHANICAL" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,          
+"EE" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
+"ECE" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
+"VLSI" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
+"METTA" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
+"PROD" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
+"MnC" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,
+            
+            }
 
 def convert_grades(grade):
     if grade.upper() == "A+" :
@@ -163,18 +192,16 @@ def convert_grades(grade):
         if st.session_state.submitted:
             st.error("Please Enter a valid Grade !")
         return None
-        
-# sort out the subjects thing in skill and siemen workshop 
+
 # sort out hsm or analog and digital in EE sem 3 and sem 4 .
 
 def sgpa_calculator():
     con = database_connection()
     cursor = con.cursor()
-    cursor.execute(f"SELECT branch , year , sem FROM Tasky_Users WHERE email = ?" , (email,))
+    cursor.execute(f"SELECT branch , year , sem FROM Tasky_Users WHERE email = ?" , (user_mail,))
     details = cursor.fetchone()
 
     con.close()
-    print(details)
     branch , year , sem = details[0] , details[1] , details[2]
 
     selected_semester = sem
@@ -208,7 +235,8 @@ def sgpa_calculator():
                                     total_credits += credits
                                     sgpa += grades*credits
                                 st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓") 
-                                st.session_state.sgpa = sgpa/total_credits
+                                final_sgpa = f"{sgpa/total_credits:.2f}"
+                                insert_sgpa(user_mail , final_sgpa)
                                 time.sleep(1.5)
                             
                                 st.session_state.submitted=False
@@ -220,109 +248,159 @@ def sgpa_calculator():
                         else:
                             st.error("Please Enter a valid Grade !")
 
+def insert_sgpa(user_mail, final_sgpa):
+    con = database_connection()
+    cursor = con.cursor()
+    cursor.execute(f"UPDATE Tasky_Users SET sgpa = ? WHERE email = ?"  , (final_sgpa,user_mail))
+    con.commit()
+    con.close()
+
 def academic_details_page():
     
-    st.title("Tasky Academics Mode 🎓")
-    st.caption("Tasky's special Academics Mode designed for managing college academics 🥸🎓.")
+    st.title("Tasky PEC Mode :material/school: ")
+    st.caption("Tasky's special PEC Mode designed for managing college shedule :material/sentiment_calm: :material/school: .")
 
     for gap in range(4):
         st.write("    ")
     st.header("**Academic Details :**")
     st.toast("Fill The Correct Details!" , duration = 5)
     branch = st.selectbox(label="**Select your Course** 🎓 :" , options = ["CSE" , "AI" , "DS" ,"MnC" , "ECE" , "EE" , "VLSI" , "MECHANICAL" ,"AERO" , "CIVIL" , "METTA" , "PRODUCTION"] ,index=None)
-    year = st.selectbox(label="**Choose year:**",options=[1,2,3,4],index=None,placeholder="Select-a-year")
+    year = st.selectbox(label="**Choose year:**",options=[1,2,3],index=None,placeholder="Select-a-year")
     selected_semester = semester(year)
+    hostel = st.selectbox("Choose your Hostel:" , options=["Shivalik" , "Kalpana Chawla" , "Kurukshetra" , "Himalaya" , "Day Scholar"] , index = None)
     if st.button("Submit Details") :
-        if branch and year and selected_semester :
+        if branch and year and selected_semester and hostel :
             st.toast("Details submitted Succesfully !")
             st.session_state.submit = True
             if st.session_state.submit :
-                insert_academics(branch , year , selected_semester)
+                insert_academics(branch , year , selected_semester , hostel)
                 st.rerun()
         else :
             st.error("Please Select the Options To Proceed")
-            
+
+def check_academics(user_mail) :
+    con = database_connection()
+    cursor = con.cursor()
+    cursor.execute("SELECT branch , year , sem , hostel FROM Tasky_Users WHERE email = ?" , (user_mail,))
+    details = cursor.fetchone()
+    con.commit()
+    con.close()
+    return details
+
+tody = datetime.date.today()
+today = tody.strftime("%A")
+
+def time_table(data) :
+    for branch in TIMETABLE.keys() :
+        if branch == data[0] :
+            for day in TIMETABLE[branch] :
+                if day[0] == today :
+                    img = Image.open(day[1])
+                    img_res = img.resize((1000,900) , Image.LANCZOS)
+                    # column1 , image_column , column2 = st.columns([1,3,1]) 
+                    # with image_column :
+
+                    st.image(img_res , caption=f"{day[0]} Time-Table" )
+
+data = check_academics(user_mail)
+
 def regular_academic_page():          
     
-    st.title("Tasky Academics Mode 🎓")
-    st.caption("Tasky's special Academics Mode designed for managing college academics 🥸🎓.")
-
+    st.title("Tasky PEC Mode :material/school: ")
+    st.caption("Tasky's special PEC Mode designed for managing college shedule :material/sentiment_calm: :material/school:.")
+    time_table(data)
     for gap in range(2):
         st.write("    ")
+    column1 , column2 = st.columns([6,4] , width="stretch")
+    with column2 :
+        if st.button("Check Academic calender :") :
+            st.session_state.academic_calender = True
+            if st.session_state.academic_calender :
+                st.image(r"c:\Users\kumar\Downloads\academic calender updated.jpeg" , width = 600)
+
+                # st.image(r"c:\Users\kumar\Downloads\academic calender updated.jpeg" , caption = " ")
         
+
     if st.session_state.sgpa != None :
-        st.success(f"Your current sgpa is {st.session_state.sgpa:.2f} 🤓" , width= 240)
+        st.success(f"Your current sgpa is {sgpa[0]} 🤓" , width= 240)
     else :
         if st.session_state.sgpa_calculator_page :
-            st.markdown("## :red-badge[**Curious about sgpa ? Click on the button below to calculate your sgpa**]")
+            st.markdown("## :red-badge[**Curious about sgpa ? Click on the button below :material/keyboard_arrow_down: to calculate your sgpa**]")
             if st.button(label="Caculate SGPA" , type="primary"):
                 st.session_state.sgpa_calculator = True
             
             if st.session_state.sgpa_calculator :
                 sgpa_calculator()
 
-
-# if st.session_state.sgpa_calculator_page :
-#     sgpa_calculator_page()
-
-# if st.session_state.sgpa_calculator :
-#     sgpa_calculator()
-
 # show academic calender and mess menu and class shedules :
-
-# D1isplay Academic Calender
 
 # academic_calender = st.file_uploader("Upload a PDF file " , type="pdf")
 # if academic_calender:
 
 # st.image("c:\Users\kumar\Downloads\academic calender updated.jpeg")
-
-def check_academics(email) :
-    con = database_connection()
-    cursor = con.cursor()
-    cursor.execute("SELECT branch , year , sem FROM Tasky_Users WHERE email = ?" , (email,))
-    details = cursor.fetchone()
-    con.commit()
-    con.close()
-    return details
     
 
-def insert_academics(branch , year , sem):
+def insert_academics(branch , year , sem , hostel):
     con = database_connection()
     cursor = con.cursor()
     cursor.execute(f'''
-    UPDATE Tasky_Users SET branch = ? , year = ? , sem = ?  WHERE email = ? ''', (branch ,year , sem , email))
+    UPDATE Tasky_Users SET branch = ? , year = ? , sem = ? , hostel = ?  WHERE email = ? ''', (branch ,year , sem , hostel , user_mail))
     con.commit()
     con.close()
-    st.session_state.sgpa_calculator_page = True
     st.session_state.regular_user = True
     st.session_state.new_user = False
     st.session_state.submit = False
     
 
-email = "vardaanabbi18@gmail.com" 
+ 
 if st.session_state.check_academics :
-    row = check_academics(email)
+    row = check_academics(user_mail)
     if row :
-        branch ,year,sem = row 
-        if branch and year and sem :
+        branch ,year,sem , hostel  = row 
+        if branch and year and sem and hostel:
             st.session_state.regular_user = True
             st.session_state.new_user = False
         else :
             st.session_state.new_user = True
             st.session_state.regular_user = False
 
-# st.session_state.check_academics = True
-# st.session_state.regular_user = False
+if sgpa != None :
+    st.session_state.sgpa = sgpa[0]
+else :
+    st.session_state.sgpa_calculator_page = True
+
 if st.session_state.new_user :
     academic_details_page()
 
 elif st.session_state.regular_user :
     # st.session_state.check_academics = False
     regular_academic_page()
-    st.session_state.sgpa_calculator_page = True
     # st.write("state:" , dict(st.session_state) )
-else :
-    st.write("resolving issues")
-    st.write("state:" , dict(st.session_state) )
+
+# display college shedules :
+
+
+# def time_table(data) :
+#     for branch in subjects[data[2]].keys() :
+#         if data[0] == branch and data[2] == 1 :
+#             st.image(r"c:\Users\kumar\Downloads\harshu original.jpeg" , width=400 , caption="First sem ka Time Table kya krega Bhadwe Betichod !" )
+
+#         if data[0] == "CSE" and data[2] == 2 :
+#             if st.button("Check Time Table") :
+                # st.image("")
+
+
+
+
+
+
+
+            # st.image()
+
+
+
+
+
+
+
 

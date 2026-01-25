@@ -23,7 +23,7 @@ user_table = user_mail.replace("@", "_").replace(".", "_")
 
 colx,coly,colz=st.columns([0.6,0.2,0.2])
 with colx:
-    st.markdown("## ✏️ Edit Tasks")
+    st.markdown("## :material/edit: Edit Tasks")
 
 with colz:
     if st.button("Select multiple"):
@@ -57,7 +57,7 @@ else:
                     st.session_state.delete_selected.pop(tid,None)
 
         with col2:
-            with st.expander(f"✏️ Edit: {task}",width=500):
+            with st.expander(f":material/edit: Edit: {task}",width=500):
                 new_task = st.text_input("Task", task, key=f"et_{tid}")
                 new_deadline = st.date_input(
                     "Deadline", date.fromisoformat(deadline), key=f"ed_{tid}"
@@ -82,7 +82,7 @@ else:
                 with coln:
                     if new_reminder:
                         new_custom_remind =st.datetime_input(
-                                label="⏱️Set reminder",
+                                label=":material/circle_notifications: Set reminder",
                                 value=def_reminder,
                                 min_value=date.today(),
                                 max_value=datetime.combine(new_deadline, time(23, 59, 59)),
@@ -97,7 +97,7 @@ else:
                 cola, colb = st.columns(2)
 
                 with cola:
-                    if st.button("💾 Update Task", key=f"up_{tid}"):
+                    if st.button(":material/change_circle: Update Task", key=f"up_{tid}"):
                         try:
                             cursor.execute(
                                 f"""
@@ -136,13 +136,13 @@ else:
                             conn.commit()
 
                             st.info("✅ Task updated!")
-                            print(f"Updated Task:{task} ✏️")
+                            print(f"Updated Task:{task} :material/edit:")
 
                         except sql.IntegrityError as e:
-                            st.error("❌ Duplicate task not allowed")
+                            st.error(":material/dangerous: Duplicate task not allowed")
 
                 with colb:
-                    if st.button("🗑️ Delete Task", key=f"del_tid{task}"):
+                    if st.button(":material/delete: Delete Task", key=f"del_tid{task}"):
                         st.session_state.delete_selected.pop(tid,None)
                         st.session_state["delete_tid"] = tid
                         st.session_state["delete_task"] = task
@@ -168,8 +168,8 @@ with coly:
                     (user_mail, task),
                 )
             conn.commit()
-            st.toast("✅ Selected tasks were deleted successfully")
-            print("Deleted selected tasks 🗑️")
+            st.toast(":material/check_circle: Selected tasks were deleted successfully")
+            print("Deleted selected tasks :material/delete: ")
             print(tuple(st.session_state.delete_selected.values()))
             tx.sleep(1)
             st.session_state.delete_selected.clear()
@@ -187,12 +187,12 @@ if st.session_state.get("show_confirm"):
 
         cancel, yes = st.columns(2)
         with cancel:
-            if st.button("❌Cancel"):
+            if st.button(":material/dangerous: Cancel"):
                 st.session_state["show_confirm"] = False
                 st.rerun()
 
         with yes:
-            if st.button("🗑️Yes, delete"):
+            if st.button(":material/delete: Yes, delete"):
                 st.session_state["show_confirm"] = False
                 cursor.execute(
                     f"""
@@ -211,8 +211,8 @@ if st.session_state.get("show_confirm"):
                 )
 
                 conn.commit()
-                print(f"Deleted Task:{task} 🗑️")
-                st.toast("✅ Task deleted!",duration=1)
+                print(f"Deleted Task:{task} :material/delete: ")
+                st.toast(":material/check_circle: Task deleted!",duration=1)
                 st.rerun()
 
     confirm_2()
