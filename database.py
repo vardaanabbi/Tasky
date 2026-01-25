@@ -13,7 +13,12 @@ def Create_Users():
         name TEXT NOT NULL, 
         email TEXT UNIQUE NOT NULL, 
         password TEXT NOT NULL,
-        preferences TEXT
+        preferences TEXT , 
+        year INTEGER , 
+        branch TEXT  ,
+        sem INTEGER ,
+        sgpa REAL ,
+        hostel TEXT 
     ) 
     ''')
 

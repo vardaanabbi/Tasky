@@ -29,7 +29,7 @@ cursor.execute(f"SELECT task FROM {user_table}")
 st.session_state.all_tasks = cursor.fetchall()
 
 i = st.session_state.current_task
-st.markdown(f"## ➕ Add Task {i}")
+st.markdown(f"## :material/add_task: Add Task {i}")
 
 existing = st.session_state.tasks_data.get(i, {})
 

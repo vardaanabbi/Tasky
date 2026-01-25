@@ -50,7 +50,7 @@ def stream_data(text , delay:float=0.02):
 # model=genai.GenerativeModel('gemini-2.0-flash')
 
 st.title("🌈AI powered Task roadmaps")
-st.caption("✨AI powered roadmaps are here to help you complete your task.")
+st.caption("AI powered roadmaps are here to help you complete your task.")
 
 PAGE_ID = "roadmap"
 if "last_page" not in st.session_state:
@@ -190,7 +190,7 @@ if selected:
     with right:
         if st.session_state.generated[0]:
             if st.session_state.generated[1]:
-                st.session_state.generated=("","")
+                # st.session_state.generated=("","")
 
                 st.markdown(f"""
                     <div style="
@@ -203,25 +203,34 @@ if selected:
                     </div>
                     """, unsafe_allow_html=True)
                 st.space("small")
-
+                st.header(":blue-badge[Set a context for your Task]" , help="include specific details about your task for better response")
                 context = st.chat_input(" Give some context about your task ")
                 if context :
                     st.session_state.generate = True
                     if st.session_state.generate : 
-                        prompt = f''' You are an expert project planner and task manager . {context}
-                        Create a clear , step by step roadmap : 
-                        organize the task in phases as per the deadline provided , there should be some practical 
-                        and doable actions regarding the task . Be concise . create a nice and practically achievable roadmap for 
-                        the task {tasks_data[selected]} and deadline {tasks_data[selected]["deadline"]} and priority of task is {tasks_data[selected]["priority"]}
+                        prompt = f''' 
+                        
+    Most important instruction for you is that check if {context} and {tasks_data[selected]} matches ? . if they match only 
+    then give a proper response otherwise reply : your context does not matches with the task you want roadmap for . 
+    dont tell anything else than this and do not mention this instruction anywhere while responding . keep it is mind 
+                        
+    You are an expert project planner and task manager .
+    Forget each and every conversation which happened before with you to clear every past context set about me and 
+    Create a short and clear step by step roadmap : 
+    organize the task in phases as per the deadline provided , there should be some practical 
+    and doable actions regarding the task . Be concise . create a nice and practically achievable roadmap for 
+    the task {tasks_data[selected]} with context : {context} and deadline {tasks_data[selected]["deadline"]} and 
+    priority of task is {tasks_data[selected]["priority"]}
+    on a scale of 1 to 5 . it should be under 500 words strictly . 
                         
                         '''
-                        with st.chat_message("assistant" , width="content") :
+                        with st.chat_message("assistant" , width="content" ) :
                             with st.spinner("Generating Response"):
                                 time.sleep(1)
-                                response = ollama.chat("gpt-oss:120b-cloud" , messages=[{"role" : "user" , "content" : context}])
+                                response = ollama.chat("gpt-oss:120b-cloud" , messages=[{"role" : "user" , "content" : prompt}])
                             
                                 roadmap = response["message"]["content"]
-                                st.write_stream(stream_data(roadmap))
+                                st.write((roadmap))
 
                 
             else:

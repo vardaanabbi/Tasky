@@ -3,11 +3,17 @@ from database import database_connection
 import time
 
 def stream_instructions(text , delay : float = 0.02) :
-    for word in text :
-        yield word + " "
+    for lines in text :
+        for words in lines.split():
+            for letters in words:
+                yield letters 
+                time.sleep(delay)
+            yield " "
+            time.sleep(delay)
+
+        yield "\n\n"
         time.sleep(delay)
 
-#st.write_stream(stream_data(tips))
 if "verify" not in st.session_state :
     st.session_state.verify = False
 
@@ -83,7 +89,13 @@ def regular_page():
     for i in range(4):
         st.write(" ")
     st.space("small")
-    st.markdown(" :rainbow[Here are some recommendations to increase your productivity in focus mode .]\n 1. Turn on DND mode .\n 2. Sit alone in a peaceful atmosphere .\n 3. Keep aside all the sources of distraction\n 4. Think of the purpose you are doing this for 🥸")
+    st.markdown("### :rainbow[Here are some recommendations to increase your productivity in focus mode .] ")
+    text = [ "1. Turn on DND mode ." , 
+             "2. Sit alone in a peaceful atmosphere ." ,
+             "3. Keep aside all the sources of distraction ." ,
+             "4. Think of the purpose you are doing this for 🥸"
+            ]
+    st.write_stream(stream_instructions(text))
     column1 , column2= st.columns([7,3],width="stretch" , vertical_alignment="top")
 
     with column2:
@@ -111,7 +123,7 @@ def regular_page():
 
         if platform == 1 :
             with columns :
-                st.link_button(label=f":rainbow[{checked[0]}]" , url=f"https://www.{platforms[preferences.index(1)-1]}.com/" )
+                st.link_button(label=f":rainbow[{checked[0]}] " , url=f"https://www.{platforms[preferences.index(1)-1]}.com/" )
 
         elif platform == 2:
             with columns[0] :

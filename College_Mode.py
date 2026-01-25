@@ -1,16 +1,30 @@
 import streamlit as st
-import ollama
+from database import database_connection 
 import time
 
-
 if "sgpa_calculator_page" not in st.session_state :
-    st.session_state.sgpa_calculator_page = True
+    st.session_state.sgpa_calculator_page = False
 
 if "sgpa_calculator" not in st.session_state:
     st.session_state.sgpa_calculator = False
 
 if "submitted" not in st.session_state:
+    st.session_state.submitted = False
+
+if "submit" not in st.session_state :
     st.session_state.submit = False
+
+if "check_academics" not in st.session_state :
+    st.session_state.check_academics = True
+
+if "regular_user" not in st.session_state :
+    st.session_state.regular_user = False
+
+if "new_user" not in st.session_state :
+    st.session_state.new_user = False
+
+if "sgpa" not in st.session_state :
+    st.session_state.sgpa = None
 
 def semester(year):
     if year==None:
@@ -107,7 +121,7 @@ subjects={
     "CIVIL" : [("Design of Steel Structure",4) , ("Concrete Structures",4) , ("Environment",3) , ("Foundation",4) , ("Hydrology and Hydraulic",4) , ("Minor Project",4)] ,          
     "AI" : [("Deep Learning",4) , ("Theory of Computation",4) , ("CN",4) , ("Minor Project",4) , ("Human Machine Interaction",4) ] ,         
     "DS" : [("Software Engineering",4) , ("IOT",4) , ("Minor Project",4) , ("Anaytical Tools",4) , ("Data Acquisition",4)] ,
-    "AERO" : [("Vehicle Design",4) , ("Aerospace Propulsion",4) , ("Flght Control",4) , ("Structural Analysis",4) , ("Minor Project",4)] ,
+    "AERO" : [("Vehicle Design",4) , ("Aerospace Propulsion",4) , ("Flight Control",4) , ("Structural Analysis",4) , ("Minor Project",4)] ,
     "ECE" : [("Computer Architecture",4) , ("Mobile Communication",4) , ("Digital Signal",4) , ("Microwave and Radar",4) , ("Minor Project",4)] ,
     "VLSI" : [("Embedded Systems Design",4) , ("Analog IC Design",4) , ("Electronic Packaging",4) , ("Vlsi Testing",4) , ("Minor Project",4)] ,
     "EE" : [("Electric Vehicles",4) , ("Electric Drives",4) , ("Minor Project",4) , ("Microprocessor and Microcontroller",4) , ("Power system Protection",4)] ,
@@ -154,10 +168,16 @@ def convert_grades(grade):
 # sort out hsm or analog and digital in EE sem 3 and sem 4 .
 
 def sgpa_calculator():
-    branch = st.selectbox(label="**Select your Course** 🎓 :" , options = ["CSE" , "AI" , "DS" ,"MnC" , "ECE" , "EE" , "VLSI" , "MECHANICAL" ,"AERO" , "CIVIL" , "METTA" , "PRODUCTION"] ,index=None)
-    year = st.selectbox(label="Choose year:",options=[1,2,3,4],index=None,placeholder="Select-a-year")
+    con = database_connection()
+    cursor = con.cursor()
+    cursor.execute(f"SELECT branch , year , sem FROM Tasky_Users WHERE email = ?" , (email,))
+    details = cursor.fetchone()
 
-    selected_semester = semester(year)
+    con.close()
+    print(details)
+    branch , year , sem = details[0] , details[1] , details[2]
+
+    selected_semester = sem
 
     global Grades
     Grades = {}
@@ -169,64 +189,140 @@ def sgpa_calculator():
                 global scores
                 scores = []
                 for subject in  subjects[selected_semester][courses] :
-                    grade =st.text_input(label= f"Enter your Grade in {subject[0]}" , help="Enter the grade in alphabets : A+ , B , D+ ..." , width="stretch" , key= f"s1 {branch} {subject}")
+                    grade =st.text_input(label= f"Enter your Grade in {subject[0]}" , help="Enter the grade in alphabets : A+ , B , d+ ..." , width="stretch" , key= f"s1 {branch} {subject}")
                     converted_grade = convert_grades(grade)
                     scores.append(subject[1])
                     Grades[subject[0]] = converted_grade        
                   
                 if st.button(label = "SUBMIT" , type="primary"):
-                    st.session_state.submit=True
-                    print(Grades.values())
-                    if None not in Grades.values():
-                        try :
-                            sgpa = 0
-                            total_credits = 0  
-                            for grades , credits in zip(Grades.values() , scores):
-                                total_credits += credits
-                                sgpa += grades*credits
-                            st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓") 
-                            st.session_state.submitted=False
-                        except ZeroDivisionError :
-                            st.error("Please Enter the Grades")
-                    else:
-                        st.error("Please Enter a valid Grade !")
+                    st.session_state.submitted =True
                     
-# def stream_data(text , delay:float=0.02):
-#     for word in text.split() :
-#         yield word + " "
-#         time.sleep(delay)
+                    if st.session_state.submitted :
+                        
+                        print(Grades.values())
+                        if None not in Grades.values():
+                            try :
+                                sgpa = 0
+                                total_credits = 0  
+                                for grades , credits in zip(Grades.values() , scores):
+                                    total_credits += credits
+                                    sgpa += grades*credits
+                                st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓") 
+                                st.session_state.sgpa = sgpa/total_credits
+                                time.sleep(1.5)
+                            
+                                st.session_state.submitted=False
+                                st.session_state.sgpa_calculator = False
+                                st.rerun()
 
-def sgpa_calculator_page():
+                            except ZeroDivisionError :
+                                st.error("Please Enter the Grades")
+                        else:
+                            st.error("Please Enter a valid Grade !")
+
+def academic_details_page():
     
     st.title("Tasky Academics Mode 🎓")
     st.caption("Tasky's special Academics Mode designed for managing college academics 🥸🎓.")
 
     for gap in range(4):
         st.write("    ")
+    st.header("**Academic Details :**")
+    st.toast("Fill The Correct Details!" , duration = 5)
+    branch = st.selectbox(label="**Select your Course** 🎓 :" , options = ["CSE" , "AI" , "DS" ,"MnC" , "ECE" , "EE" , "VLSI" , "MECHANICAL" ,"AERO" , "CIVIL" , "METTA" , "PRODUCTION"] ,index=None)
+    year = st.selectbox(label="**Choose year:**",options=[1,2,3,4],index=None,placeholder="Select-a-year")
+    selected_semester = semester(year)
+    if st.button("Submit Details") :
+        if branch and year and selected_semester :
+            st.toast("Details submitted Succesfully !")
+            st.session_state.submit = True
+            if st.session_state.submit :
+                insert_academics(branch , year , selected_semester)
+                st.rerun()
+        else :
+            st.error("Please Select the Options To Proceed")
+            
+def regular_academic_page():          
+    
+    st.title("Tasky Academics Mode 🎓")
+    st.caption("Tasky's special Academics Mode designed for managing college academics 🥸🎓.")
 
-    # prompt = st.chat_input("Ask any academic doubt : ")
-    # if prompt :
-    #     with st.chat_message("user" , width="content"):
-    #         st.write(prompt)
+    for gap in range(2):
+        st.write("    ")
+        
+    if st.session_state.sgpa != None :
+        st.success(f"Your current sgpa is {st.session_state.sgpa:.2f} 🤓" , width= 240)
+    else :
+        if st.session_state.sgpa_calculator_page :
+            st.markdown("## :red-badge[**Curious about sgpa ? Click on the button below to calculate your sgpa**]")
+            if st.button(label="Caculate SGPA" , type="primary"):
+                st.session_state.sgpa_calculator = True
+            
+            if st.session_state.sgpa_calculator :
+                sgpa_calculator()
 
-    #     with st.spinner("generating response") :
-    #         time.sleep(1.5)
-    #         result = ollama.chat("gpt-oss:120b-cloud" , messages=[{"role" : "user" , "content" : prompt}] )
-    #         response = result["message"]["content"]
-    #         st.write_stream(stream_data(response))
 
-    st.markdown("## :red-badge[**Curious about sgpa ? Click on the button below to calculate your sgpa**]")
-    if st.button(label="Caculate SGPA" , type="primary"):
-        st.session_state.sgpa_calculator = True
+# if st.session_state.sgpa_calculator_page :
+#     sgpa_calculator_page()
 
-if st.session_state.sgpa_calculator_page :
-    sgpa_calculator_page()
-
-if st.session_state.sgpa_calculator :
-    sgpa_calculator()
+# if st.session_state.sgpa_calculator :
+#     sgpa_calculator()
 
 # show academic calender and mess menu and class shedules :
 
+# D1isplay Academic Calender
 
+# academic_calender = st.file_uploader("Upload a PDF file " , type="pdf")
+# if academic_calender:
 
+# st.image("c:\Users\kumar\Downloads\academic calender updated.jpeg")
+
+def check_academics(email) :
+    con = database_connection()
+    cursor = con.cursor()
+    cursor.execute("SELECT branch , year , sem FROM Tasky_Users WHERE email = ?" , (email,))
+    details = cursor.fetchone()
+    con.commit()
+    con.close()
+    return details
+    
+
+def insert_academics(branch , year , sem):
+    con = database_connection()
+    cursor = con.cursor()
+    cursor.execute(f'''
+    UPDATE Tasky_Users SET branch = ? , year = ? , sem = ?  WHERE email = ? ''', (branch ,year , sem , email))
+    con.commit()
+    con.close()
+    st.session_state.sgpa_calculator_page = True
+    st.session_state.regular_user = True
+    st.session_state.new_user = False
+    st.session_state.submit = False
+    
+
+email = "vardaanabbi18@gmail.com" 
+if st.session_state.check_academics :
+    row = check_academics(email)
+    if row :
+        branch ,year,sem = row 
+        if branch and year and sem :
+            st.session_state.regular_user = True
+            st.session_state.new_user = False
+        else :
+            st.session_state.new_user = True
+            st.session_state.regular_user = False
+
+# st.session_state.check_academics = True
+# st.session_state.regular_user = False
+if st.session_state.new_user :
+    academic_details_page()
+
+elif st.session_state.regular_user :
+    # st.session_state.check_academics = False
+    regular_academic_page()
+    st.session_state.sgpa_calculator_page = True
+    # st.write("state:" , dict(st.session_state) )
+else :
+    st.write("resolving issues")
+    st.write("state:" , dict(st.session_state) )
 

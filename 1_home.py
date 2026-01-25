@@ -36,7 +36,7 @@ if "last_page" not in st.session_state:
 if st.session_state.last_page != PAGE_ID:
     st.session_state.last_page = PAGE_ID
 
-def stream_greet(text, delay : float = 0.2):
+def stream_greet(text, delay : float = 0.05):
     for word in text :
         yield word + " "
         time.sleep(delay)
@@ -47,10 +47,10 @@ user_table = user_mail.replace("@", "_").replace(".", "_")
 
 # Wish
 time_in_hour = datetime.now().hour
-if time_in_hour < 12:
+if 4 <= time_in_hour < 12:
     greeting = "Good Morning "
     
-elif 12 < time_in_hour < 16 :
+elif 12 <= time_in_hour <= 15 :
     greeting = "Good Afternoon "
 else:
     greeting = "Good Evening "

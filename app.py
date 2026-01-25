@@ -61,6 +61,7 @@ pages = {
     "": [
         st.Page("1_home.py", title="Home", icon="🏠"),
         st.Page("3_roadmap.py", title="Roadmap", icon="🗺️"),
+        st.Page("College_Mode.py" , title = "PEC Mode" , icon= "🎓") ,
         st.Page("focus_mode.py",title="Competitive Programming",icon='💻'),
         st.Page("4_settings.py", title="Settings", icon="⚙️"),
         st.Page("5_about_us.py", title="About", icon="ℹ️"),
@@ -89,11 +90,6 @@ else:
     """,
         unsafe_allow_html=True,
     )
-
-# if st.session_state.focus:
-#     st.switch_page("focus_mode.py")
-# else:
-#     pass
 
 def logout():
     user_name=st.session_state.user_name
@@ -135,7 +131,7 @@ if st.session_state.show_login:
         with tab1:
             
             name = st.text_input("Name", key="name", type="default")
-            email = st.text_input("Email", key="sign-up_email")
+            email = st.text_input("Email", key="sign-up_email" , help="Enter a valid :blue[**Gmail**] ID for OTP .")
             email_form = r"^[a-zA-Z0-9._7%+-]+@[a-zA-Z0-9,-]+\.[a-zA-Z]{2,}$"
             password = st.text_input("Password", type="password", key="sign-up_pass")
             secured_pass = hash_pass(password)
@@ -165,11 +161,11 @@ if st.session_state.show_login:
                                         if st.session_state.finally_sign_up :
                                             if signup(name, email, secured_pass ) : 
                                                 print(f"signup\t: {name},{email.strip()}")
-                                                st.toast("Account Created Successfully ! Please Sign In .", icon="✅")
+                                                st.toast("Account Created Successfully ! Please Sign In under Existing User Tab .", icon="✅")
                                                 st.session_state.signup_done = True
                                                 st.session_state.otp_verified = False
                                             else:
-                                                st.error("User Already Exists , Please Sign In !")
+                                                st.error("User Already Exists , Please Sign In under Existing User Tab !")
                                                 st.session_state.finally_sign_up = False
                                                 st.session_state.otp_verified = False
                                 else :

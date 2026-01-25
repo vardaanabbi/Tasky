@@ -62,7 +62,7 @@ def send_email(email_to):
     msg["Subject"]="OTP for Email Verification"
     msg["From"]=server_email_add
     msg["To"]=email_to
-    msg.attach(MIMEText(f"The OTP for your Tasky Web App is {st.session_state.otp}" , "plain"))
+    msg.attach(MIMEText(f"Welcome to Tasky . The OTP for your Tasky Web App is {st.session_state.otp} . Have a good day !" , "plain"))
     with smtplib.SMTP_SSL("smtp.gmail.com",465) as server:
         server.login(server_email_add,server_email_pass)
         server.send_message(msg)
