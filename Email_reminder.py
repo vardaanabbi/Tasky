@@ -67,7 +67,3 @@ def send_email(email_to):
         server.login(server_email_add,server_email_pass)
         server.send_message(msg)
 
-try :
-	send_email()
-except Exception as e :
-	print(" no such email found ! ")

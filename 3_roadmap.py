@@ -244,23 +244,4 @@ if selected:
                 </div>
                 """, unsafe_allow_html=True)
                 st.session_state.generated=("","")
-
-
-# <div style="border-left:3px solid #CBD5E1; padding-left:16px;">
-# <div style="margin-bottom:18px;">
-#     <strong>Step 1:</strong><br>
-#     Understand requirements and plan authentication flow
-# </div>
-# <div style="margin-bottom:18px;">
-#     <strong>Step 2:</strong><br>
-#     Design database schema for users and sessions
-# </div>
-# <div style="margin-bottom:18px;">
-#     <strong>Step 3:</strong><br>
-#     Implement login and signup logic with validation
-# </div>
-# <div>
-#     <strong>Step 4:</strong><br>
-#     Test authentication and handle edge cases
-# </div>
-# </div>    
+    

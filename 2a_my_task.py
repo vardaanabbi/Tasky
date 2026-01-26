@@ -147,7 +147,7 @@ else:
                             **Task rating:** {rating} | **:material/planner_review: Status:** {status}\n
                             **:material/calendar_today: Deadline:** {deadline} |
                             **:material/whatshot: Priority:** {priority} |\n
-                            **":material/mark_email_unread: Email Reminder:** {reminder}
+                            **:material/mark_email_unread: Email Reminder:** {reminder}
                         """)
                     
                     if not task_status:

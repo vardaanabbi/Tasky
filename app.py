@@ -129,7 +129,7 @@ if st.session_state.show_login:
         tab1, tab2 = st.tabs(["New User", "Existing User"])
 
         with tab1:
-            
+            st.warning(" :material/warning: do not use a restricted internet connection like PEC wifi as it blocks the SMTP server required for sending OTP'S ")
             name = st.text_input("Name", key="name", type="default")
             email = st.text_input("Email", key="sign-up_email" , help="Enter a valid :blue[**Gmail**] ID for OTP .")
             email_form = r"^[a-zA-Z0-9._7%+-]+@[a-zA-Z0-9,-]+\.[a-zA-Z]{2,}$"
@@ -138,7 +138,7 @@ if st.session_state.show_login:
             verify = re.fullmatch(email_form , email)
             if ( name and name.strip() ) and ( email and email.strip())  and ( password and password.strip()) :
                 if verify :
-                        if st.button(label="Verify Email" , shortcut="Enter" , type="primary") :
+                        if st.button(label="Verify Email" , type="primary") :
                             st.session_state.otp_sent = True
                             if st.session_state.otp_sent : 
                                 st.session_state.otp = random.randint(1000,9999)
@@ -176,7 +176,7 @@ if st.session_state.show_login:
                 else :
                     st.error("Please enter a Valid Email !")
             else :
-                if st.button(label="Verify Email" , shortcut="Enter" , type="primary") :
+                if st.button(label="Verify Email" , type="primary") :
                     st.error("Please Enter the details first ")
 
         with tab2:

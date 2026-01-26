@@ -62,19 +62,21 @@ st.markdown("---")
 
 st.markdown('<div class="about-bg">', unsafe_allow_html=True)
 
-col1, col2, col3 = st.columns(3)
+col1, col2 = st.columns(2)
 
 with col1:
     st.markdown("""
     <div class="team-card">
         <div class="name frontend">Vardaan Abbi</div>
         <div class="role frontend">
-            Welcome Page • Authentication •  UX Flow
+             Authentication • PEC Mode • Focus Mode • AI Integration  
         </div>
         <div class="desc">
-            Led the design and development of Tasky including the Welcome Page, landing experience, login/signup popup,
-            authentication system,  session-based navigation, handled the user experience and 
-            smooth flow of the web application  .  
+            • Developed the landing page and handled the authentication system with Email verification uding OTP , forgot password feature
+            • Created PEC Mode featuring SGPA Calculation , personalized Time-Table , Mess-Menu display for the hostelers 
+            • Built Focus Mode with coding Platform integration , managed session based navigation
+            • Integrated AI - Powered roadmap feature for generating task_specific step by step plans .
+            • handled the user experience and smooth flow of the web application , animation affects and time specific greetings  
         </div>
     <div class="links">
     <a href="https://github.com/vardaanabbi" target="_blank" class="frontend">GitHub</a> |
@@ -90,13 +92,14 @@ with col1:
     <div class="team-card">
         <div class="name ai">Utkarsh Thakur</div>
         <div class="role ai">
-            UI Optimization • AI Task Roadmaps • Email Automation
+            Dashboard • Task Management • Email Automation • Codeforces
         </div>
         <div class="desc">
-            Implemented AI-powered task roadmaps and automated
-            email reminders to enhance task completion, handled task sorting, settings section, custom reminders,
-            progress bar, other streamlit widgets from documentation to optimize UI.
-        </div>
+            • Designed and built the post-login homepage with an intuitive dashboard 
+            • Implemented CRUD operations on tasks along with progress tracking and visualization 
+            • Automated Email reminders and notifications for tasks , allowing users to set custom reminders for due dates 
+            • Sorted , prioritized, and categorized tasks : all , urgent , upcoming , pending and completed . 
+            • Integrated Codeforces inside the web application ensuring better user experience , controlled the whole navigation part
     <div class="links">
     <a href="https://github.com/Utkarshthakur651" target="_blank" class="ai">GitHub</a> |
     <a href="https://www.linkedin.com/in/utkarsh-thakur-520b673a3" target="_blank" class="ai">LinkedIn</a> |
@@ -106,23 +109,5 @@ with col1:
     </div>
     """, unsafe_allow_html=True)
 
-    with col3:
-        st.markdown("""
-    <div class="team-card">
-        <div class="name dashboard">Aadarsh Baloni</div>
-        <div class="role dashboard">
-            Dashboard • Task Management • Progress Tracking
-        </div>
-        <div class="desc">
-            Built the dashboard experience including task creation,
-            editing, updating, deletion, and progress visualization , integrated animation effects and time specific greetings with time module.  
-        </div>
-    <div class="links">
-    <a href="https://github.com/civilengineer2029" target="_blank" class="ai">GitHub</a> | 
-    <a href="https://www.linkedin.com/in/aadarsh-baloni-a2a933374" target="_blank" class="dashboard">LinkedIn</a> |
-        <br><br>
-                <strong> Mail:</strong> aadarshbaloni.bt25civil@pec.edu.in
-</div>
-    </div>
-    """, unsafe_allow_html=True)
+
         

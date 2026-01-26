@@ -146,18 +146,18 @@ subjects={
 }
 
 TIMETABLE = {
-"CSE" : [("Monday" , r"c:\Users\kumar\Downloads\demo.jpeg" ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] , 
-"AI" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,
-"CIVIL" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,
-"AERO" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,
-"DS" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,                   
-"MECHANICAL" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,          
-"EE" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
-"ECE" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
-"VLSI" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
-"METTA" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
-"PROD" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,           
-"MnC" : [("Monday" , r" " ) , ("Tuesday" , r" " ) , ("Wednesday" , r" ") , ("Thursday" , r" ") ,("Friday" , r" ") ] ,
+"CSE" : [("Monday" , r"c:\Users\kumar\Downloads\cse_monday.jpeg" ) , ("Tuesday" , r"c:\Users\kumar\Downloads\cse_tuesday.jpeg " ) , ("Wednesday" , r"c:\Users\kumar\Downloads\cse_tuesday.jpeg ") , ("Thursday" , r" c:\Users\kumar\Downloads\cse_tuesday.jpeg") ,("Friday" , r"c:\Users\kumar\Downloads\cse_friday.jpeg ") ] , 
+"AI" : [("Monday" , r"c:\Users\kumar\Downloads\ai_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\ai_thursday.jpeg" ) , ("Wednesday" , r" ") , ("Thursday" , r"c:\Users\kumar\Downloads\ai_thursday.jpeg ") ,("Friday" , r" c:\Users\kumar\Downloads\ai_friday.jpeg") ] ,
+"CIVIL" : [("Monday" , r"c:\Users\kumar\Downloads\civil_mon.jpeg " ) , ("Tuesday" , r" c:\Users\kumar\Downloads\civil_tues.jpeg" ) , ("Wednesday" , r"c:\Users\kumar\Downloads\civil_wed.jpeg ") , ("Thursday" , r"c:\Users\kumar\Downloads\civil_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\civil_fri.jpeg ") ] ,
+"AERO" : [("Monday" , r"c:\Users\kumar\Downloads\aero_mon.jpeg " ) , ("Tuesday" , r" c:\Users\kumar\Downloads\aero_tues.jpeg" ) , ("Wednesday" , r" c:\Users\kumar\Downloads\aero_wed.jpeg") , ("Thursday" , r"c:\Users\kumar\Downloads\aero_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\aero_fri.jpeg ") ] ,
+"DS" : [("Monday" , r"c:\Users\kumar\Downloads\ds_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\ds_tues.jpeg" ) , ("Wednesday" , r"c:\Users\kumar\Downloads\ds_wed.jpeg") , ("Thursday" , r"c:\Users\kumar\Downloads\ds_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\ds_fri.jpeg ") ] ,                   
+"MECHANICAL" : [("Monday" , r"c:\Users\kumar\Downloads\mech_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\mech_tues.jpeg " ) , ("Wednesday" , r"c:\Users\kumar\Downloads\mech_wed.jpeg ") , ("Thursday" , r"c:\Users\kumar\Downloads\mech_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\mech_fri.jpeg ") ] ,          
+"EE" : [("Monday" , r"c:\Users\kumar\Downloads\ee_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\ee_tues.jpeg " ) , ("Wednesday" , r"c:\Users\kumar\Downloads\ee_wed.jpeg ") , ("Thursday" , r"c:\Users\kumar\Downloads\ee_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\ee_fri.jpeg ") ] ,           
+"ECE" : [("Monday" , r"c:\Users\kumar\Downloads\ece_mon.jpeg " ) , ("Tuesday" , r" c:\Users\kumar\Downloads\ece_tues.jpeg" ) , ("Wednesday" , r"c:\Users\kumar\Downloads\ece_wed.jpeg ") , ("Thursday" , r" c:\Users\kumar\Downloads\ece_thurs.jpeg") ,("Friday" , r"c:\Users\kumar\Downloads\ece_fri.jpeg") ] ,           
+"VLSI" : [("Monday" , r" c:\Users\kumar\Downloads\vlsi_mon.jpeg" ) , ("Tuesday" , r"c:\Users\kumar\Downloads\vlsi_tues.jpeg " ) , ("Wednesday" , r"c:\Users\kumar\Downloads\vlsi_wed.jpeg ") , ("Thursday" , r"c:\Users\kumar\Downloads\vlsi_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\vlsi_fri.jpeg ") ] ,           
+"METTA" : [("Monday" , r"c:\Users\kumar\Downloads\mech_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\mech_tues.jpeg " ) , ("Wednesday" , r"c:\Users\kumar\Downloads\mech_wed.jpeg ") , ("Thursday" , r"c:\Users\kumar\Downloads\mech_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\mech_fri.jpeg ") ] ,           
+"PROD" : [("Monday" , r"c:\Users\kumar\Downloads\prod_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\prod_tues.jpeg " ) , ("Wednesday" , r"c:\Users\kumar\Downloads\prod_wed.jpeg ") , ("Thursday" , r"c:\Users\kumar\Downloads\prod_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\prod_fri.jpeg ") ] ,           
+"MnC" : [("Monday" , r"c:\Users\kumar\Downloads\mnc_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\mnc_tues.jpeg " ) , ("Wednesday" , r"c:\Users\kumar\Downloads\mnc_wed.jpeg ") , ("Thursday" , r"c:\Users\kumar\Downloads\mnc_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\mnc_fri.jpeg ") ] ,
             
             }
 
@@ -311,15 +311,6 @@ def regular_academic_page():
     time_table(data)
     for gap in range(2):
         st.write("    ")
-    column1 , column2 = st.columns([6,4] , width="stretch")
-    with column2 :
-        if st.button("Check Academic calender :") :
-            st.session_state.academic_calender = True
-            if st.session_state.academic_calender :
-                st.image(r"c:\Users\kumar\Downloads\academic calender updated.jpeg" , width = 600)
-
-                # st.image(r"c:\Users\kumar\Downloads\academic calender updated.jpeg" , caption = " ")
-        
 
     if st.session_state.sgpa != None :
         st.success(f"Your current sgpa is {sgpa[0]} 🤓" , width= 240)
@@ -332,13 +323,16 @@ def regular_academic_page():
             if st.session_state.sgpa_calculator :
                 sgpa_calculator()
 
+    column1 , column2 = st.columns([6,4] , width="stretch")
+    with column2 :
+        if st.button("Check Academic calender :") :
+            st.session_state.academic_calender = True
+            if st.session_state.academic_calender :
+                st.image(r"c:\Users\kumar\Downloads\academic calender updated.jpeg" , width = 600)
+
+
+
 # show academic calender and mess menu and class shedules :
-
-# academic_calender = st.file_uploader("Upload a PDF file " , type="pdf")
-# if academic_calender:
-
-# st.image("c:\Users\kumar\Downloads\academic calender updated.jpeg")
-    
 
 def insert_academics(branch , year , sem , hostel):
     con = database_connection()

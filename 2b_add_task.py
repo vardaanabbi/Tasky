@@ -95,7 +95,7 @@ col1, col2, col3, col4 = st.columns(4)
 
 with col1:
     if i > 1:
-        if st.button("⬅ Previous"):
+        if st.button(":material/arrow_left: Previous"):
             if task != "":
                 st.session_state.tasks_data[i] = {
                     "task": task,
@@ -122,7 +122,7 @@ with col2:
                 st.rerun()
 
 with col3:
-    if st.button(":material/add_circle: Add"):
+    if st.button(":material/add_circle: Add another Task"):
         if no_warning():
             st.session_state.tasks_data[i] = {
                 "task": task,
