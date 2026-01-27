@@ -7,9 +7,6 @@ from PIL import Image
 user_name = st.session_state.user_name
 user_mail = st.session_state.user_mail
 
-if "academic_calender" not in st.session_state :
-    st.session_state.academic_calender = False
-
 if "sgpa_calculator_page" not in st.session_state :
     st.session_state.sgpa_calculator_page = False
 
@@ -35,17 +32,16 @@ if "sgpa" not in st.session_state :
     st.session_state.sgpa = None
 
 
-def check_sgpa(email):
+def check_sgpa():
     con  = database_connection()
     cursor = con.cursor()
-    cursor.execute(f"SELECT sgpa FROM Tasky_Users WHERE email = ?" , (email,))
+    cursor.execute(f"SELECT sgpa FROM Tasky_Users WHERE email = ?" , (user_mail,))
     sgpa = cursor.fetchone()
     con.close()
-    print(sgpa)
     return sgpa 
 
 
-sgpa = check_sgpa(user_mail)
+sgpa = check_sgpa()
 
 def semester(year):
     if year==None:
@@ -146,8 +142,8 @@ subjects={
 }
 
 TIMETABLE = {
-"CSE" : [("Monday" , r"c:\Users\kumar\Downloads\cse_monday.jpeg" ) , ("Tuesday" , r"c:\Users\kumar\Downloads\cse_tuesday.jpeg " ) , ("Wednesday" , r"c:\Users\kumar\Downloads\cse_tuesday.jpeg ") , ("Thursday" , r" c:\Users\kumar\Downloads\cse_tuesday.jpeg") ,("Friday" , r"c:\Users\kumar\Downloads\cse_friday.jpeg ") ] , 
-"AI" : [("Monday" , r"c:\Users\kumar\Downloads\ai_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\ai_thursday.jpeg" ) , ("Wednesday" , r" ") , ("Thursday" , r"c:\Users\kumar\Downloads\ai_thursday.jpeg ") ,("Friday" , r" c:\Users\kumar\Downloads\ai_friday.jpeg") ] ,
+"CSE" : [("Monday" , r"c:\Users\kumar\Downloads\cse_monday.jpeg" ) , ("Tuesday" , r"c:\Users\kumar\Downloads\cse_tuesday.jpeg " ) , ("Wednesday" , r"c:\Users\kumar\Downloads\cse_wed.jpeg ") , ("Thursday" , r" c:\Users\kumar\Downloads\cse_thursday.jpeg") ,("Friday" , r"c:\Users\kumar\Downloads\cse_friday.jpeg ") ] , 
+"AI" : [("Monday" , r"c:\Users\kumar\Downloads\ai_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\ai_tue.jpeg" ) , ("Wednesday" , r"c:\Users\kumar\Downloads\ai_wed.jpeg ") , ("Thursday" , r"c:\Users\kumar\Downloads\ai_thursday.jpeg ") ,("Friday" , r" c:\Users\kumar\Downloads\ai_friday.jpeg") ] ,
 "CIVIL" : [("Monday" , r"c:\Users\kumar\Downloads\civil_mon.jpeg " ) , ("Tuesday" , r" c:\Users\kumar\Downloads\civil_tues.jpeg" ) , ("Wednesday" , r"c:\Users\kumar\Downloads\civil_wed.jpeg ") , ("Thursday" , r"c:\Users\kumar\Downloads\civil_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\civil_fri.jpeg ") ] ,
 "AERO" : [("Monday" , r"c:\Users\kumar\Downloads\aero_mon.jpeg " ) , ("Tuesday" , r" c:\Users\kumar\Downloads\aero_tues.jpeg" ) , ("Wednesday" , r" c:\Users\kumar\Downloads\aero_wed.jpeg") , ("Thursday" , r"c:\Users\kumar\Downloads\aero_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\aero_fri.jpeg ") ] ,
 "DS" : [("Monday" , r"c:\Users\kumar\Downloads\ds_mon.jpeg " ) , ("Tuesday" , r"c:\Users\kumar\Downloads\ds_tues.jpeg" ) , ("Wednesday" , r"c:\Users\kumar\Downloads\ds_wed.jpeg") , ("Thursday" , r"c:\Users\kumar\Downloads\ds_thurs.jpeg ") ,("Friday" , r"c:\Users\kumar\Downloads\ds_fri.jpeg ") ] ,                   
@@ -200,7 +196,6 @@ def sgpa_calculator():
     cursor = con.cursor()
     cursor.execute(f"SELECT branch , year , sem FROM Tasky_Users WHERE email = ?" , (user_mail,))
     details = cursor.fetchone()
-
     con.close()
     branch , year , sem = details[0] , details[1] , details[2]
 
@@ -236,7 +231,7 @@ def sgpa_calculator():
                                     sgpa += grades*credits
                                 st.success(f"Wonderful ! You Scored {sgpa/total_credits:.2f} SGPA 🤓") 
                                 final_sgpa = f"{sgpa/total_credits:.2f}"
-                                insert_sgpa(user_mail , final_sgpa)
+                                insert_sgpa(final_sgpa)
                                 time.sleep(1.5)
                             
                                 st.session_state.submitted=False
@@ -248,7 +243,7 @@ def sgpa_calculator():
                         else:
                             st.error("Please Enter a valid Grade !")
 
-def insert_sgpa(user_mail, final_sgpa):
+def insert_sgpa(final_sgpa):
     con = database_connection()
     cursor = con.cursor()
     cursor.execute(f"UPDATE Tasky_Users SET sgpa = ? WHERE email = ?"  , (final_sgpa,user_mail))
@@ -263,7 +258,7 @@ def academic_details_page():
     for gap in range(4):
         st.write("    ")
     st.header("**Academic Details :**")
-    st.toast("Fill The Correct Details!" , duration = 5)
+    st.toast("Fill in The Correct Details!" , duration = 3)
     branch = st.selectbox(label="**Select your Course** 🎓 :" , options = ["CSE" , "AI" , "DS" ,"MnC" , "ECE" , "EE" , "VLSI" , "MECHANICAL" ,"AERO" , "CIVIL" , "METTA" , "PRODUCTION"] ,index=None)
     year = st.selectbox(label="**Choose year:**",options=[1,2,3],index=None,placeholder="Select-a-year")
     selected_semester = semester(year)
@@ -274,11 +269,12 @@ def academic_details_page():
             st.session_state.submit = True
             if st.session_state.submit :
                 insert_academics(branch , year , selected_semester , hostel)
+                st.session_state.check_academics = True
                 st.rerun()
         else :
             st.error("Please Select the Options To Proceed")
 
-def check_academics(user_mail) :
+def check_academics() :
     con = database_connection()
     cursor = con.cursor()
     cursor.execute("SELECT branch , year , sem , hostel FROM Tasky_Users WHERE email = ?" , (user_mail,))
@@ -287,52 +283,114 @@ def check_academics(user_mail) :
     con.close()
     return details
 
-tody = datetime.date.today()
-today = tody.strftime("%A")
+today = datetime.date.today()
+today = today.strftime("%A")
+tomorrow = datetime.date.today() + datetime.timedelta(days=1)
+tomorrow = tomorrow.strftime("%A")
 
 def time_table(data) :
-    for branch in TIMETABLE.keys() :
-        if branch == data[0] :
-            for day in TIMETABLE[branch] :
-                if day[0] == today :
-                    img = Image.open(day[1])
-                    img_res = img.resize((1000,900) , Image.LANCZOS)
-                    # column1 , image_column , column2 = st.columns([1,3,1]) 
-                    # with image_column :
 
-                    st.image(img_res , caption=f"{day[0]} Time-Table" )
+    if today == "Saturday" or today == "Sunday" :
+        img = Image.open(r"c:\Users\kumar\Downloads\meme.jpeg" )
+        img_res = img.resize((1000,700) , Image.LANCZOS)
+        st.image(img_res , caption="bas kr bawle aaj bhi class attend krega kya ?" )
+    else :
 
-data = check_academics(user_mail)
+        for branch in TIMETABLE.keys() :
+            if branch == data[0] :
+                for day in TIMETABLE[branch] :
+                    if day[0] == today :
+                        img = Image.open(day[1])
+                        img_res = img.resize((1000,700) , Image.LANCZOS)
+
+                        st.image(img_res , caption=f"{day[0]} Time-Table :material/arrow_warm_up: " )
+                    else :
+                        pass
+
+
+def tomorrow_time_table(data):
+    if tomorrow == "Saturday" or tomorrow == "Sunday" :
+        img = Image.open(r"c:\Users\kumar\Downloads\meme.jpeg" )
+        img_res = img.resize((1000,700) , Image.LANCZOS)
+        st.image(img_res , caption="bas kr bawle kal bhi class attend krega kya ?" )
+    else :
+        for branch in TIMETABLE.keys() :
+            if branch == data[0] :
+                for day in TIMETABLE[branch] :
+                    if day[0] == tomorrow :
+                        img = Image.open(day[1])
+                        img_res = img.resize((1000,700) , Image.LANCZOS)
+
+                        st.image(img_res , caption=f"{day[0]} Time-Table :material/arrow_warm_up: " )
+
+
+data = check_academics()
 
 def regular_academic_page():          
     
     st.title("Tasky PEC Mode :material/school: ")
     st.caption("Tasky's special PEC Mode designed for managing college shedule :material/sentiment_calm: :material/school:.")
-    time_table(data)
+    
     for gap in range(2):
         st.write("    ")
 
+    col1,edit_academic_details = st.columns([7,3])
+
+    with edit_academic_details :
+        if st.button("Change Academic Details" ):
+            st.session_state.check_academics = False
+            st.session_state.new_user = True
+            st.session_state.regular_user = False
+            st.session_state.sgpa = None
+            
+            st.rerun()
+
+
     if st.session_state.sgpa != None :
-        st.success(f"Your current sgpa is {sgpa[0]} 🤓" , width= 240)
+        switch = st.toggle("Show Sgpa" , value=False)
+        if switch :
+            st.success(f"Your current sgpa is {st.session_state.sgpa} 🤓" , width= 240)
+
     else :
         if st.session_state.sgpa_calculator_page :
             st.markdown("## :red-badge[**Curious about sgpa ? Click on the button below :material/keyboard_arrow_down: to calculate your sgpa**]")
-            if st.button(label="Caculate SGPA" , type="primary"):
+            if st.button(label="Calculate SGPA" , type="primary"):
                 st.session_state.sgpa_calculator = True
             
             if st.session_state.sgpa_calculator :
-                sgpa_calculator()
+                    sgpa_calculator()  
+    
+    time_table(data)
 
     column1 , column2 = st.columns([6,4] , width="stretch")
+    with column1 :
+        switch3 = st.toggle("Tomorrow's Class Shedule" , value=False)
+        if switch3:
+            tomorrow_time_table(data)
+    
+    if data[3] != "Day Scholar" :
+
+        if data[3] == "Shivalik" :
+            if st.toggle("Mess-Menu" , False ):
+                st.warning("will be added soon !")
+                # st.image(r"mess menu 1" , width = 600)
+
+        elif data[3] == "Kalpana Chawla" :
+            if st.toggle("Mess-Menu" , False ):
+                st.error("No data available at the moment ")
+
+        else :
+            if st.toggle("Mess-Menu" , False ):
+                st.error("No data available at the moment ")
+
+    else :
+        pass
+
     with column2 :
-        if st.button("Check Academic calender :") :
-            st.session_state.academic_calender = True
-            if st.session_state.academic_calender :
-                st.image(r"c:\Users\kumar\Downloads\academic calender updated.jpeg" , width = 600)
+        switch1 = st.toggle("Check Academic calender :material/calendar_today:" , value=False) 
+        if switch1 :
+            st.image(r"c:\Users\kumar\Downloads\academic calender updated.jpeg" , width = 600)
 
-
-
-# show academic calender and mess menu and class shedules :
 
 def insert_academics(branch , year , sem , hostel):
     con = database_connection()
@@ -348,7 +406,7 @@ def insert_academics(branch , year , sem , hostel):
 
  
 if st.session_state.check_academics :
-    row = check_academics(user_mail)
+    row = check_academics()
     if row :
         branch ,year,sem , hostel  = row 
         if branch and year and sem and hostel:
@@ -358,8 +416,10 @@ if st.session_state.check_academics :
             st.session_state.new_user = True
             st.session_state.regular_user = False
 
-if sgpa != None :
+
+if sgpa[0] != None :
     st.session_state.sgpa = sgpa[0]
+    st.session_state.sgpa_calculator_page = False
 else :
     st.session_state.sgpa_calculator_page = True
 
@@ -369,19 +429,7 @@ if st.session_state.new_user :
 elif st.session_state.regular_user :
     # st.session_state.check_academics = False
     regular_academic_page()
-    # st.write("state:" , dict(st.session_state) )
-
-# display college shedules :
-
-
-# def time_table(data) :
-#     for branch in subjects[data[2]].keys() :
-#         if data[0] == branch and data[2] == 1 :
-#             st.image(r"c:\Users\kumar\Downloads\harshu original.jpeg" , width=400 , caption="First sem ka Time Table kya krega Bhadwe Betichod !" )
-
-#         if data[0] == "CSE" and data[2] == 2 :
-#             if st.button("Check Time Table") :
-                # st.image("")
+    st.write("state:" , dict(st.session_state) )
 
 
 
@@ -389,7 +437,7 @@ elif st.session_state.regular_user :
 
 
 
-            # st.image()
+
 
 
 

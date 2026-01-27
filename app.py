@@ -62,7 +62,7 @@ pages = {
         st.Page("1_home.py", title="Home", icon=":material/home:"),
         st.Page("3_roadmap.py", title="Roadmap", icon=":material/eco:"),
         st.Page("College_Mode.py" , title = "PEC Mode" , icon= ":material/school:") ,
-        st.Page("focus_mode.py",title="Competitive Programming",icon=':material/computer:'),
+        st.Page("focus_mode.py",title="Focus Mode",icon=':material/computer:'),
         st.Page("4_settings.py", title="Settings", icon=":material/settings:"),
         st.Page("5_about_us.py", title="About", icon=":material/info:"),
     ],
