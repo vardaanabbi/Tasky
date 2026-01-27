@@ -2,7 +2,7 @@ import streamlit as st
 from database import database_connection
 import time
 
-def stream_instructions(text , delay : float = 0.02) :
+def stream_instructions(text , delay : float = 0.0) :
     for lines in text :
         for words in lines.split():
             for letters in words:

@@ -36,7 +36,7 @@ def Create_Users():
 
     cursor.execute(''' 
     CREATE TABLE IF NOT EXISTS preferences(
-        email TEXT,
+        email TEXT UNIQUE PRIMARY KEY ,
         Hackerrank INTEGER,
         Leetcode INTEGER,
         Codechef INTEGER,
