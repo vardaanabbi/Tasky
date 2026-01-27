@@ -429,7 +429,6 @@ if st.session_state.new_user :
 elif st.session_state.regular_user :
     # st.session_state.check_academics = False
     regular_academic_page()
-    st.write("state:" , dict(st.session_state) )
 
 
 

@@ -2,7 +2,7 @@ import streamlit as st
 from database import database_connection
 import time
 
-def stream_instructions(text , delay : float = 0.01) :
+def stream_instructions(text , delay : float = 0.02) :
     for lines in text :
         for words in lines.split():
             for letters in words:
@@ -14,6 +14,9 @@ def stream_instructions(text , delay : float = 0.01) :
         yield "\n\n"
         time.sleep(delay)
 
+if "stream" not in st.session_state :
+    st.session_state.stream = True
+
 if "verify" not in st.session_state :
     st.session_state.verify = False
 
@@ -21,20 +24,14 @@ if "regular" not in st.session_state :
     st.session_state.regular = False
 
 if "clicked" not in st.session_state :
-    st.session_state.clicked = True
-
-if "start_timer" not in st.session_state :
-    st.session_state.start_timer = False 
-
-con = database_connection()
-cursor = con.cursor()
-
+    st.session_state.clicked = True 
 
 # user_name=st.session_state.user_name
 user_mail =st.session_state.user_mail
 # user_table = user_mail.replace("@", "_").replace(".", "_")
 
-
+con = database_connection()
+cursor = con.cursor()
 cursor.execute(f"SELECT * FROM preferences WHERE email = ?" , (user_mail ,) )
 preferences = cursor.fetchone()
 
@@ -52,18 +49,22 @@ def new_user_page():
 
     st.space("small")
     st.markdown("### :rainbow[Here are some recommendations to increase your productivity in focus mode :material/keyboard_arrow_down: ] ")
+    if st.session_state.stream == False :
+        st.markdown("1. Turn on DND mode .\n 2. Sit alone in a peaceful atmosphere .\n 3. Keep aside all the sources of distraction .\n 4. Think of the purpose you are doing this for :material/trending_up:")
     text = [ "1. Turn on DND mode ." , 
              "2. Sit alone in a peaceful atmosphere ." ,
              "3. Keep aside all the sources of distraction ." ,
              "4. Think of the purpose you are doing this for :material/trending_up:"
             ]
-    st.write_stream(stream_instructions(text))
+    if st.session_state.stream :
+        st.write_stream(stream_instructions(text))
+
     column1 , column2= st.columns([9,1],width="stretch")
 
     
     with column1 :
-        if st.button("Ready to Go :material/check_circle:" ,type="primary" , shortcut="Enter" , disabled=False) :
-            st.session_state.clicked=True
+        
+        st.space("small")
         if st.session_state.clicked:
             st.success("Disclosing a secret -> We have a special CP Mode for you inside Codeforces 🤫") 
             st.markdown(":blue-badge[Choose a platform :material/stat_minus_1:]")
@@ -72,7 +73,9 @@ def new_user_page():
             
             for i in range(5):
                 choice = st.checkbox(label=f" :yellow[**{platforms[i]}**]" , value= True if preferences[i+1]==1 else False , key= f"platform {i}")
+                st.session_state.stream = False
                 choices.append(choice)
+                st.session_state.stream = False
             
             for i in range(5):
                 if choices[i]==True:
@@ -80,11 +83,12 @@ def new_user_page():
                 else:
                     choices[i]=0
 
-            if st.button(label="Submit Preferences"):
+            if st.button("Ready to Go :material/check_circle:" ,type="primary" , shortcut="Enter" , disabled=False) :
                 cursor.execute(f"UPDATE preferences SET Hackerrank=?,Leetcode=?,Codechef=?,Codeforces=?,Codewars=? WHERE email=? " , (choices[0],choices[1],choices[2],choices[3],choices[4],user_mail))
                 con.commit()
                 st.toast("Preferences submitted successfully!! :material/recommend:")
                 st.session_state.regular=True
+                st.session_state.stream = True
                 st.rerun()
                 
 
@@ -97,16 +101,20 @@ def regular_page():
         st.write(" ")
     st.space("small")
     st.markdown("### :rainbow[Here are some recommendations to increase your productivity in focus mode :material/keyboard_arrow_down: ] ")
+    if st.session_state.stream == False :
+        st.markdown("1. Turn on DND mode .\n 2. Sit alone in a peaceful atmosphere .\n 3. Keep aside all the sources of distraction .\n 4. Think of the purpose you are doing this for :material/trending_up:")
     text = [ "1. Turn on DND mode ." , 
              "2. Sit alone in a peaceful atmosphere ." ,
              "3. Keep aside all the sources of distraction ." ,
              "4. Think of the purpose you are doing this for :material/trending_up:"
             ]
-    st.write_stream(stream_instructions(text))
+    if st.session_state.stream :
+        st.write_stream(stream_instructions(text))
     column1 , column2= st.columns([7,3],width="stretch" , vertical_alignment="top")
 
     with column2:
         if st.button("Edit Preferences"):
+            st.session_state.stream = True
             st.session_state.regular=False
             st.rerun()
         
@@ -174,6 +182,7 @@ def regular_page():
 
 if st.session_state.regular :
     regular_page()
+    st.session_state.stream = False
 else:
     new_user_page()
 
