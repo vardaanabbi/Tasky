@@ -9,11 +9,11 @@ from dotenv import load_dotenv
 import streamlit as st 
 import random
 
-load_dotenv()
-email_pass = os.getenv("server_email_pass")
+# load_dotenv()
+# email_pass = os.getenv("server_email_pass")
 
 server_email_add="Tasky3679@gmail.com"
-server_email_pass= email_pass
+server_email_pass="bwmpqgumeylwddlh"
 
 def send_email(task,due_date,priority,email_to):
     msg=MIMEMultipart()
@@ -57,7 +57,7 @@ if __name__=="__main__":
 
 
 st.session_state.otp = random.randint(1000,9999)
-def send_email(email_to):
+def send_email_otp(email_to):
     msg=MIMEMultipart()
     msg["Subject"]="OTP for Email Verification"
     msg["From"]=server_email_add

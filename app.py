@@ -4,7 +4,7 @@ from database import *
 import time 
 import re 
 import random 
-from Email_reminder import send_email 
+from Email_reminder import send_email_otp 
 from dotenv import load_dotenv
 import os 
 
@@ -61,10 +61,11 @@ pages = {
     "": [
         st.Page("1_home.py", title="Home", icon=":material/home:"),
         st.Page("3_roadmap.py", title="Roadmap", icon=":material/eco:"),
-        st.Page("College_Mode.py" , title = "PEC Mode" , icon= ":material/school:") ,
-        st.Page("focus_mode.py",title="Focus Mode",icon=':material/computer:'),
-        st.Page("4_settings.py", title="Settings", icon=":material/settings:"),
-        st.Page("5_about_us.py", title="About", icon=":material/info:"),
+        st.Page("4_College_Mode.py" , title = "PEC Mode" , icon= ":material/school:") ,
+        st.Page("5_focus_mode.py",title="Focus Mode",icon=':material/computer:'),
+        st.Page("6_codeforces.py",title="Practice Mode",icon=':material/target:'),
+        st.Page("7_settings.py", title="Settings", icon=":material/settings:"),
+        st.Page("8_about_us.py", title="About", icon=":material/info:"),
     ],
     "Dashboard": [
         st.Page("2a_my_task.py", title="My Tasks"),
@@ -144,7 +145,7 @@ if st.session_state.show_login:
                                 st.session_state.otp = random.randint(1000,9999)
                                 try :
                                     st.toast("A 4-Digit OTP has been sent to your Email for verification" , duration=3)
-                                    send_email(email)
+                                    send_email_otp(email)
                                 except Exception:
                                     st.error(" no such email found ! , Enter a valid email ")  
                                 else :

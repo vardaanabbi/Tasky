@@ -1,7 +1,5 @@
 import streamlit as st
 from streamlit_extras.stylable_container import stylable_container
-from dotenv import load_dotenv
-import os
 import ollama 
 from database import database_connection
 from datetime import datetime
